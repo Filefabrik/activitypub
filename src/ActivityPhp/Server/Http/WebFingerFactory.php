@@ -70,11 +70,8 @@ final class WebFingerFactory
         );
 
         $content = Util::decodeJson(
-            new Request(
-                self::$server->config('http.timeout'),
-                self::$server->config('http.agent'),
-                self::$server->config('http.requestOptions'),
-            )->get($url),
+            Server\Helper::getPreparedRequest()
+                         ->get($url),
         );
 
         if (!is_array($content) || !count($content)) {
@@ -91,7 +88,7 @@ final class WebFingerFactory
      *
      * @param Server $server
      */
-    public static function setServer(Server $server)
+    public static function setServer(Server $server): void
     {
         self::$server = $server;
     }

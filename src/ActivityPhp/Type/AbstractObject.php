@@ -36,41 +36,41 @@ abstract class AbstractObject
      * Standard setter method
      * - Perform content validation if a validator exists
      *
-     * @param  string $name
-     * @param  mixed  $value
+     * @param string $name
+     * @param mixed  $value
+     *
      * @return $this
      */
     public function set($name, $value)
     {
-        if ($name !== '@context'
+        if (
+            $name !== '@context'
             && Config::get('undefined_properties') === 'strict'
         ) {
             $this->has($name, true);
         }
 
         // Validate given value
-        if (! Validator::validate($name, $value, $this)) {
+        if (!Validator::validate($name, $value, $this)) {
             $message = "Rejected value. Type='%s', Property='%s', value='%s'";
             throw new Exception(
                 sprintf(
                     $message,
                     static::class,
                     $name,
-                    print_r($value, true)
+                    print_r($value, true),
                 )
-                . PHP_EOL
+                .PHP_EOL,
             );
         }
 
         // @context has a special role
         if ($name === '@context') {
             $this->_props[$name] = $value;
-
-        // All modes and property defined
+            // All modes and property defined
         } elseif ($this->has($name)) {
             $this->_props[$name] = $this->transform($value);
-
-        // Undefined property but we are in 'include' mode
+            // Undefined property but we are in 'include' mode
         } elseif (Config::get('undefined_properties') === 'include') {
             $this->_props[$name] = $this->transform($value);
         }
@@ -81,7 +81,8 @@ abstract class AbstractObject
     /**
      * Affect a value to a property or an extended property
      *
-     * @param  mixed $value
+     * @param mixed $value
+     *
      * @return mixed
      */
     private function transform($value)
@@ -92,14 +93,14 @@ abstract class AbstractObject
                 return Type::create($value);
             } elseif (is_int(key($value))) {
                 return array_map(
-                    static function ($value) {
+                    static function($value) {
                         return is_array($value) && isset($value['type'])
                             ? Type::create($value)
                             : $value;
                     },
-                    $value
+                    $value,
                 );
-            // Empty array, array that should not be casted as ActivityStreams types
+                // Empty array, array that should not be casted as ActivityStreams types
             } else {
                 return $value;
             }
@@ -119,13 +120,22 @@ abstract class AbstractObject
         // Strict mode throws an exception when property is undefined
         if (Config::get('undefined_properties') === 'strict') {
             $this->has($name, true);
-
-        // Non strict mode returns null when property is not defined
-        } elseif (! $this->has($name)) {
+            // Non strict mode returns null when property is not defined
+        } elseif (!$this->has($name)) {
             return null;
         }
 
         return $this->_props[$name];
+    }
+
+    public function notNull(string $property)
+    {
+        return !is_null($this->$property);
+    }
+
+    public function hasNotNull(string $property, bool $strict = true)
+    {
+        return $this->has($property, true) && $this->notNull($property);
     }
 
     /**
@@ -134,7 +144,7 @@ abstract class AbstractObject
     public function has(string $name, bool $strict = false): bool
     {
         if (property_exists($this, $name)) {
-            if (! array_key_exists($name, $this->_props)) {
+            if (!array_key_exists($name, $this->_props)) {
                 $this->_props[$name] = $this->$name;
             }
 
@@ -147,18 +157,20 @@ abstract class AbstractObject
 
         if ($strict) {
             // Defined properties
-            $allowed = Type::create($this->type)->getProperties();
+            $allowed = Type::create($this->type)
+                           ->getProperties()
+            ;
             sort($allowed);
 
             throw new Exception(
                 sprintf(
-                    'Property "%s" is not defined. Type="%s", ' .
-                    'Class="%s"' . PHP_EOL . 'Allowed properties: %s',
+                    'Property "%s" is not defined. Type="%s", '.
+                    'Class="%s"'.PHP_EOL.'Allowed properties: %s',
                     $name,
                     $this->get('type'),
                     static::class,
-                    implode(', ', $allowed)
-                )
+                    implode(', ', $allowed),
+                ),
             );
         }
 
@@ -179,11 +191,11 @@ abstract class AbstractObject
                     array_keys(
                         array_diff_key(
                             get_object_vars($this),
-                            ['_props' => '1']
-                        )
-                    )
-                )
-            )
+                            ['_props' => '1'],
+                        ),
+                    ),
+                ),
+            ),
         );
     }
 
@@ -197,11 +209,11 @@ abstract class AbstractObject
         $keys = array_keys(
             array_filter(
                 get_object_vars($this),
-                static function ($value, $key): bool {
-                    return ! is_null($value) && $key !== '_props';
+                static function($value, $key): bool {
+                    return !is_null($value) && $key !== '_props';
                 },
-                ARRAY_FILTER_USE_BOTH
-            )
+                ARRAY_FILTER_USE_BOTH,
+            ),
         );
 
         $stack = [];
@@ -210,17 +222,17 @@ abstract class AbstractObject
         foreach ($keys as $key) {
             if ($this->$key instanceof self) {
                 $stack[$key] = $this->$key->toArray();
-            } elseif (! is_array($this->$key)) {
+            } elseif (!is_array($this->$key)) {
                 $stack[$key] = $this->$key;
             } elseif (is_array($this->$key)) {
                 if (is_int(key($this->$key))) {
                     $stack[$key] = array_map(
-                        static function ($value) {
+                        static function($value) {
                             return $value instanceof self
                                 ? $value->toArray()
                                 : $value;
                         },
-                        $this->$key
+                        $this->$key,
                     );
                 } else {
                     $stack[$key] = $this->$key;
@@ -236,17 +248,17 @@ abstract class AbstractObject
 
             if ($value instanceof self) {
                 $stack[$key] = $value->toArray();
-            } elseif (! is_array($value)) {
+            } elseif (!is_array($value)) {
                 $stack[$key] = $value;
             } elseif (is_array($value)) {
                 if (is_int(key($value))) {
                     $stack[$key] = array_map(
-                        static function ($value) {
+                        static function($value) {
                             return $value instanceof self
                                 ? $value->toArray()
                                 : $value;
                         },
-                        $value
+                        $value,
                     );
                 } else {
                     $stack[$key] = $value;
@@ -266,7 +278,7 @@ abstract class AbstractObject
     {
         return json_encode(
             $this->toArray(),
-            intval($options)
+            intval($options),
         );
     }
 
@@ -279,14 +291,14 @@ abstract class AbstractObject
     {
         return Type::create(
             $this->type,
-            $this->toArray()
+            $this->toArray(),
         );
     }
 
     /**
      * Extend current type properties
      *
-     * @param mixed  $default
+     * @param mixed $default
      */
     public function extend(string $property, mixed $default = null): void
     {
@@ -294,7 +306,7 @@ abstract class AbstractObject
             return;
         }
 
-        if (! \array_key_exists($property, $this->_props)) {
+        if (!\array_key_exists($property, $this->_props)) {
             $this->_props[$property] = $default;
         }
     }
@@ -311,7 +323,7 @@ abstract class AbstractObject
     /**
      * Magical setter method
      *
-     * @param mixed  $value
+     * @param mixed $value
      */
     public function __set(string $name, $value): void
     {
@@ -338,6 +350,7 @@ abstract class AbstractObject
         // Getters
         if (strpos($name, 'get') === 0) {
             $attr = lcfirst(substr($name, 3));
+
             return $this->get($attr);
         }
 
@@ -345,13 +358,14 @@ abstract class AbstractObject
         if (strpos($name, 'set') === 0) {
             if (count($arguments) === 1) {
                 $attr = lcfirst(substr($name, 3));
+
                 return $this->set($attr, $arguments[0]);
             } else {
                 throw new Exception(
                     sprintf(
                         'Expected exactly one argument for method "%s()"',
-                        $name
-                    )
+                        $name,
+                    ),
                 );
             }
         }
@@ -359,8 +373,8 @@ abstract class AbstractObject
         throw new Exception(
             sprintf(
                 'Method "%s" is not defined',
-                $name
-            )
+                $name,
+            ),
         );
     }
 }

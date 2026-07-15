@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Server;
 
 use ActivityPhp\Server;
+use ActivityPhp\Server\Http\Request;
 use ActivityPhp\Server\Http\Request as HttpRequest;
 use ActivityPhp\Type\Util;
 use Exception;
@@ -98,6 +99,18 @@ abstract class Helper
                           ->get('sleep'),
                 )
                 ->get($url),
+        );
+    }
+
+    public static function getPreparedRequest()
+    {
+        return new Request(
+            Server::server()
+                  ->config('http.timeout'),
+            Server::server()
+                  ->config('http.agent'),
+            Server::server()
+                  ->config('http.requestOptions'),
         );
     }
 }

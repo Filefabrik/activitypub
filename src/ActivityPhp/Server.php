@@ -85,14 +85,14 @@ final class Server
      *
      * @throws Exception
      */
-    public function config(
-        string $parameter,
-    ): mixed {
+    public function config(string $parameter): mixed
+    {
         return $this->configuration->getConfig($parameter);
     }
 
     /**
      * Get server instance with a static call
+     * Todo named preconfigured server-Instances
      *
      * @param array<string,string|int|array<string>> $settings
      *
@@ -100,11 +100,7 @@ final class Server
      */
     public static function server(array $settings = []): self
     {
-        if (is_null(self::$singleton)) {
-            self::$singleton = new self($settings);
-        }
-
-        return self::$singleton;
+        return self::$singleton ??= new self($settings);
     }
 
     /**

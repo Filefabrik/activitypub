@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the ActivityPhp package.
  *
@@ -12,9 +14,11 @@
 namespace ActivityPhp\Server\Actor;
 
 use ActivityPhp\Server;
-use ActivityPhp\Server\Http\Request;
 use ActivityPhp\Type;
+use ActivityPhp\Type\AbstractObject;
+use ActivityPhp\Type\Extended\AbstractActor;
 use Exception;
+use GuzzleHttp\Exception\GuzzleException;
 
 /**
  * \ActivityPhp\Server\ActorFactory provides a factory for server-side
@@ -23,37 +27,35 @@ use Exception;
 abstract class ActorFactory
 {
     /**
-     * @var null|\ActivityPhp\Server
+     * @var null|Server
      */
-    protected static $server;
+    protected static ?Server $server;
 
     /**
      * Create an actor from its profile url
      *
-     * @param  string $url
-     * @return \ActivityPhp\Type\Extended\AbstractActor
-     * @throws \Exception if actor does not exist
+     * @param string $url
+     *
+     * @return AbstractActor|AbstractObject
+     * @throws Exception|GuzzleException if actor does not exist
      */
-    public static function create(string $url)
+    public static function create(string $url): AbstractActor|AbstractObject
     {
         // Is it a local actor?
-        if (parse_url($url, PHP_URL_HOST) == self::$server->config('instance.host')
-         && parse_url($url, PHP_URL_PORT) == self::$server->config('instance.port')
-        ) {
+        if (self::isLocalRequest($url)) {
             return self::createLocalActor($url);
         }
 
         $content = json_decode(
-            (new Request(
-                self::$server->config('http.timeout'),
-                self::$server->config('http.agent')
-            ))->get($url),
-            true
+            Server\Helper::getPreparedRequest()
+                         ->get($url),
+            true,
         );
 
-        if (! is_array($content)
-            || ! count($content)
-            || ! isset($content['type'])
+        if (
+            !is_array($content)
+            || !count($content)
+            || !isset($content['type'])
         ) {
             throw new Exception('Actor fetching failed');
         }
@@ -64,14 +66,12 @@ abstract class ActorFactory
         // An actor must have a set of properties to be a valid
         // ActivityPhp profile
         foreach (['id', 'preferredUsername'] as $property) {
-            if ($actor->has($property)
-                && ! is_null($actor->$property)
-            ) {
+            if ($actor->hasNotNull($property)) {
                 continue;
             }
 
             throw new Exception(
-                "Actor MUST have a '$property' property."
+                sprintf('Actor MUST have a "%s" property.', $property),
             );
         }
 
@@ -79,55 +79,73 @@ abstract class ActorFactory
     }
 
     /**
-     * Inject a server instance
+     * Check the Request url handles against the own host
      *
-     * @param  \ActivityPhp\Server $server
+     * @param string $url
+     *
+     * @return bool
+     * @throws Exception
      */
-    public static function setServer(Server $server)
+    public static function isLocalRequest(string $url): bool
     {
-        self::$server = $server;
+        return parse_url($url, PHP_URL_HOST) == self::$server->config('instance.host')
+            && parse_url($url, PHP_URL_PORT) == self::$server->config('instance.port');
     }
 
     /**
      * Create an actor type from a profile id
      *
-     * @param  string $url
-     * @return string
+     * @param string $url
+     *
+     * @return AbstractObject|AbstractActor
+     * @throws Exception
      */
-    public static function createLocalActor(string $url)
+    public static function createLocalActor(string $url): AbstractObject|AbstractActor
     {
         return Type::create([
-            'id'   => $url,
-            'type' => 'Person',
-            'preferredUsername' => self::extractHandle($url)
+            'id'                => $url,
+            'type'              => 'Person',
+            'preferredUsername' => self::extractHandle($url),
         ]);
     }
 
     /**
      * Parse an actor handle from a profile id
      *
-     * @param  string $url
+     * @param string $url
+     *
      * @return string
+     * @throws Exception
      */
-    public static function extractHandle(string $url)
+    public static function extractHandle(string $url): string
     {
         $pattern = self::$server->config('instance.actorPath');
         $pattern = str_replace(
             ['<handle>', '@'],
             ['([\w\d\-]+)', '\@'],
-            $pattern
+            $pattern,
         );
 
-        if (! preg_match("#{$pattern}#", $url, $matches)) {
+        if (!preg_match("#{$pattern}#", $url, $matches)) {
             throw new Exception(
                 sprintf(
                     'Failed to extract username from URL "%s", pattern="%s"',
                     $url,
-                    $pattern
-                )
+                    $pattern,
+                ),
             );
         }
 
         return $matches[1];
+    }
+
+    /**
+     * Inject a server instance
+     *
+     * @param Server $server
+     */
+    public static function setServer(Server $server): void
+    {
+        self::$server = $server;
     }
 }
