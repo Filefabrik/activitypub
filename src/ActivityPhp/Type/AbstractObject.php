@@ -32,6 +32,252 @@ abstract class AbstractObject
      */
     private $_props = [];
 
+    public function hasNotNull(string $property, bool $strict = true)
+    {
+        return $this->has($property, $strict) && $this->notNull($property);
+    }
+
+    /**
+     * Checks that property exists
+     */
+    public function has(string $name, bool $strict = false): bool
+    {
+        if (property_exists($this, $name)) {
+            if (!array_key_exists($name, $this->_props)) {
+                $this->_props[$name] = $this->$name;
+            }
+
+            return true;
+        }
+
+        if (\array_key_exists($name, $this->_props)) {
+            return true;
+        }
+
+        if ($strict) {
+            // Defined properties
+            $allowed = Type::create($this->type)
+                           ->getProperties()
+            ;
+            sort($allowed);
+
+            throw new Exception(
+                sprintf(
+                    'Property "%s" is not defined. Type="%s", '.
+                    'Class="%s"'.PHP_EOL.'Allowed properties: %s',
+                    $name,
+                    $this->get('type'),
+                    static::class,
+                    implode(', ', $allowed),
+                ),
+            );
+        }
+
+        return false;
+    }
+
+    /**
+     * Get a list of all properties names
+     *
+     * @return array
+     */
+    public function getProperties()
+    {
+        return array_values(
+            array_unique(
+                array_merge(
+                    array_keys($this->_props),
+                    array_keys(
+                        array_diff_key(
+                            get_object_vars($this),
+                            ['_props' => '1'],
+                        ),
+                    ),
+                ),
+            ),
+        );
+    }
+
+    /**
+     * Standard getter method
+     *
+     * @param string $name
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function get(string $name): mixed
+    {
+        // Strict mode throws an exception when property is undefined
+        if (Config::get('undefined_properties') === 'strict') {
+            $this->has($name, true);
+            // Non-strict mode returns null when property is not defined
+        } elseif (!$this->has($name)) {
+            return null;
+        }
+
+        return $this->_props[$name];
+    }
+
+    /**
+     * Simply object Property not null
+     *
+     * @param string $property
+     *
+     * @return bool if not null returns true
+     * @throws Exception
+     */
+    public function notNull(string $property): bool
+    {
+        return !is_null($this->get($property));
+    }
+
+    /**
+     * Get a JSON
+     *
+     * @param int|null $options PHP JSON options
+     *
+     * @return string
+     */
+    public function toJson(?int $options = null): string
+    {
+        return json_encode(
+            $this->toArray(),
+            intval($options),
+        );
+    }
+
+    /**
+     * Get a list of all properties and their values
+     * as an associative array.
+     * Null values are not returned.
+     */
+    public function toArray(): array
+    {
+        $keys = array_keys(
+            array_filter(
+                get_object_vars($this),
+                static function($value, $key): bool {
+                    return !is_null($value) && $key !== '_props';
+                },
+                ARRAY_FILTER_USE_BOTH,
+            ),
+        );
+
+        $stack = [];
+
+        // native properties
+        foreach ($keys as $key) {
+            if ($this->$key instanceof self) {
+                $stack[$key] = $this->$key->toArray();
+            } elseif (!is_array($this->$key)) {
+                $stack[$key] = $this->$key;
+            } elseif (is_array($this->$key)) {
+                if (is_int(key($this->$key))) {
+                    $stack[$key] = array_map(
+                        static function($value) {
+                            return $value instanceof self
+                                ? $value->toArray()
+                                : $value;
+                        },
+                        $this->$key,
+                    );
+                } else {
+                    $stack[$key] = $this->$key;
+                }
+            }
+        }
+
+        // _props
+        foreach ($this->_props as $key => $value) {
+            if (is_null($value)) {
+                continue;
+            }
+
+            if ($value instanceof self) {
+                $stack[$key] = $value->toArray();
+            } elseif (!is_array($value)) {
+                $stack[$key] = $value;
+            } elseif (is_array($value)) {
+                if (is_int(key($value))) {
+                    $stack[$key] = array_map(
+                        static function($value) {
+                            return $value instanceof self
+                                ? $value->toArray()
+                                : $value;
+                        },
+                        $value,
+                    );
+                } else {
+                    $stack[$key] = $value;
+                }
+            }
+        }
+
+        return $stack;
+    }
+
+    /**
+     * Get a copy of current object and return a new instance
+     *
+     * @return self A new instance of this object
+     * @throws Exception
+     */
+    public function copy(): self
+    {
+        return Type::create(
+            $this->type,
+            $this->toArray(),
+        );
+    }
+
+    /**
+     * Extend current type properties
+     *
+     * @param mixed $default
+     */
+    public function extend(string $property, mixed $default = null): void
+    {
+        if ($this->has($property)) {
+            return;
+        }
+
+        if (!\array_key_exists($property, $this->_props)) {
+            $this->_props[$property] = $default;
+        }
+    }
+
+    /**
+     * Magical isset method
+     */
+    public function __isset(string $name): bool
+    {
+        return property_exists($this, $name)
+            || \array_key_exists($name, $this->_props);
+    }
+
+    /**
+     * Magical getter method
+     *
+     * @return mixed
+     */
+    public function __get(string $name)
+    {
+        return $this->get($name);
+    }
+
+    /**
+     * Magical setter method
+     *
+     * @param mixed $value
+     *
+     * @throws Exception
+     */
+    public function __set(string $name, mixed $value): void
+    {
+        $this->set($name, $value);
+    }
+
     /**
      * Standard setter method
      * - Perform content validation if a validator exists
@@ -108,236 +354,6 @@ abstract class AbstractObject
             // Scalars
             return $value;
         }
-    }
-
-    /**
-     * Standard getter method
-     *
-     * @return mixed
-     */
-    public function get(string $name)
-    {
-        // Strict mode throws an exception when property is undefined
-        if (Config::get('undefined_properties') === 'strict') {
-            $this->has($name, true);
-            // Non strict mode returns null when property is not defined
-        } elseif (!$this->has($name)) {
-            return null;
-        }
-
-        return $this->_props[$name];
-    }
-
-    public function notNull(string $property)
-    {
-        return !is_null($this->$property);
-    }
-
-    public function hasNotNull(string $property, bool $strict = true)
-    {
-        return $this->has($property, true) && $this->notNull($property);
-    }
-
-    /**
-     * Checks that property exists
-     */
-    public function has(string $name, bool $strict = false): bool
-    {
-        if (property_exists($this, $name)) {
-            if (!array_key_exists($name, $this->_props)) {
-                $this->_props[$name] = $this->$name;
-            }
-
-            return true;
-        }
-
-        if (\array_key_exists($name, $this->_props)) {
-            return true;
-        }
-
-        if ($strict) {
-            // Defined properties
-            $allowed = Type::create($this->type)
-                           ->getProperties()
-            ;
-            sort($allowed);
-
-            throw new Exception(
-                sprintf(
-                    'Property "%s" is not defined. Type="%s", '.
-                    'Class="%s"'.PHP_EOL.'Allowed properties: %s',
-                    $name,
-                    $this->get('type'),
-                    static::class,
-                    implode(', ', $allowed),
-                ),
-            );
-        }
-
-        return false;
-    }
-
-    /**
-     * Get a list of all properties names
-     *
-     * @return array
-     */
-    public function getProperties()
-    {
-        return array_values(
-            array_unique(
-                array_merge(
-                    array_keys($this->_props),
-                    array_keys(
-                        array_diff_key(
-                            get_object_vars($this),
-                            ['_props' => '1'],
-                        ),
-                    ),
-                ),
-            ),
-        );
-    }
-
-    /**
-     * Get a list of all properties and their values
-     * as an associative array.
-     * Null values are not returned.
-     */
-    public function toArray(): array
-    {
-        $keys = array_keys(
-            array_filter(
-                get_object_vars($this),
-                static function($value, $key): bool {
-                    return !is_null($value) && $key !== '_props';
-                },
-                ARRAY_FILTER_USE_BOTH,
-            ),
-        );
-
-        $stack = [];
-
-        // native properties
-        foreach ($keys as $key) {
-            if ($this->$key instanceof self) {
-                $stack[$key] = $this->$key->toArray();
-            } elseif (!is_array($this->$key)) {
-                $stack[$key] = $this->$key;
-            } elseif (is_array($this->$key)) {
-                if (is_int(key($this->$key))) {
-                    $stack[$key] = array_map(
-                        static function($value) {
-                            return $value instanceof self
-                                ? $value->toArray()
-                                : $value;
-                        },
-                        $this->$key,
-                    );
-                } else {
-                    $stack[$key] = $this->$key;
-                }
-            }
-        }
-
-        // _props
-        foreach ($this->_props as $key => $value) {
-            if (is_null($value)) {
-                continue;
-            }
-
-            if ($value instanceof self) {
-                $stack[$key] = $value->toArray();
-            } elseif (!is_array($value)) {
-                $stack[$key] = $value;
-            } elseif (is_array($value)) {
-                if (is_int(key($value))) {
-                    $stack[$key] = array_map(
-                        static function($value) {
-                            return $value instanceof self
-                                ? $value->toArray()
-                                : $value;
-                        },
-                        $value,
-                    );
-                } else {
-                    $stack[$key] = $value;
-                }
-            }
-        }
-
-        return $stack;
-    }
-
-    /**
-     * Get a JSON
-     *
-     * @param int $options PHP JSON options
-     */
-    public function toJson(?int $options = null): string
-    {
-        return json_encode(
-            $this->toArray(),
-            intval($options),
-        );
-    }
-
-    /**
-     * Get a copy of current object and return a new instance
-     *
-     * @return self A new instance of this object
-     */
-    public function copy(): self
-    {
-        return Type::create(
-            $this->type,
-            $this->toArray(),
-        );
-    }
-
-    /**
-     * Extend current type properties
-     *
-     * @param mixed $default
-     */
-    public function extend(string $property, mixed $default = null): void
-    {
-        if ($this->has($property)) {
-            return;
-        }
-
-        if (!\array_key_exists($property, $this->_props)) {
-            $this->_props[$property] = $default;
-        }
-    }
-
-    /**
-     * Magical isset method
-     */
-    public function __isset(string $name): bool
-    {
-        return property_exists($this, $name)
-            || \array_key_exists($name, $this->_props);
-    }
-
-    /**
-     * Magical setter method
-     *
-     * @param mixed $value
-     */
-    public function __set(string $name, $value): void
-    {
-        $this->set($name, $value);
-    }
-
-    /**
-     * Magical getter method
-     *
-     * @return mixed
-     */
-    public function __get(string $name)
-    {
-        return $this->get($name);
     }
 
     /**
