@@ -218,6 +218,25 @@ abstract class AbstractObject
     }
 
     /**
+     * Remove some parameters if not need
+     *
+     * @param ...$without
+     *
+     * @return array
+     * @since 0.9.1 filefabrik
+     */
+    public function toArrayWithout(...$without): array
+    {
+        $data = $this->toArray();
+
+        foreach ($without as $item) {
+            unset($data[$item]);
+        }
+
+        return $data;
+    }
+
+    /**
      * Get a copy of current object and return a new instance
      *
      * @return self A new instance of this object
