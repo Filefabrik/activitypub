@@ -30,20 +30,21 @@ abstract class ValidatorTools implements ValidatorInterface
     /**
      * Validate a map attribute value.
      *
-     * @param  string $type An attribute name
-     * @param  mixed  $map
-     * @param  object $container A valid container
+     * @param string $type      An attribute name
+     * @param mixed  $map
+     * @param object $container A valid container
      */
     protected function validateMap($type, $map, $container): bool
     {
         // A map
-        if (! is_array($map)) {
+        if (!is_array($map)) {
             return false;
         }
 
         foreach ($map as $key => $value) {
-            if (! Util::validateBcp47($key)
-                || ! Validator::validate($type, $value, $container)
+            if (
+                !Util::validateBcp47($key)
+                || !Validator::validate($type, $value, $container)
             ) {
                 return false;
             }
@@ -55,9 +56,9 @@ abstract class ValidatorTools implements ValidatorInterface
     /**
      * Validate an attribute value
      *
-     * @param  mixed $value
-     * @param  mixed $container An object
-     * @param  callable $callback A dedicated validator
+     * @param mixed    $value
+     * @param mixed    $container An object
+     * @param callable $callback  A dedicated validator
      */
     public function validateListOrObject($value, $container, callable $callback): bool
     {
@@ -71,7 +72,7 @@ abstract class ValidatorTools implements ValidatorInterface
 
         if (is_array($value)) {
             // Can be empty
-            if (! count($value)) {
+            if (!count($value)) {
                 return true;
             }
 
@@ -83,7 +84,7 @@ abstract class ValidatorTools implements ValidatorInterface
             $value = Util::arrayToType($value);
         }
 
-        if (! is_object($value)) {
+        if (!is_object($value)) {
             return false;
         }
 
@@ -93,8 +94,8 @@ abstract class ValidatorTools implements ValidatorInterface
     /**
      * Validate a list of Collection
      *
-     * @param  array $collection
-     * @param  callable $callback A dedicated validator
+     * @param array    $collection
+     * @param callable $callback A dedicated validator
      */
     protected function validateObjectCollection(array $collection, callable $callback): bool
     {
@@ -112,16 +113,16 @@ abstract class ValidatorTools implements ValidatorInterface
     /**
      * Validate that a value is a string
      *
-     * @param  string $value
+     * @param string $value
      */
     protected function validateString($value): bool
     {
-        if (! is_string($value) || strlen($value) < 1) {
+        if (!is_string($value) || strlen($value) < 1) {
             throw new Exception(
                 sprintf(
                     'Value must be a non-empty string. Given: "%s"',
-                    print_r($value, true)
-                )
+                    print_r($value, true),
+                ),
             );
         }
 
@@ -131,11 +132,11 @@ abstract class ValidatorTools implements ValidatorInterface
     /**
      * A callback function for validateListOrObject method
      *
-     * It validate a Link or a named object
+     * It validates a Link or a named object
      */
     protected function getLinkOrNamedObjectValidator(): callable
     {
-        return static function ($item): bool {
+        return static function($item): bool {
             if (is_string($item)) {
                 return Util::validateUrl($item);
             }
@@ -169,13 +170,15 @@ abstract class ValidatorTools implements ValidatorInterface
      */
     protected function getLinkOrUrlObjectValidator(): callable
     {
-        return static function ($item): bool {
+        return static function($item): bool {
             if (is_array($item)) {
                 $item = Util::arrayToType($item);
             }
 
-            if (is_object($item)
-                && Util::isLinkOrUrlObject($item)) {
+            if (
+                is_object($item)
+                && Util::isLinkOrUrlObject($item)
+            ) {
                 return true;
             }
 
@@ -195,7 +198,7 @@ abstract class ValidatorTools implements ValidatorInterface
      */
     protected function getAttachmentValidator(): callable
     {
-        return static function ($item): bool {
+        return static function($item): bool {
             if (is_array($item)) {
                 $item = Util::arrayToType($item);
             }
@@ -221,12 +224,12 @@ abstract class ValidatorTools implements ValidatorInterface
      */
     protected function getQuestionAnswerValidator(): callable
     {
-        return static function ($item): bool {
+        return static function($item): bool {
             if (is_array($item)) {
                 $item = Util::arrayToType($item);
             }
 
-            if (! is_object($item)) {
+            if (!is_object($item)) {
                 return false;
             }
 
@@ -242,7 +245,7 @@ abstract class ValidatorTools implements ValidatorInterface
      */
     protected function getCollectionItemsValidator(): callable
     {
-        return static function ($item): bool {
+        return static function($item): bool {
             if (is_string($item)) {
                 return Util::validateUrl($item);
             }
@@ -251,7 +254,7 @@ abstract class ValidatorTools implements ValidatorInterface
                 $item = Util::arrayToType($item);
             }
 
-            if (! is_object($item)) {
+            if (!is_object($item)) {
                 return false;
             }
 
@@ -264,7 +267,7 @@ abstract class ValidatorTools implements ValidatorInterface
      */
     protected function getCollectionActorsValidator(): callable
     {
-        return static function ($item): bool {
+        return static function($item): bool {
             if (is_string($item)) {
                 return Util::validateUrl($item);
             }
@@ -273,12 +276,12 @@ abstract class ValidatorTools implements ValidatorInterface
                 $item = Util::arrayToType($item);
             }
 
-            if (! is_object($item)) {
+            if (!is_object($item)) {
                 return false;
             }
             // id must be filled
             if ($item instanceof AbstractActor) {
-                return ! is_null($item->id);
+                return !is_null($item->id);
             }
 
             return Util::validateLink($item);
