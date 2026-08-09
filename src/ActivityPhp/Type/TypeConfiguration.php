@@ -26,7 +26,7 @@ abstract class TypeConfiguration
      *
      * @var array
      */
-    protected static $configs = [
+    protected static array $configs = [
         // Which behavior for undefined properties
         'undefined_properties' => 'strict',
     ];
@@ -37,7 +37,7 @@ abstract class TypeConfiguration
      *
      * @var array
      */
-    protected static $allowed = [
+    protected static array $allowed = [
         'undefined_properties' => [
             'strict',    // Throw an exception when a property is not defined
             'ignore',    // Ignore key and value
@@ -45,24 +45,47 @@ abstract class TypeConfiguration
         ],
     ];
 
+    public static function setIgnore(): void
+    {
+        try {
+            self::set('undefined_properties', 'ignore');
+        } catch (Exception $e) {
+        }
+    }
+
+    public static function setStrict(): void
+    {
+        try {
+            self::set('undefined_properties', 'strict');
+        } catch (Exception $e) {
+        }
+    }
+
+    public static function setInclude(): void
+    {
+        try {
+            self::set('undefined_properties', 'strict');
+        } catch (Exception $e) {
+        }
+    }
+
     /**
      * Set a custom configuration.
      *
-     * @param  mixed  $value.
-     * @throws \Exception if $value is not allowed
+     * @param mixed $value .
+     *
+     * @throws Exception if $value is not allowed
      */
-    public static function set(string $name, $value): void
+    public static function set(string $name, mixed $value): void
     {
-        if (isset(self::$allowed[$name])
-            && ! in_array($value, self::$allowed[$name])
-        ) {
+        if (isset(self::$allowed[$name]) && !in_array($value, self::$allowed[$name])) {
             throw new Exception(
                 sprintf(
-                    'Configuration "%s" does not accept %s. Allowed: ',
+                    'Configuration "%s" does not accept %s. Allowed: "%s"',
                     $name,
                     $value,
-                    implode(', ', self::$allowed[$name])
-                )
+                    implode(', ', self::$allowed[$name]),
+                ),
             );
         }
 
@@ -72,9 +95,11 @@ abstract class TypeConfiguration
     /**
      * Get a type configuration.
      *
+     * @param string $name
+     *
      * @return mixed
      */
-    public static function get(string $name)
+    public static function get(string $name): mixed
     {
         return self::$configs[$name] ?? null;
     }

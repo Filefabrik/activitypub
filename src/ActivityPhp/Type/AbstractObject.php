@@ -30,9 +30,9 @@ abstract class AbstractObject
      *
      * @var array
      */
-    private $_props = [];
+    private array $_props = [];
 
-    public function hasNotNull(string $property, bool $strict = true)
+    public function hasNotNull(string $property, bool $strict = true): bool
     {
         return $this->has($property, $strict) && $this->notNull($property);
     }
@@ -81,7 +81,7 @@ abstract class AbstractObject
      *
      * @return array
      */
-    public function getProperties()
+    public function getProperties(): array
     {
         return array_values(
             array_unique(
@@ -253,7 +253,10 @@ abstract class AbstractObject
     /**
      * Extend current type properties
      *
-     * @param mixed $default
+     * @param string $property
+     * @param mixed  $default
+     *
+     * @throws Exception
      */
     public function extend(string $property, mixed $default = null): void
     {
@@ -271,14 +274,14 @@ abstract class AbstractObject
      */
     public function __isset(string $name): bool
     {
-        return property_exists($this, $name)
-            || \array_key_exists($name, $this->_props);
+        return property_exists($this, $name) || \array_key_exists($name, $this->_props);
     }
 
     /**
      * Magical getter method
      *
      * @return mixed
+     * @throws Exception
      */
     public function __get(string $name)
     {
@@ -288,7 +291,8 @@ abstract class AbstractObject
     /**
      * Magical setter method
      *
-     * @param mixed $value
+     * @param string $name
+     * @param mixed  $value
      *
      * @throws Exception
      */
@@ -305,13 +309,11 @@ abstract class AbstractObject
      * @param mixed  $value
      *
      * @return $this
+     * @throws Exception
      */
-    public function set($name, $value)
+    public function set(string $name, mixed $value): static
     {
-        if (
-            $name !== '@context'
-            && Config::get('undefined_properties') === 'strict'
-        ) {
+        if ($name !== '@context' && Config::get('undefined_properties') === 'strict') {
             $this->has($name, true);
         }
 
@@ -349,8 +351,9 @@ abstract class AbstractObject
      * @param mixed $value
      *
      * @return mixed
+     * @throws Exception
      */
-    private function transform($value)
+    private function transform(mixed $value): mixed
     {
         // Deep typing
         if (is_array($value)) {
@@ -365,7 +368,7 @@ abstract class AbstractObject
                     },
                     $value,
                 );
-                // Empty array, array that should not be casted as ActivityStreams types
+                // Empty array, array that should not be cast as ActivityStreams types
             } else {
                 return $value;
             }
@@ -379,18 +382,19 @@ abstract class AbstractObject
      * Overloading methods
      *
      * @return mixed
+     * @throws Exception
      */
     public function __call(string $name, ?array $arguments = [])
     {
         // Getters
-        if (strpos($name, 'get') === 0) {
+        if (str_starts_with($name, 'get')) {
             $attr = lcfirst(substr($name, 3));
 
             return $this->get($attr);
         }
 
         // Setters
-        if (strpos($name, 'set') === 0) {
+        if (str_starts_with($name, 'set')) {
             if (count($arguments) === 1) {
                 $attr = lcfirst(substr($name, 3));
 
