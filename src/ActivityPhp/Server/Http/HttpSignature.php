@@ -15,6 +15,7 @@ namespace ActivityPhp\Server\Http;
 
 use ActivityPhp\Server;
 use phpseclib3\Crypt\PublicKeyLoader;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -45,11 +46,33 @@ final class HttpSignature
         'signature',
     ];
 
+    public private(set) ?HttpSignatureDto $httpSignatureDto = null;
+
     /**
      * Inject a server instance
      */
-    public function __construct(public protected(set) Server $server)
+    public function __construct(
+        public protected(set) ?Server $server = null,
+        public private(set) ?LoggerInterface $logger = null {
+            get => $this->logger ??= $this->server->logger();
+        },
+        /**
+         * While setting the PublicKeyPem from the Distant user-Profile, we do not need to call the actor from the distant profile
+         *
+         * @var string|null
+         */
+        public private(set) ?string $publicKeyPem = null,
+    ) {
+    }
+
+    public function boot(Request $request): ?HttpSignatureDto
     {
+        $httpSignatureDto = $this->headerSignatureDto($request);
+        if (!$httpSignatureDto) {
+            return $this->httpSignatureDto = null;
+        }
+
+        return $this->httpSignatureDto = $httpSignatureDto;
     }
 
     /**
@@ -61,60 +84,67 @@ final class HttpSignature
      */
     public function verify(Request $request): bool
     {
+        /**
+         * first we extract the header signature
+         */
+        $httpSignatureDto = $this->boot($request);
+
+        $this->logger
+            ->debug('Signature', [$httpSignatureDto->signature])
+        ;
+        /**
+         * if pem directly set, maybe from run a Test use the pem
+         */
+        if (!$this->publicKeyPem) {
+            // otherwise take the distant user from the header signature
+            // Build a server-oriented actor
+            // Fetch the public key linked from keyId
+            $actor = $this->server->actor($httpSignatureDto->keyId);
+
+            $this->publicKeyPem = $actor->getPublicKeyPem();
+        }
+
+        $this->logger->debug('publicKeyPem', [$this->publicKeyPem]);
+
+        // Create a comparison string from the plaintext headers we got
+        // in the same order as was given in the signature header,
+        $recompiledHeaderString = $this->recompileHeaderData($httpSignatureDto->headers, $request);
+
+        // Verify that string using the public key and the original
+        // signature.
+        $rsa = PublicKeyLoader::loadPublicKey($this->publicKeyPem)
+                              ->withHash('sha256')
+        ;
+
+        return $rsa->verify($recompiledHeaderString, base64_decode($httpSignatureDto->signature, true));
+    }
+
+    /**
+     * @param Request $request
+     *
+     * @return HttpSignatureDto|null
+     */
+    public function headerSignatureDto(Request $request): ?HttpSignatureDto
+    {
         // Read the Signature header,
         $requestHeaderSignature = $request->headers->get('signature');
 
         if (!$requestHeaderSignature) {
-            $this->server->logger()
-                         ->info(
-                             'Signature header not found',
-                             [$request->headers->all()],
-                         )
-            ;
+            $this->logger->info(
+                'Signature header not found',
+                [$request->headers->all()],
+            );
 
-            return false;
+            return null;
         }
 
         // Split it into its parts (keyId, headers and signature)
         $parts = $this->splitSignature($requestHeaderSignature);
         if (!count($parts)) {
-            return false;
+            return null;
         }
 
-        $httpSignatureDto = HttpSignatureDto::fromArray($parts);
-
-        //  [$algorithm, $headers, $keyId, $signature] = $parts;
-        // todo remove extract
-        //extract($parts);
-
-        $this->server->logger()
-                     ->debug('Signature', [$httpSignatureDto->signature])
-        ;
-
-        // Build a server-oriented actor
-        // Fetch the public key linked from keyId
-        $actor = $this->server->actor($httpSignatureDto->keyId);
-
-        $publicKeyPem = $actor->getPublicKeyPem();
-
-        $this->server->logger()
-                     ->debug('publicKeyPem', [$publicKeyPem])
-        ;
-
-        // Create a comparison string from the plaintext headers we got
-        // in the same order as was given in the signature header,
-        $data = $httpSignatureDto->headers
-                |> trim(...)
-                |> (fn($x) => explode(' ', $x))
-                |> (fn($x) => $this->getPlainText($x, $request));
-
-        // Verify that string using the public key and the original
-        // signature.
-        $rsa = PublicKeyLoader::loadPublicKey($publicKeyPem)
-                              ->withHash('sha256')
-        ;
-
-        return $rsa->verify($data, base64_decode($httpSignatureDto->signature, true));
+        return HttpSignatureDto::fromArray($parts);
     }
 
     /**
@@ -123,12 +153,10 @@ final class HttpSignature
     public function splitSignature(string $signature): array
     {
         if (!preg_match(self::SIGNATURE_PATTERN, $signature, $matches)) {
-            $this->server->logger()
-                         ->info(
-                             'Signature pattern failed',
-                             [$signature],
-                         )
-            ;
+            $this->logger->info(
+                'Signature pattern failed',
+                [$signature],
+            );
 
             return [];
         }
@@ -146,24 +174,32 @@ final class HttpSignature
         }, ARRAY_FILTER_USE_KEY);
     }
 
+    public function recompileHeaderData(string $headerString, Request $request): string
+    {
+        return $headerString
+                |> trim(...)
+                |> (fn($x) => explode(' ', $x))
+                |> (fn($x) => $this->getPlainText($x, $request));
+    }
+
     /**
      * Get plain text that has been originally signed
      *
-     * @param array   $headers HTTP header keys
-     * @param Request $request
+     * @param string[] $headers HTTP header keys
+     * @param Request  $request
      *
      * @return string
      */
     private function getPlainText(array $headers, Request $request): string
     {
-        $strings   = [];
-        $strings[] = sprintf(
-            '(request-target) %s %s%s',
-            strtolower($request->getMethod()),
-            $request->getPathInfo(),
-            $request->getQueryString()
-                ? '?'.$request->getQueryString() : '',
-        );
+        $strings = [
+            sprintf(
+                '(request-target) %s %s%s',
+                strtolower($request->getMethod()),
+                $request->getPathInfo(),
+                $request->getQueryString() ? '?'.$request->getQueryString() : '',
+            ),
+        ];
 
         foreach ($headers as $key) {
             if ($request->headers->has($key)) {
