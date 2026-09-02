@@ -1,8 +1,8 @@
 <?php
 
-$iland = dirname(__DIR__).'/vendor/autoload.php';
-if (file_exists($iland)) {
-    require $iland;
+$standaloneDir = dirname(__DIR__).'/vendor/autoload.php';
+if (file_exists($standaloneDir)) {
+    require $standaloneDir;
 } else {
     // testing in app-packages in laravel
     $inParent = dirname(__DIR__, 3).'/vendor/autoload.php';
