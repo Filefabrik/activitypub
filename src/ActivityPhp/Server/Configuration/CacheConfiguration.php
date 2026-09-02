@@ -13,42 +13,41 @@ namespace ActivityPhp\Server\Configuration;
 
 use Exception;
 use Psr\Cache\CacheItemPoolInterface;
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 
 /**
  * Cache configuration stack
  */
-class CacheConfiguration extends AbstractConfiguration
+final class CacheConfiguration extends AbstractConfiguration
 {
     /**
      * @const default driver name
      */
-    const DEFAULT_DRIVER = '\Symfony\Component\Cache\Adapter\FilesystemAdapter';
+    public const string DEFAULT_DRIVER = '\Symfony\Component\Cache\Adapter\FilesystemAdapter';
 
     /**
      * @var string Cache type
      */
-    protected $type = 'filesystem';
+    protected string $type = 'filesystem';
 
     /**
      * @var bool
      */
-    protected $enabled = true;
+    protected bool $enabled = true;
 
     /**
      * @var string|CacheItemPoolInterface A cache pool or a driver name
      */
-    protected $pool = '\Symfony\Component\Cache\Adapter\FilesystemAdapter';
+    protected CacheItemPoolInterface|string $pool = '\Symfony\Component\Cache\Adapter\FilesystemAdapter';
 
     /**
      * @var string Cache stream
      */
-    protected $stream;
+    protected string $stream;
 
     /**
      * @var int Time To live in seconds
      */
-    protected $ttl = 3600;
+    protected int $ttl = 3600;
 
     /**
      * Dispatch configuration parameters
@@ -60,20 +59,21 @@ class CacheConfiguration extends AbstractConfiguration
         parent::__construct($params);
 
         if (!isset($params['stream'])) {
-            $this->stream = getcwd() . '/cache';
+            $this->stream = getcwd().'/cache';
         }
     }
 
     /**
      * Create cache pool instance
      *
-     * @return \Psr\Cache\CacheItemPoolInterface
+     * @return CacheItemPoolInterface|null
+     * @throws Exception
      */
     public function createPool(): ?CacheItemPoolInterface
     {
         if (is_string($this->pool) && !class_exists($this->pool)) {
             throw new Exception(
-                "Cache pool driver does not exist. Given='{$this->pool}'"
+                "Cache pool driver does not exist. Given='{$this->pool}'",
             );
         }
 
@@ -82,29 +82,30 @@ class CacheConfiguration extends AbstractConfiguration
         }
 
         // Create a filesystem pool
-        if ($this->type == 'filesystem' && $this->pool == self::DEFAULT_DRIVER) {
+        if ($this->type === 'filesystem' && $this->pool === self::DEFAULT_DRIVER) {
             return new $this->pool($this->ttl, 0, $this->stream);
         }
 
-        // Instanciate a pool with a custom driver name
+        // Instantiate a pool with a custom driver name
         if (is_string($this->pool)) {
             return new $this->pool();
         }
 
-        // An instanciated pool has been given as parameter
+        // An instantiated pool has been given as parameter
         if ($this->pool instanceof CacheItemPoolInterface) {
             return $this->pool;
         }
 
-        // An instanciated pool has been given as parameter but is not
+        // An instantiated pool has been given as parameter but is not
         // Psr\Cache compliant
-        if (is_object($this->pool)
+        if (
+            is_object($this->pool)
             && !($this->pool instanceof CacheItemPoolInterface)
         ) {
             $message = sprintf(
                 "Given cache instance '%s' does not respect '%s' definition.",
                 get_class($this->pool),
-                CacheItemPoolInterface::class
+                CacheItemPoolInterface::class,
             );
 
             throw new Exception($message);
@@ -113,8 +114,8 @@ class CacheConfiguration extends AbstractConfiguration
         // Finally throw an exception because cache configuration does
         // not satisfy requirements
         $message = sprintf(
-            "Cache pool has not been instanciated. Given parameter '%s'",
-            $this->pool
+            "Cache pool has not been instantiated. Given parameter '%s'",
+            $this->pool,
         );
 
         throw new Exception($message);
@@ -125,7 +126,7 @@ class CacheConfiguration extends AbstractConfiguration
      *
      * @return int
      */
-    public function getTtl()
+    public function getTtl(): int
     {
         return $this->ttl;
     }
