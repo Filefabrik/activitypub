@@ -73,7 +73,7 @@ final class CacheConfiguration extends AbstractConfiguration
     {
         if (is_string($this->pool) && !class_exists($this->pool)) {
             throw new Exception(
-                "Cache pool driver does not exist. Given='{$this->pool}'",
+                sprintf("Cache pool driver does not exist. Given='%s'", $this->pool),
             );
         }
 
@@ -82,7 +82,7 @@ final class CacheConfiguration extends AbstractConfiguration
         }
 
         // Create a filesystem pool
-        if ($this->type === 'filesystem' && $this->pool === self::DEFAULT_DRIVER) {
+        if (('filesystem' === $this->type) && ($this->pool === self::DEFAULT_DRIVER)) {
             return new $this->pool($this->ttl, 0, $this->stream);
         }
 
