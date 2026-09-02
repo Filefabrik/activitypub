@@ -1,23 +1,34 @@
 <?php
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+$iland = dirname(__DIR__).'/vendor/autoload.php';
+if (file_exists($iland)) {
+    require $iland;
+} else {
+    // testing in app-packages in laravel
+    $inParent = dirname(__DIR__, 3).'/vendor/autoload.php';
+    if (file_exists($inParent)) {
+        require $inParent;
+    }
+    //
+    require_once dirname(__DIR__).'/tests/ActivityPhp/MyCustomOntology.php';
+    require_once dirname(__DIR__).'/tests/ActivityPhp/MyCustomType.php';
+    require_once dirname(__DIR__).'/tests/ActivityPhp/MyCustomValidator.php';
+}
 
-if (substr(php_uname(), 0, 7) !== 'Windows') {
-
+if (!str_starts_with(php_uname(), 'Windows')) {
     $webservers = [
-        'local' => [
-            'host'   => 'localhost',
-            'port'   => 8000,
+        'local'   => [
+            'host' => 'localhost',
+            'port' => 8000,
         ],
         'distant' => [
-            'host'   => 'localhost',
-            'port'   => 8001,
+            'host' => 'localhost',
+            'port' => 8001,
         ],
     ];
 
     // Starts web servers
     foreach ($webservers as $name => $config) {
-
         extract($config);
 
         // Starts webserver
@@ -25,13 +36,13 @@ if (substr(php_uname(), 0, 7) !== 'Windows') {
             'php -S %s:%d %s >/dev/null 2>&1 & echo $!',
             $host,
             $port,
-            __DIR__ . "/WebServer/{$name}/router.php"
+            __DIR__."/WebServer/{$name}/router.php",
         );
 
         // Execute the command and store the process ID
-        $output = array();
+        $output = [];
         exec($command, $output);
-        $pid = (int) $output[0];
+        $pid = (int)$output[0];
 
         echo sprintf(
             '%s - %s web server started on %s:%d with PID %d',
@@ -39,8 +50,8 @@ if (substr(php_uname(), 0, 7) !== 'Windows') {
             $name,
             $host,
             $port,
-            $pid
-        ) . PHP_EOL;
+            $pid,
+        ).PHP_EOL;
 
         $webservers[$name]['pid'] = $pid;
     }
@@ -53,9 +64,9 @@ if (substr(php_uname(), 0, 7) !== 'Windows') {
                 '%s - Killing %s web server process with ID %d',
                 date('r'),
                 $name,
-                $pid
-            ) . PHP_EOL;
-            exec('kill ' . $pid);
+                $pid,
+            ).PHP_EOL;
+            exec('kill '.$pid);
         }
     });
 }

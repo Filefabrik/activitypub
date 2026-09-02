@@ -88,7 +88,9 @@ final class HttpSignature
          * first we extract the header signature
          */
         $httpSignatureDto = $this->boot($request);
-
+        if (!$httpSignatureDto) {
+            return false;
+        }
         $this->logger
             ->debug('Signature', [$httpSignatureDto->signature])
         ;

@@ -35,9 +35,9 @@ final class CacheConfiguration extends AbstractConfiguration
     protected bool $enabled = true;
 
     /**
-     * @var string|CacheItemPoolInterface A cache pool or a driver name
+     * @var string A cache pool or a driver name
      */
-    protected CacheItemPoolInterface|string $pool = '\Symfony\Component\Cache\Adapter\FilesystemAdapter';
+    protected $pool = '\Symfony\Component\Cache\Adapter\FilesystemAdapter';
 
     /**
      * @var string Cache stream
