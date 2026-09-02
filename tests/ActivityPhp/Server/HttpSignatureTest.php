@@ -4,18 +4,17 @@ namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\HttpSignature;
-use ActivityPhp\Type;
 use Exception;
+use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
-use phpseclib3\Crypt\PublicKeyLoader;
 
 /*
  * These scenarios are around verifying an HTTP signature
  *
  * Requests are sent from localhost:8001 (distant)
  */
-class HttpSignatureTest extends TestCase
+final class HttpSignatureTest extends TestCase
 {
     /**
      * Check that a given request is correctly signed
@@ -23,12 +22,12 @@ class HttpSignatureTest extends TestCase
     public function testValidSignature()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger' => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'  => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $payload = json_encode([]);
@@ -42,9 +41,11 @@ class HttpSignatureTest extends TestCase
 
         $rsa = PublicKeyLoader::loadPrivateKey(
             file_get_contents(
-                dirname(__DIR__, 2) . '/WebServer/distant/keys/private.pem'
-            )
-        )->withHash('sha256'); // private key
+                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
+            ),
+        )
+                              ->withHash('sha256')
+        ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
 
@@ -54,19 +55,24 @@ class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
         $request = Request::create(
-            'http://localhost:8000' . $path,
+            'http://localhost:8000'.$path,
             'POST',
             [], // parameters
             [], // cookies
             [], // files
             $_SERVER,
-            $payload
+            $payload,
         );
 
         $request->headers->set('accept', 'application/activity+json');
 
         // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set('Signature', 'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="' . base64_encode($signature) . '"');
+        $request->headers->set(
+            'Signature',
+            'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="'.base64_encode(
+                $signature,
+            ).'"',
+        );
         $request->headers->set('host', $host);
         $request->headers->set('date', $date);
 
@@ -75,7 +81,7 @@ class HttpSignatureTest extends TestCase
         // Assert verify method returns true
         $this->assertEquals(
             true,
-            $httpSignature->verify($request)
+            $httpSignature->verify($request),
         );
     }
 
@@ -86,37 +92,39 @@ class HttpSignatureTest extends TestCase
     public function testSplittingSignature()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger' => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'  => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $verifier = new HttpSignature($server);
 
         // Split a signature with headers but no algorithm
-        $signature = 'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg=="';
+        $signature =
+            'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg=="';
 
         $split = $verifier->splitSignature($signature);
 
         $this->assertEquals($split, [
-            'keyId' => 'http://localhost:8001/accounts/bob#main-key',
+            'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => '',
-            'headers' =>  ' host date',
+            'headers'   => ' host date',
             'signature' => 'FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg==',
         ]);
 
         // Split a signature with headers and algorithm
-        $signature = 'keyId="http://localhost:8001/accounts/bob#main-key",algorithm="rsa-sha256",headers="(request-target) host date",signature="FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg=="';
+        $signature =
+            'keyId="http://localhost:8001/accounts/bob#main-key",algorithm="rsa-sha256",headers="(request-target) host date",signature="FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg=="';
 
         $split = $verifier->splitSignature($signature);
 
         $this->assertEquals($split, [
-            'keyId' => 'http://localhost:8001/accounts/bob#main-key',
+            'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => 'rsa-sha256',
-            'headers' =>  ' host date',
+            'headers'   => ' host date',
             'signature' => 'FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg==',
         ]);
 
@@ -124,14 +132,15 @@ class HttpSignatureTest extends TestCase
         // For informtion, the following signature is false, no problem here as
         // we're only testing split HTTP signature component. Verification is
         // made after
-        $signature = 'keyId="http://localhost:8001/accounts/bob#main-key",algorithm="rsa-sha256",headers="(request-target) host content-type digest date",signature="FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg=="';
+        $signature =
+            'keyId="http://localhost:8001/accounts/bob#main-key",algorithm="rsa-sha256",headers="(request-target) host content-type digest date",signature="FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg=="';
 
         $split = $verifier->splitSignature($signature);
 
         $this->assertEquals($split, [
-            'keyId' => 'http://localhost:8001/accounts/bob#main-key',
+            'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => 'rsa-sha256',
-            'headers' =>  ' host content-type digest date',
+            'headers'   => ' host content-type digest date',
             'signature' => 'FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg==',
         ]);
     }
@@ -143,12 +152,12 @@ class HttpSignatureTest extends TestCase
     public function testValidSignatureWithFallbackHeaders()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger' => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'  => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $payload = json_encode([]);
@@ -161,10 +170,12 @@ class HttpSignatureTest extends TestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(
-                        file_get_contents(
-                            dirname(__DIR__, 2) . '/WebServer/distant/keys/private.pem'
-                        )
-                    )->withHash("sha256"); // private key
+            file_get_contents(
+                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
+            ),
+        )
+                              ->withHash("sha256")
+        ; // private key
 
         $plaintext = "(request-target) post $path\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -173,19 +184,22 @@ class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
         $request = Request::create(
-            'http://localhost:8000' . $path,
+            'http://localhost:8000'.$path,
             'POST',
             [], // parameters
             [], // cookies
             [], // files
             $_SERVER,
-            $payload
+            $payload,
         );
 
         $request->headers->set('accept', 'application/activity+json');
 
         // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set('Signature', 'keyId="http://localhost:8001/accounts/bob#main-key",signature="' . base64_encode($signature) . '"');
+        $request->headers->set(
+            'Signature',
+            'keyId="http://localhost:8001/accounts/bob#main-key",signature="'.base64_encode($signature).'"',
+        );
         $request->headers->set('host', $host);
         $request->headers->set('date', $date);
 
@@ -194,7 +208,7 @@ class HttpSignatureTest extends TestCase
         // Assert verify method returns true
         $this->assertEquals(
             true,
-            $httpSignature->verify($request)
+            $httpSignature->verify($request),
         );
     }
 
@@ -205,12 +219,12 @@ class HttpSignatureTest extends TestCase
     public function testWrongSignatureMissingSignatureHeader()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger' => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'  => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $payload = json_encode([]);
@@ -223,10 +237,12 @@ class HttpSignatureTest extends TestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(
-                file_get_contents(
-                    dirname(__DIR__, 2) . '/WebServer/distant/keys/private.pem'
-                )
-            )->withHash("sha256"); // private key
+            file_get_contents(
+                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
+            ),
+        )
+                              ->withHash("sha256")
+        ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -235,13 +251,13 @@ class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
         $request = Request::create(
-            'http://localhost:8000' . $path,
+            'http://localhost:8000'.$path,
             'POST',
             [], // parameters
             [], // cookies
             [], // files
             $_SERVER,
-            $payload
+            $payload,
         );
 
         $request->headers->set('accept', 'application/activity+json');
@@ -255,7 +271,7 @@ class HttpSignatureTest extends TestCase
         // Assert verify method returns false
         $this->assertEquals(
             false,
-            $httpSignature->verify($request)
+            $httpSignature->verify($request),
         );
     }
 
@@ -265,12 +281,12 @@ class HttpSignatureTest extends TestCase
     public function testWrongSignatureMissingKeyId()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger' => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'  => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $payload = json_encode([]);
@@ -283,10 +299,12 @@ class HttpSignatureTest extends TestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(
-                file_get_contents(
-                    dirname(__DIR__, 2) . '/WebServer/distant/keys/private.pem'
-                )
-            )->withHash("sha256"); // private key
+            file_get_contents(
+                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
+            ),
+        )
+                              ->withHash("sha256")
+        ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -295,19 +313,22 @@ class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
         $request = Request::create(
-            'http://localhost:8000' . $path,
+            'http://localhost:8000'.$path,
             'POST',
             [], // parameters
             [], // cookies
             [], // files
             $_SERVER,
-            $payload
+            $payload,
         );
 
         $request->headers->set('accept', 'application/activity+json');
 
         // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set('Signature', 'headers="(request-target) host date",signature="' . base64_encode($signature) . '"');
+        $request->headers->set(
+            'Signature',
+            'headers="(request-target) host date",signature="'.base64_encode($signature).'"',
+        );
         $request->headers->set('host', $host);
         $request->headers->set('date', $date);
 
@@ -316,7 +337,7 @@ class HttpSignatureTest extends TestCase
         // Assert verify method returns false
         $this->assertEquals(
             false,
-            $httpSignature->verify($request)
+            $httpSignature->verify($request),
         );
     }
 
@@ -326,12 +347,12 @@ class HttpSignatureTest extends TestCase
     public function testWrongSignatureMissingSignature()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger' => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'  => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $payload = json_encode([]);
@@ -344,10 +365,12 @@ class HttpSignatureTest extends TestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(
-                file_get_contents(
-                    dirname(__DIR__, 2) . '/WebServer/distant/keys/private.pem'
-                )
-            )->withHash("sha256"); // private key
+            file_get_contents(
+                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
+            ),
+        )
+                              ->withHash("sha256")
+        ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -356,19 +379,22 @@ class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
         $request = Request::create(
-            'http://localhost:8000' . $path,
+            'http://localhost:8000'.$path,
             'POST',
             [], // parameters
             [], // cookies
             [], // files
             $_SERVER,
-            $payload
+            $payload,
         );
 
         $request->headers->set('accept', 'application/activity+json');
 
         // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set('Signature', 'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date"');
+        $request->headers->set(
+            'Signature',
+            'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date"',
+        );
         $request->headers->set('host', $host);
         $request->headers->set('date', $date);
 
@@ -377,7 +403,7 @@ class HttpSignatureTest extends TestCase
         // Assert verify method returns false
         $this->assertEquals(
             false,
-            $httpSignature->verify($request)
+            $httpSignature->verify($request),
         );
     }
 
@@ -389,12 +415,12 @@ class HttpSignatureTest extends TestCase
         $this->expectException(Exception::class);
 
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger' => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'  => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $payload = json_encode([]);
@@ -407,10 +433,12 @@ class HttpSignatureTest extends TestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(
-                file_get_contents(
-                    dirname(__DIR__, 2) . '/WebServer/distant/keys/private.pem'
-                )
-            )->withHash("sha256"); // private key
+            file_get_contents(
+                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
+            ),
+        )
+                              ->withHash("sha256")
+        ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -419,19 +447,24 @@ class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
         $request = Request::create(
-            'http://localhost:8000' . $path,
+            'http://localhost:8000'.$path,
             'POST',
             [], // parameters
             [], // cookies
             [], // files
             $_SERVER,
-            $payload
+            $payload,
         );
 
         $request->headers->set('accept', 'application/activity+json');
 
         // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set('Signature', 'keyId="http://localhost:8001/accounts/bobb#main-key",headers="(request-target) host date",signature="' . base64_encode($signature) . '"');
+        $request->headers->set(
+            'Signature',
+            'keyId="http://localhost:8001/accounts/bobb#main-key",headers="(request-target) host date",signature="'.base64_encode(
+                $signature,
+            ).'"',
+        );
         $request->headers->set('host', $host);
         $request->headers->set('date', $date);
 
@@ -445,12 +478,12 @@ class HttpSignatureTest extends TestCase
     public function testWrongSignatureNotVerifiedSignature()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger' => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'  => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $payload = json_encode([]);
@@ -463,10 +496,12 @@ class HttpSignatureTest extends TestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(
-                file_get_contents(
-                    dirname(__DIR__, 2) . '/WebServer/distant/keys/private.pem'
-                )
-            )->withHash("sha256"); // private key
+            file_get_contents(
+                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
+            ),
+        )
+                              ->withHash("sha256")
+        ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -475,19 +510,24 @@ class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
         $request = Request::create(
-            'http://localhost:8000' . $path,
+            'http://localhost:8000'.$path,
             'POST',
             [], // parameters
             [], // cookies
             [], // files
             $_SERVER,
-            $payload
+            $payload,
         );
 
         $request->headers->set('accept', 'application/activity+json');
 
         // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set('Signature', 'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="' . base64_encode($signature) . '"');
+        $request->headers->set(
+            'Signature',
+            'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="'.base64_encode(
+                $signature,
+            ).'"',
+        );
         $request->headers->set('host', $host);
         $request->headers->set('date', date('Y-m-d'));
 
@@ -496,7 +536,7 @@ class HttpSignatureTest extends TestCase
         // Assert verify method returns false
         $this->assertEquals(
             false,
-            $httpSignature->verify($request)
+            $httpSignature->verify($request),
         );
     }
 }

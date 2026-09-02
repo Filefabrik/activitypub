@@ -4,42 +4,41 @@ namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server;
 use ActivityPhp\Type;
-use PHPUnit\Framework\TestCase;
 use ActivityPhp\Type\Ontology;
 use Exception;
-use ActivityPhpTest\MyCustomOntology;
+use PHPUnit\Framework\TestCase;
 
 /*
  * These scenarios are around ontologies loading
  */
-class ServerOntologyTest extends TestCase
+final class ServerOntologyTest extends TestCase
 {
     /**
-     * Check that an ontology can be define from server configuration
+     * Check that an ontology can be defined from server configuration
      */
     public function testOntologyServerLoading()
     {
         $ontologies = [
-            'peertube'
+            'peertube',
         ];
 
         $server = new Server([
             'ontologies' => $ontologies,
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger'     => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'      => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $person = Type::create('Person', ['playlists' => 'bob']);
 
         $this->assertEquals(
             'bob',
-            $person->getPlaylists()
+            $person->getPlaylists(),
         );
-        
+
         Ontology::clear();
     }
 
@@ -48,54 +47,56 @@ class ServerOntologyTest extends TestCase
      */
     public function testAddCustomOntology()
     {
+        // because of phpstan bug
+
         $ontologies = [
-            'custom-ontology' => MyCustomOntology::class,
+            'custom-ontology' => \ActivityPhpTest\MyCustomOntology::class,
         ];
 
-        $server = new Server([
+        new Server([
             'ontologies' => $ontologies,
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger'     => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'      => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $person = Type::create('Person', ['myOntologyField' => 'bob']);
 
         $this->assertEquals(
             'bob',
-            $person->myOntologyField
+            $person->myOntologyField,
         );
 
         Ontology::clear();
-	}
+    }
 
     /**
-     * Check that an ontology can be define from server configuration
+     * Check that an ontology can be defined from server configuration
      */
     public function testLoadAllOntologiesServerLoading()
     {
         $ontologies = [
-            '*'
+            '*',
         ];
 
         $server = new Server([
             'ontologies' => $ontologies,
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger'     => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'      => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         $person = Type::create('Person', ['playlists' => 'bob']);
 
         $this->assertEquals(
             'bob',
-            $person->getPlaylists()
+            $person->getPlaylists(),
         );
 
         Ontology::clear();
@@ -109,17 +110,17 @@ class ServerOntologyTest extends TestCase
         $this->expectException(Exception::class);
 
         $ontologies = [
-            'undefined'
+            'undefined',
         ];
 
         $server = new Server([
             'ontologies' => $ontologies,
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger'     => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'      => [
                 'enabled' => false,
-            ]
+            ],
         ]);
     }
 }

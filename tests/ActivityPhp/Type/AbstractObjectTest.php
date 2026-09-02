@@ -7,7 +7,7 @@ use ActivityPhpTest\MyCustomType;
 use Exception;
 use PHPUnit\Framework\TestCase;
 
-class AbstractObjectTest extends TestCase
+final class AbstractObjectTest extends TestCase
 {
     /**
      * Test valid setters
@@ -16,7 +16,7 @@ class AbstractObjectTest extends TestCase
     {
         $type = Type::create('ObjectType');
 
-        $value = 'http://example1.com';
+        $value    = 'http://example1.com';
         $type->id = $value;
         $this->assertEquals($value, $type->id);
 
@@ -36,7 +36,7 @@ class AbstractObjectTest extends TestCase
     {
         $type = Type::create('ObjectType');
 
-        $value = 'http://example1.com';
+        $value    = 'http://example1.com';
         $type->id = $value;
         $this->assertEquals($value, $type->id);
 
@@ -86,7 +86,7 @@ class AbstractObjectTest extends TestCase
      * tests getProperties() method
      */
     public function testGetProperties()
-    {	
+    {
         $expected = [
             'type',
             'id',
@@ -98,12 +98,13 @@ class AbstractObjectTest extends TestCase
             'rel',
             'height',
             'preview',
-            'width'
+            'width',
         ];
 
         $this->assertEquals(
-            $expected, 
-            Type::create('Link')->getProperties()
+            $expected,
+            Type::create('Link')
+                ->getProperties(),
         );
     }
 
@@ -111,7 +112,7 @@ class AbstractObjectTest extends TestCase
      * tests toArray() method
      */
     public function testToArrayWithEmptyProperties()
-    {	
+    {
         $expected = [
             'type' => 'Link',
             'name' => 'An example',
@@ -119,8 +120,9 @@ class AbstractObjectTest extends TestCase
         ];
 
         $this->assertEquals(
-            $expected, 
-            Type::create('Link', $expected)->toArray()
+            $expected,
+            Type::create('Link', $expected)
+                ->toArray(),
         );
     }
 
@@ -132,14 +134,15 @@ class AbstractObjectTest extends TestCase
         Type::add('MyCustomType', MyCustomType::class);
 
         $expected = [
-            'type' => 'MyCustomType',
+            'type'               => 'MyCustomType',
             'customFreeProperty' => 'Free value',
-            'streams' => [],
+            'streams'            => [],
         ];
 
         $this->assertEquals(
-            $expected, 
-            Type::create('MyCustomType', $expected)->toArray()
+            $expected,
+            Type::create('MyCustomType', $expected)
+                ->toArray(),
         );
     }
 
@@ -147,30 +150,31 @@ class AbstractObjectTest extends TestCase
      * tests toArray() method
      */
     public function testToArrayWithSomePropertiesSet()
-    {	
+    {
         $expected = [
             'type' => 'Link',
         ];
 
         $this->assertEquals(
-            $expected, 
-            Type::create('Link')->toArray()
+            $expected,
+            Type::create('Link')
+                ->toArray(),
         );
     }
-
 
     /**
      * tests toJson() method
      */
     public function testToJson()
-    {	
+    {
         $expected = [
             'type' => 'Link',
         ];
 
         $this->assertEquals(
             '{"type":"Link"}',
-            Type::create('Link')->toJson()
+            Type::create('Link')
+                ->toJson(),
         );
     }
 
@@ -178,7 +182,7 @@ class AbstractObjectTest extends TestCase
      * tests toJson() method
      */
     public function testToJsonWithSomeProperties()
-    {	
+    {
         $expected = [
             'type' => 'Link',
             'name' => 'An example',
@@ -187,7 +191,8 @@ class AbstractObjectTest extends TestCase
 
         $this->assertEquals(
             '{"type":"Link","name":"An example","href":"http:\/\/example.com"}',
-            Type::create($expected)->toJson()
+            Type::create($expected)
+                ->toJson(),
         );
     }
 
@@ -195,7 +200,7 @@ class AbstractObjectTest extends TestCase
      * tests toJson() method and PHP JSON options
      */
     public function testToJsonWithPhpOptions()
-    {	
+    {
         $expected = [
             'type' => 'Link',
             'name' => 'An example',
@@ -203,12 +208,13 @@ class AbstractObjectTest extends TestCase
         ];
 
         $this->assertEquals(
-            '{' . "\n" .
-'    "type": "Link",' . "\n" .
-'    "name": "An example",' . "\n" .
-'    "href": "http:\/\/example.com"' . "\n" .
-'}',
-            Type::create($expected)->toJson(JSON_PRETTY_PRINT)
+            '{'."\n".
+            '    "type": "Link",'."\n".
+            '    "name": "An example",'."\n".
+            '    "href": "http:\/\/example.com"'."\n".
+            '}',
+            Type::create($expected)
+                ->toJson(JSON_PRETTY_PRINT),
         );
     }
 
@@ -229,10 +235,10 @@ class AbstractObjectTest extends TestCase
     public function testHasCheck()
     {
         $object = Type::create('ObjectType');
-        
+
         $this->assertEquals(
             false,
-            $object->has('UndefinedProperty')
+            $object->has('UndefinedProperty'),
         );
     }
 }
