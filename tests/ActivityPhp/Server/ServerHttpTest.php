@@ -5,18 +5,18 @@ namespace ActivityPhpTest\Server;
 use ActivityPhp\Server;
 use PHPUnit\Framework\TestCase;
 
-class ServerHttpTest extends TestCase
+final class ServerHttpTest extends TestCase
 {
     public function testDefaultUserAgent()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger'   => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'    => [
                 'enabled' => false,
             ],
-            'http' => [],
+            'http'     => [],
             'instance' => [
                 'host' => 'custom.federated',
             ],
@@ -25,15 +25,20 @@ class ServerHttpTest extends TestCase
         //
         // PHPUnit >= 9
         if (method_exists($this, 'assertMatchesRegularExpression')) {
+            $agent = Server::server()
+                           ->config('http.agent')
+            ;
+
             $this->assertMatchesRegularExpression(
-                '/ActivityPhp\/\d.\d.\d \(\+https:\/\/custom.federated\)/',
-                Server::server()->config('http.agent')
+                '/ActivityPhp\/\d.1\d.\d \(\+https:\/\/custom.federated\)/',
+                $agent,
             );
-        // PHPUnit < 9
+            // PHPUnit < 9
         } else {
             $this->assertRegExp(
                 '/ActivityPhp\/\d.\d.\d \(\+https:\/\/custom.federated\)/',
-                Server::server()->config('http.agent')
+                Server::server()
+                      ->config('http.agent'),
             );
         }
     }
@@ -41,14 +46,14 @@ class ServerHttpTest extends TestCase
     public function testUserAgentCustomization()
     {
         $server = new Server([
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger'   => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'    => [
                 'enabled' => false,
             ],
-            'http' => [
-                'agent' => "MyUserAgent"
+            'http'     => [
+                'agent' => "MyUserAgent",
             ],
             'instance' => [
                 'host' => 'custom.federated',
@@ -56,8 +61,9 @@ class ServerHttpTest extends TestCase
         ]);
 
         $this->assertEquals(
-            Server::server()->config('http.agent'),
-            "MyUserAgent"
+            Server::server()
+                  ->config('http.agent'),
+            "MyUserAgent",
         );
     }
 }
