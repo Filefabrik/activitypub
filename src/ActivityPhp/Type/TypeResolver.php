@@ -1,5 +1,6 @@
 <?php
 
+declare (strict_types=1);
 /*
  * This file is part of the ActivityPhp package.
  *
@@ -23,78 +24,119 @@ abstract class TypeResolver
     /**
      * A list of core types
      *
-     * @var array
+     * @var string[]
      */
-    protected static $coreTypes = [
-        'Activity', 'Collection', 'CollectionPage',
-        'IntransitiveActivity', 'Link', 'ObjectType',
-        'OrderedCollection', 'OrderedCollectionPage',
-        'Object'
+    protected static array $coreTypes = [
+        'Activity',
+        'Collection',
+        'CollectionPage',
+        'IntransitiveActivity',
+        'Link',
+        'ObjectType',
+        'OrderedCollection',
+        'OrderedCollectionPage',
+        'Object',
     ];
 
     /**
      * A list of actor types
      *
-     * @var array
+     * @var string[]
      */
-    protected static $actorTypes = [
-        'Application', 'Group', 'Organization', 'Person', 'Service'
+    protected static array $actorTypes = [
+        'Application',
+        'Group',
+        'Organization',
+        'Person',
+        'Service',
     ];
 
     /**
      * A list of activity types
      *
-     * @var array
+     * @var string[]
      */
-    protected static $activityTypes = [
-        'Accept', 'Add', 'Announce', 'Arrive', 'Block',
-        'Create', 'Delete', 'Dislike', 'Flag', 'Follow',
-        'Ignore', 'Invite', 'Join', 'Leave', 'Like', 'Listen',
-        'Move',  'Offer', 'Question', 'Read', 'Reject', 'Remove',
-        'TentativeAccept', 'TentativeReject', 'Travel', 'Undo',
-        'Update', 'View',
+    protected static array $activityTypes = [
+        'Accept',
+        'Add',
+        'Announce',
+        'Arrive',
+        'Block',
+        'Create',
+        'Delete',
+        'Dislike',
+        'Flag',
+        'Follow',
+        'Ignore',
+        'Invite',
+        'Join',
+        'Leave',
+        'Like',
+        'Listen',
+        'Move',
+        'Offer',
+        'Question',
+        'Read',
+        'Reject',
+        'Remove',
+        'TentativeAccept',
+        'TentativeReject',
+        'Travel',
+        'Undo',
+        'Update',
+        'View',
     ];
 
     /**
      * A list of object types
      *
-     * @var array
+     * @var string[]
      */
-    protected static $objectTypes = [
-        'Article', 'Audio', 'Document', 'Event', 'Image',
-        'Mention', 'Note', 'Page', 'Place', 'Profile',
-        'Relationship', 'Tombstone', 'Video',
+    protected static array $objectTypes = [
+        'Article',
+        'Audio',
+        'Document',
+        'Event',
+        'Image',
+        'Mention',
+        'Note',
+        'Page',
+        'Place',
+        'Profile',
+        'Relationship',
+        'Tombstone',
+        'Video',
     ];
 
     /**
      * A list of custom types
-     *
-     * @var array
+     ** @var string[]
      */
-    protected static $customTypes = [];
+    protected static array $customTypes = [];
 
     /**
      * A list of dialect types
      *
-     * @var array
+     * @var string[]
      */
-    protected static $dialectTypes = [];
+    protected static array $dialectTypes = [];
 
     /**
      * Add a custom type definition in the pool.
      *
-     * @param  string $name A short name.
-     * @param  string $class Fully qualified class name.
+     * @param string $name  A short name.
+     * @param string $class Fully qualified class name.
+     *
      * @throws \Exception if class does not exist
      */
-    public static function addCustomType(string $name, string $class)
+    public static function addCustomType(string $name, string $class): void
     {
         if (!class_exists($class)) {
             throw new Exception(
                 sprintf(
                     'Class "%s" is not defined',
-                    $class
-                )
+                    $class,
+                ),
             );
         }
 
@@ -104,11 +146,13 @@ abstract class TypeResolver
     /**
      * Get namespaced class for a given short type
      *
-     * @param  string $type
-     * @return string Related namespace
+     * @param string $type
+     *
+     * @return string|ObjectType Related namespace
      * @throw  \Exception if a namespace was not found.
+     * @throws Exception
      */
-    public static function getClass($type)
+    public static function getClass(string $type): ObjectType|string
     {
         $ns = __NAMESPACE__;
 
@@ -119,10 +163,11 @@ abstract class TypeResolver
         switch ($type) {
             // Custom dialect types
             case in_array($type, self::$dialectTypes):
-                $class = new ObjectType();
+                $class       = new ObjectType();
                 $class->type = $type;
+
                 return $class;
-            // Custom classes by facades
+                // Custom classes by facades
             case isset(self::$customTypes[$type]):
                 return self::$customTypes[$type];
             case in_array($type, self::$coreTypes):
@@ -140,29 +185,33 @@ abstract class TypeResolver
             default:
                 if (TypeConfiguration::get('undefined_properties') == 'strict') {
                     throw new Exception(
-                        "Undefined scope for type '$type'"
+                        sprintf("Undefined scope for type '%s'", $type),
                     );
                 }
 
                 // Undefined types are defined on the fly
                 $class = new ObjectType();
+
                 $class->type = $type;
+
                 return $class;
         }
 
-        return $ns . '\\' . $type;
+        return $ns.'\\'.$type;
     }
 
     /**
      * Validate an object pool type with type attribute
      *
-     * @param  object $item
-     * @param  string $poolname An expected pool name
+     * @param object $item
+     * @param string $poolname An expected pool name
+     *
      * @return bool
      */
-    public static function isScope($item, string $poolname = 'all')
+    public static function isScope($item, string $poolname = 'all'): bool
     {
-        if (!is_object($item)
+        if (
+            !is_object($item)
             || !isset($item->type)
             || !is_string($item->type)
         ) {
@@ -182,10 +231,11 @@ abstract class TypeResolver
     /**
      * Verify that a type exists
      *
-     * @param  string $name
+     * @param string $name
+     *
      * @return bool
      */
-    public static function exists(string $name)
+    public static function exists(string $name): bool
     {
         return in_array(
             $name,
@@ -194,34 +244,35 @@ abstract class TypeResolver
                 self::$activityTypes,
                 self::$actorTypes,
                 self::$objectTypes,
-                self::$dialectTypes
-            )
+                self::$dialectTypes,
+            ),
         );
     }
 
     /**
      * Define a new dialect type
      *
-     * @param  string $name
+     * @param string $name
      */
-    public static function addDialectType(string $name)
+    public static function addDialectType(string $name): void
     {
         if (!self::exists($name)) {
-            array_push(self::$dialectTypes, $name);
+            self::$dialectTypes[] = $name;
         }
     }
 
     /**
      * Remove a dialect type
      *
-     * @param  string $name
+     * @param string $name
      */
-    public static function removeDialectType(string $name)
+    public static function removeDialectType(string $name): void
     {
         if (self::exists($name)) {
             foreach (self::$dialectTypes as $key => $value) {
                 if ($name == $value) {
                     array_splice(self::$dialectTypes, $key, 1);
+
                     return;
                 }
             }

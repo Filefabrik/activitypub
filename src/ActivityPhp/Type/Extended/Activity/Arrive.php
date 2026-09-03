@@ -26,10 +26,10 @@ use ActivityPhp\Type\Core\IntransitiveActivity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-arrive
  */
-class Arrive extends IntransitiveActivity
+final class Arrive extends AbstractIntransitiveActivity
 {
     /**
      * @var string
      */
-    protected $type = 'Arrive';
+    protected string $type = 'Arrive';
 }

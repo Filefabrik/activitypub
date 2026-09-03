@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Type\Extended\Activity\AbstractIntransitiveActivity;
+
 /**
  * \ActivityPhp\Type\Core\IntransitiveActivity is an implementation of
  * one of the Activity Streams Core Types.
@@ -23,10 +25,6 @@ namespace ActivityPhp\Type\Core;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#intransitiveactivities
  */
-class IntransitiveActivity extends AbstractActivity
+final class IntransitiveActivity extends AbstractIntransitiveActivity
 {
-    /**
-     * @var string
-     */
-    protected $type = 'IntransitiveActivity';
 }

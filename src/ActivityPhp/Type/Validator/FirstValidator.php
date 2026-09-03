@@ -17,5 +17,6 @@ namespace ActivityPhp\Type\Validator;
  * \ActivityPhp\Type\Validator\FirstValidator is a dedicated
  * validator for first attribute.
  */
-class FirstValidator extends CurrentValidator
-{}
+final class FirstValidator extends AbstractCurrentValidator
+{
+}

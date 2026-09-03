@@ -17,5 +17,6 @@ namespace ActivityPhp\Type\Validator;
  * \ActivityPhp\Type\Validator\ResultValidator is a dedicated
  * validator for result attribute.
  */
-class ResultValidator extends OriginValidator
-{}
+final class ResultValidator extends AbstractOriginValidator
+{
+}

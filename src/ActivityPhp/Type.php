@@ -76,9 +76,9 @@ abstract class Type
                 throw new Exception("Type parameter must have a 'type' key");
             }
         }
-
+        $useType = is_array($type) ? $type['type'] : $type;
         try {
-            $class = is_array($type) ? TypeResolver::getClass($type['type']) : TypeResolver::getClass($type);
+            $class = TypeResolver::getClass($useType);
         } catch (Exception $exception) {
             $message = json_encode($attributes, JSON_PRETTY_PRINT);
             throw new Exception(sprintf("%s\n%s", $exception->getMessage(), $message));

@@ -22,10 +22,10 @@ namespace ActivityPhp\Type\Extended\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-tentativeaccept
  */
-class TentativeAccept extends Accept
+class TentativeAccept extends AbstractAccept
 {
     /**
      * @var string
      */
-    protected $type = 'TentativeAccept';
+    protected string $type = 'TentativeAccept';
 }

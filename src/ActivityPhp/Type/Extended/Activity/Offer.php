@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\Activity;
-
 /**
  * \ActivityPhp\Type\Extended\Activity\Offer is an implementation of
  * one of the Activity Streams Extended Types.
@@ -24,10 +22,6 @@ use ActivityPhp\Type\Core\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-offer
  */
-class Offer extends Activity
+final class Offer extends AbstractOffer
 {
-    /**
-     * @var string
-     */
-    protected $type = 'Offer';
 }

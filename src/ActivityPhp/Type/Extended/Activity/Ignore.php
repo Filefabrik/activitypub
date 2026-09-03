@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\Activity;
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Ignore is an implementation of
@@ -24,10 +24,6 @@ use ActivityPhp\Type\Core\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-ignore
  */
-class Ignore extends Activity
+final class Ignore extends AbstractIgnore
 {
-    /**
-     * @var string
-     */
-    protected $type = 'Ignore';
 }

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Extended\AbstractActor;
 use Exception;
 
@@ -62,7 +62,7 @@ abstract class ValidatorTools implements ValidatorInterface
      */
     public function validateListOrObject($value, $container, callable $callback): bool
     {
-        Util::subclassOf($container, ObjectType::class, true);
+        Util::subclassOf($container, AbstractObjectType::class, true);
 
         // Not supported: Can be a JSON string
         // Must be a value like an URL, a text
@@ -208,7 +208,7 @@ abstract class ValidatorTools implements ValidatorInterface
                     return true;
                 }
 
-                return $item instanceof ObjectType;
+                return $item instanceof AbstractObjectType;
             }
 
             if (Util::validateUrl($item)) {

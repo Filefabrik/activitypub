@@ -17,5 +17,6 @@ namespace ActivityPhp\Type\Validator;
  * \ActivityPhp\Type\Validator\LastValidator is a dedicated
  * validator for last attribute.
  */
-class LastValidator extends CurrentValidator
-{}
+final class LastValidator extends AbstractCurrentValidator
+{
+}

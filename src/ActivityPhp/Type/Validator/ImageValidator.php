@@ -17,5 +17,6 @@ namespace ActivityPhp\Type\Validator;
  * \ActivityPhp\Type\Validator\ImageValidator is a dedicated
  * validator for image attribute.
  */
-class ImageValidator extends IconValidator
-{}
+final class ImageValidator extends AbstractIconValidator
+{
+}

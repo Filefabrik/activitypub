@@ -24,7 +24,7 @@ abstract class TypeConfiguration
     /**
      * Defaults
      *
-     * @var array
+     * @var array<string,string>
      */
     protected static array $configs = [
         // Which behavior for undefined properties
@@ -69,6 +69,11 @@ abstract class TypeConfiguration
         }
     }
 
+    public static function isStrict(): bool
+    {
+        return self::get('undefined_properties') === 'strict';
+    }
+
     /**
      * Set a custom configuration.
      *
@@ -97,9 +102,9 @@ abstract class TypeConfiguration
      *
      * @param string $name
      *
-     * @return mixed
+     * @return string|null
      */
-    public static function get(string $name): mixed
+    public static function get(string $name): ?string
     {
         return self::$configs[$name] ?? null;
     }

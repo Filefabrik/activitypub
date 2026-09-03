@@ -17,5 +17,6 @@ namespace ActivityPhp\Type\Validator;
  * \ActivityPhp\Type\Validator\LocationValidator is a dedicated
  * validator for location attribute.
  */
-class LocationValidator extends InReplyToValidator
-{}
+final class LocationValidator extends AbstractInReplyToValidator
+{
+}

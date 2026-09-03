@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Article is an implementation of
@@ -23,10 +23,10 @@ use ActivityPhp\Type\Core\ObjectType;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-article
  */
-class Article extends ObjectType
+final class Article extends AbstractObjectType
 {
     /**
      * @var string
      */
-    protected $type = 'Article';
+    protected string $type = 'Article';
 }

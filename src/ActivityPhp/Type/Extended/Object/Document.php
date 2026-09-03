@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Document is an implementation of
@@ -23,10 +23,10 @@ use ActivityPhp\Type\Core\ObjectType;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-document
  */
-class Document extends ObjectType
+final class Document extends AbstractObjectType
 {
     /**
      * @var string
      */
-    protected $type = 'Document';
+    protected string $type = 'Document';
 }

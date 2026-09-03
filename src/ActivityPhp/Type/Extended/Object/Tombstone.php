@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Tombstone is an implementation of
@@ -25,12 +25,12 @@ use ActivityPhp\Type\Core\ObjectType;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-tombstone
  */
-class Tombstone extends ObjectType
+final class Tombstone extends AbstractObjectType
 {
     /**
      * @var string
      */
-    protected $type = 'Tombstone';
+    protected string $type = 'Tombstone';
 
     /**
      * The type of the object that was deleted.
@@ -39,7 +39,7 @@ class Tombstone extends ObjectType
      *
      * @var string|null
      */
-    protected $formerType;
+    protected ?string $formerType = null;
 
     /**
      * A timestamp for when the object was deleted.
@@ -48,5 +48,5 @@ class Tombstone extends ObjectType
      *
      * @var string|null xsd:dateTime formatted
      */
-    protected $deleted;
+    protected ?string $deleted = null;
 }

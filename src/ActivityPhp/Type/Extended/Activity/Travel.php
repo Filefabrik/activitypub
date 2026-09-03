@@ -26,10 +26,10 @@ use ActivityPhp\Type\Core\IntransitiveActivity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-travel
  */
-class Travel extends IntransitiveActivity
+class Travel extends AbstractIntransitiveActivity
 {
     /**
      * @var string
      */
-    protected $type = 'Travel';
+    protected string$type = 'Travel';
 }

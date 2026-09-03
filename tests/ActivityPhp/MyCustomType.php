@@ -2,21 +2,21 @@
 
 namespace ActivityPhpTest;
 
-use ActivityPhp\Type\Extended\Actor\Person;
+use ActivityPhp\Type\Extended\Actor\AbstractPerson;
 
-class MyCustomType extends Person
+final class MyCustomType extends AbstractPerson
 {
     /**
      * A custom property
-     * 
+     *
      * @var null|string
      */
-    protected $customProperty;
+    protected null|string $customProperty = null;
 
     /**
      * A custom property without any validator
-     * 
+     *
      * @var mixed
      */
-    protected $customFreeProperty;
+    protected mixed $customFreeProperty = null;
 }

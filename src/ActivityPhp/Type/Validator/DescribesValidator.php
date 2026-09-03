@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Extended\Object\Profile;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -22,7 +22,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\DescribesValidator is a dedicated
  * validator for describes attribute.
  */
-class DescribesValidator implements ValidatorInterface
+final class DescribesValidator implements ValidatorInterface
 {
     /**
      * Validate an DESCRIBES attribute value
@@ -37,7 +37,7 @@ class DescribesValidator implements ValidatorInterface
 
         if (is_object($value)) {
             // MUST be an Object
-            return Util::subclassOf($value, ObjectType::class, true);
+            return Util::subclassOf($value, AbstractObjectType::class, true);
         }
 
         return false;

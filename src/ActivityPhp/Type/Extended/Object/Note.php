@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Note is an implementation of
@@ -24,10 +24,10 @@ use ActivityPhp\Type\Core\ObjectType;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-note
  */
-class Note extends ObjectType
+final class Note extends AbstractObjectType
 {
     /**
      * @var string
      */
-    protected $type = 'Note';
+    protected string $type = 'Note';
 }

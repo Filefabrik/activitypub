@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Extended\Object\Contracts\DocumentInterface;
+
 /**
  * \ActivityPhp\Type\Extended\Object\Audio is an implementation of
  * one of the Activity Streams Extended Types.
@@ -21,10 +24,10 @@ namespace ActivityPhp\Type\Extended\Object;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-audio
  */
-class Audio extends Document
+final class Audio extends AbstractObjectType implements DocumentInterface
 {
     /**
      * @var string
      */
-    protected $type = 'Audio';
+    protected string $type = 'Audio';
 }

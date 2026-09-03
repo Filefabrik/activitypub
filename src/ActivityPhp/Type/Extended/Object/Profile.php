@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Profile is an implementation of
@@ -26,17 +26,17 @@ use ActivityPhp\Type\Core\ObjectType;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-profile
  */
-class Profile extends ObjectType
+final class Profile extends AbstractObjectType
 {
     /**
      * @var string
      */
-    protected $type = 'Profile';
+    protected string $type = 'Profile';
 
     /**
      * Identify the object described by the Profile.
      *
-     * @var \ActivityPhp\Type\Core\ObjectType
+     * @var null|AbstractObjectType
      */
-    protected $describes;
+    protected ?AbstractObjectType $describes = null;
 }

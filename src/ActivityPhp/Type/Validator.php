@@ -28,44 +28,36 @@ abstract class Validator
      *
      * [ 'attributeName' => CustomValidatorClassName::class ]
      */
-    protected static $validators = [];
+    protected static array $validators = [];
 
     /**
      * Validate an attribute value for given attribute name and
      * container object.
      *
+     * @param string $name
      * @param mixed  $value
      * @param mixed  $container An object
-     * @throws \Exception if $container is not an object
+     *
+     * @return bool
+     * @throws Exception if $container is not an object
      */
-    public static function validate(string $name, $value, $container): bool
+    public static function validate(string $name, mixed $value, mixed $container): bool
     {
-        if (! is_object($container)) {
-            throw new Exception(
-                'Given container is not an object'
-            );
+        if (!is_object($container)) {
+            throw new Exception('Given container is not an object');
         }
 
         // Perform validation
-        if (isset(self::$validators[$name])
-            && TypeConfiguration::get('undefined_properties') === 'strict'
-        ) {
-            return self::$validators[$name]->validate(
-                $value,
-                $container
-            );
+        if (self::$validators[$name] ?? null && TypeConfiguration::isStrict()) {
+            return self::$validators[$name]->validate($value, $container);
         }
 
         // Try to load a default validator
-        $validatorName = sprintf(
-            '\ActivityPhp\Type\Validator\%sValidator',
-            ucfirst($name)
-        );
+        $validatorName = sprintf('\ActivityPhp\Type\Validator\%sValidator', ucfirst($name));
 
-        if (class_exists($validatorName)
-            && TypeConfiguration::get('undefined_properties') === 'strict'
-        ) {
+        if (class_exists($validatorName) && TypeConfiguration::isStrict()) {
             self::add($name, $validatorName);
+
             return self::validate($name, $value, $container);
         }
 
@@ -77,8 +69,9 @@ abstract class Validator
      * Add a new validator in the pool.
      * It checks that it implements Validator\Interface
      *
-     * @param string $name An attribute name to validate.
+     * @param string        $name  An attribute name to validate.
      * @param string|object $class A validator class name
+     *
      * @throws \Exception if validator class does not implement
      * \ActivityPhp\Type\Helper\ValidatorInterface
      */
@@ -86,13 +79,13 @@ abstract class Validator
     {
         $validator = new $class();
 
-        if (! ($validator instanceof ValidatorInterface)) {
+        if (!($validator instanceof ValidatorInterface)) {
             throw new Exception(
                 sprintf(
                     'Validator "%s" MUST implement "%s" interface',
                     get_class($validator),
-                    ValidatorInterface::class
-                )
+                    ValidatorInterface::class,
+                ),
             );
         }
 

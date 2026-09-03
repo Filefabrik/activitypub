@@ -18,12 +18,14 @@ use ActivityPhp\Server\Http\WebFingerFactory as WebFinger;
 use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
 use Exception;
+use GuzzleHttp\Exception\GuzzleException;
 
 /**
  * A server-oriented actor object
  */
 final class Actor
 {
+    private static string $pattern = '/^@?(?P<user>[\w\.\-]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/';
     /**
      * @var Server
      */
@@ -82,7 +84,7 @@ final class Actor
     private function isHandle(string $handle): bool
     {
         return (bool)preg_match(
-            '/^@?(?P<user>[\w\.\-]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/',
+            self::$pattern,
             $handle,
         );
     }
@@ -90,12 +92,13 @@ final class Actor
     /**
      * Get ActivityStream Actor
      *
-     * @param null $property
+     * @param null|string $property
      *
      * @return AbstractActor|string|array
      *
+     * @throws Exception
      */
-    public function get($property = null): AbstractActor|string|array
+    public function get(null|string $property = null): AbstractActor|string|array
     {
         if (is_null($property)) {
             return $this->actor;
@@ -109,7 +112,7 @@ final class Actor
      *
      * @param string $url A profile id
      *
-     * @throws Exception
+     * @throws Exception|GuzzleException
      */
     private function createActor(string $url): void
     {
@@ -146,8 +149,9 @@ final class Actor
      * Get WebFinger bound to a profile
      *
      * @return Http\WebFinger
+     * @throws Exception
      */
-    public function webfinger()
+    public function webfinger(): Http\WebFinger
     {
         // testing only
         $scheme = $this->server->config('instance.debug')

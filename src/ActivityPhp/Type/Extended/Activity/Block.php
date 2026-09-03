@@ -24,10 +24,10 @@ namespace ActivityPhp\Type\Extended\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-block
  */
-class Block extends Ignore
+final class Block extends AbstractIgnore
 {
     /**
      * @var string
      */
-    protected $type = 'Block';
+    protected string $type = 'Block';
 }

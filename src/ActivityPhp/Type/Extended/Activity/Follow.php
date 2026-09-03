@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\Activity;
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Follow is an implementation of
@@ -27,10 +27,10 @@ use ActivityPhp\Type\Core\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-follow
  */
-class Follow extends Activity
+final class Follow extends AbstractActivityAbstract
 {
     /**
      * @var string
      */
-    protected $type = 'Follow';
+    protected string $type = 'Follow';
 }

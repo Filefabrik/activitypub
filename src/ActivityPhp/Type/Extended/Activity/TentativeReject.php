@@ -22,10 +22,10 @@ namespace ActivityPhp\Type\Extended\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-tentativereject
  */
-class TentativeReject extends Reject
+final class TentativeReject extends AbstractReject
 {
     /**
      * @var string
      */
-    protected $type = 'TentativeReject';
+    protected string $type = 'TentativeReject';
 }

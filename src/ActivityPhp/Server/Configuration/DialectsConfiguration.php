@@ -12,21 +12,25 @@
 namespace ActivityPhp\Server\Configuration;
 
 use ActivityPhp\Type\Dialect;
+use Exception;
 
 /**
  * Dialects configuration stack
- */ 
-class DialectsConfiguration extends AbstractConfiguration
+ */
+final class DialectsConfiguration extends AbstractConfiguration
 {
     /**
      * Dispatch configuration parameters
-     * 
+     *
      * @param array $params
+     *
+     * @throws Exception
      */
     public function __construct(array $params = [])
     {
+        parent::__construct();
         foreach ($params as $dialect => $definitions) {
             Dialect::add($dialect, $definitions);
-        }    
+        }
     }
 }

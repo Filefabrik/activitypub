@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\Activity;
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Move is an implementation of
@@ -25,10 +25,10 @@ use ActivityPhp\Type\Core\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-move
  */
-class Move extends Activity
+final class Move extends AbstractActivityAbstract
 {
     /**
      * @var string
      */
-    protected $type = 'Move';
+    protected string $type = 'Move';
 }

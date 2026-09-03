@@ -23,10 +23,10 @@ use ActivityPhp\Type\Extended\AbstractActor;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-application
  */
-class Application extends AbstractActor
+final class Application extends AbstractActor
 {
     /**
      * @var string
      */
-    protected $type = 'Application';
+    protected string $type = 'Application';
 }

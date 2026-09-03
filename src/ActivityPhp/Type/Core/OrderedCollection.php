@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
+
 /**
  * \ActivityPhp\Type\Core\OrderedCollection is an implementation of one
  * of the Activity Streams Core Types.
@@ -22,10 +24,10 @@ namespace ActivityPhp\Type\Core;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#collections
  */
-class OrderedCollection extends Collection
+final class OrderedCollection extends AbstractCollection implements OrderedCollectionInterface
 {
     /**
      * @var string
      */
-    protected $type = 'OrderedCollection';
+    protected string $type = 'OrderedCollection';
 }

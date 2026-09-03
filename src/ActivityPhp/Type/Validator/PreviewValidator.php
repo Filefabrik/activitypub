@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Link;
-use ActivityPhp\Type\Core\ObjectType;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -22,21 +22,21 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\PreviewValidator is a dedicated
  * validator for preview attribute.
  */
-class PreviewValidator implements ValidatorInterface
+final class PreviewValidator implements ValidatorInterface
 {
     /**
      * Validate a preview value
      *
-     * @param  string|array|object $value
-     * @param  mixed  $container
+     * @param string|array|object $value
+     * @param mixed               $container
      */
     public function validate($value, $container): bool
     {
         // Container is an ObjectType or a Link
         Util::subclassOf(
             $container,
-            [ObjectType::class, Link::class],
-            true
+            [AbstractObjectType::class, Link::class],
+            true,
         );
 
         // URL

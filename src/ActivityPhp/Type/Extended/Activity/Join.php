@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\Activity;
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Join is an implementation of
@@ -24,10 +24,10 @@ use ActivityPhp\Type\Core\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-join
  */
-class Join extends Activity
+final class Join extends AbstractActivityAbstract
 {
     /**
      * @var string
      */
-    protected $type = 'Join';
+    protected string $type = 'Join';
 }

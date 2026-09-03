@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\IntransitiveActivity;
-
 /**
  * \ActivityPhp\Type\Extended\Activity\Question is an implementation of
  * one of the Activity Streams Extended Types.
@@ -29,12 +27,12 @@ use ActivityPhp\Type\Core\IntransitiveActivity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-move
  */
-class Question extends IntransitiveActivity
+final class Question extends AbstractIntransitiveActivity
 {
     /**
      * @var string
      */
-    protected $type = 'Question';
+    protected string $type = 'Question';
 
     /**
      * An exclusive option for a Question
@@ -43,11 +41,9 @@ class Question extends IntransitiveActivity
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-oneof
      *
-     * @var  array<\ActivityPhp\Type\Core\ObjectType>
-     *     | array<\ActivityPhp\Type\Core\Link>
-     *     | null
+     * @var  array<\ActivityPhp\Type\Core\AbstractObjectType>    | array<\ActivityPhp\Type\Core\Link>  | null
      */
-    protected $oneOf;
+    protected ?array $oneOf = null;
 
     /**
      * An inclusive option for a Question.
@@ -55,11 +51,9 @@ class Question extends IntransitiveActivity
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-anyof
      *
-     * @var  array<\ActivityPhp\Type\Core\ObjectType>
-     *     | array<\ActivityPhp\Type\Core\Link>
-     *     | null
+     * @var  array<\ActivityPhp\Type\Core\AbstractObjectType>| array<\ActivityPhp\Type\Core\Link> | null
      */
-    protected $anyOf;
+    protected ?array $anyOf = null;
 
     /**
      * Indicates that a question has been closed, and answers are no
@@ -67,11 +61,7 @@ class Question extends IntransitiveActivity
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-closed
      *
-     * @var  \ActivityPhp\Type\Core\ObjectType
-     *     | \ActivityPhp\Type\Core\Link
-     *     | \DateTime
-     *     | bool
-     *     | null
+     * @var  \ActivityPhp\Type\Core\AbstractObjectType    | \ActivityPhp\Type\Core\Link| \DateTime | bool  | null
      */
-    protected $closed;
+    protected \ActivityPhp\Type\Core\AbstractObjectType|\ActivityPhp\Type\Core\Link|bool|null|\DateTime $closed = null;
 }

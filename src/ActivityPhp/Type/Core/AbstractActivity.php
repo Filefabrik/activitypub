@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Server\Actor;
+
 /**
  * \ActivityPhp\Type\Core\AbstractActivity implements only common
  * attributes between Activity and IntransitiveActivity.
@@ -24,13 +26,8 @@ namespace ActivityPhp\Type\Core;
  * @see https://www.w3.org/TR/activitystreams-core/#activities
  * @see https://www.w3.org/TR/activitystreams-core/#intransitiveactivities
  */
-abstract class AbstractActivity extends ObjectType
+abstract class AbstractActivity extends AbstractObjectType
 {
-    /**
-     * @var string
-     */
-    protected $id;
-
     /**
      * Describes one or more entities that either performed or are
      * expected to perform the activity.
@@ -39,13 +36,9 @@ abstract class AbstractActivity extends ObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-actor
      *
-     * @var string
-     *    | \ActivityPhp\Type\Extended\AbstractActor
-     *    | array<Actor>
-     *    | array<Link>
-     *    | Link
+     * @var string| \ActivityPhp\Type\Extended\AbstractActor    | array<Actor>| array<Link>  | Link
      */
-    protected $actor;
+    protected Link|string|array|null|\ActivityPhp\Type\Extended\AbstractActor $actor = null;
 
     /**
      * The indirect object, or target, of the activity.
@@ -58,13 +51,9 @@ abstract class AbstractActivity extends ObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-target
      *
-     * @var string
-     *    | ObjectType
-     *    | array<ObjectType>
-     *    | Link
-     *    | array<Link>
+     * @var string| AbstractObjectType| array<AbstractObjectType>| Link| array<Link>
      */
-    protected $target;
+    protected Link|string|array|null|AbstractObjectType $target = null;
 
     /**
      * Describes the result of the activity.
@@ -74,12 +63,9 @@ abstract class AbstractActivity extends ObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-result
      *
-     * @var string
-     *    | ObjectType
-     *    | Link
-     *    | null
+     * @var string| AbstractObjectType| Link| null
      */
-    protected $result;
+    protected Link|string|null|AbstractObjectType $result = null;
 
     /**
      * An indirect object of the activity from which the
@@ -91,12 +77,9 @@ abstract class AbstractActivity extends ObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-origin
      *
-     * @var string
-     *    | ObjectType
-     *    | Link
-     *    | null
+     * @var string| AbstractObjectType| Link| null
      */
-    protected $origin;
+    protected Link|string|null|AbstractObjectType $origin = null;
 
     /**
      * One or more objects used (or to be used) in the completion of an
@@ -104,10 +87,7 @@ abstract class AbstractActivity extends ObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-instrument
      *
-     * @var string
-     *    | ObjectType
-     *    | Link
-     *    | null
+     * @var string| AbstractObjectType| Link| null
      */
-    protected $instrument;
+    protected Link|string|null|AbstractObjectType $instrument = null;
 }

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Core\Activity;
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
 use ActivityPhp\Type\Extended\Object\Relationship;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -23,21 +23,21 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\ObjectValidator is a dedicated
  * validator for object attribute.
  */
-class ObjectValidator implements ValidatorInterface
+final class ObjectValidator implements ValidatorInterface
 {
     /**
      * Validate an object value
      *
-     * @param  string|array|object $value
-     * @param  object              $container
+     * @param string|array|object $value
+     * @param object              $container
      */
     public function validate($value, $container): bool
     {
         // Container is an ObjectType or a Link
         Util::subclassOf(
             $container,
-            [Activity::class, Relationship::class],
-            true
+            [AbstractActivityAbstract::class, Relationship::class],
+            true,
         );
 
         // URL
@@ -67,8 +67,10 @@ class ObjectValidator implements ValidatorInterface
                     $item = Util::arrayToType($item);
                 }
 
-                if (is_object($item)
-                    && Util::subclassOf($item, [ObjectType::class], true)) {
+                if (
+                    is_object($item)
+                    && Util::subclassOf($item, [AbstractObjectType::class], true)
+                ) {
                     continue;
                 }
 

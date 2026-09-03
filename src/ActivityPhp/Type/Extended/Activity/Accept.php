@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\Activity;
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Accept is an implementation of
@@ -25,10 +25,6 @@ use ActivityPhp\Type\Core\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-accept
  */
-class Accept extends Activity
+final class Accept extends AbstractAccept
 {
-    /**
-     * @var string
-     */
-    protected $type = 'Accept';
 }

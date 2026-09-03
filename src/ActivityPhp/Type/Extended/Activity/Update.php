@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\Activity;
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Update is an implementation of
@@ -27,10 +27,10 @@ use ActivityPhp\Type\Core\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-update
  */
-class Update extends Activity
+final class Update extends AbstractActivityAbstract
 {
     /**
      * @var string
      */
-    protected $type = 'Update';
+    protected string $type = 'Update';
 }

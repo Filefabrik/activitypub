@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
+use ActivityPhp\Type\Core\Support\TraitCollectionPage;
+
 /**
  * \ActivityPhp\Type\Core\OrderedCollection is an implementation of one
  * of the Activity Streams Core Types.
@@ -26,18 +29,20 @@ namespace ActivityPhp\Type\Core;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#paging
  */
-class OrderedCollectionPage extends CollectionPage
+final class OrderedCollectionPage extends AbstractCollection implements OrderedCollectionInterface
 {
+    use TraitCollectionPage;
+
     /**
      * @var string
      */
-    protected $type = 'OrderedCollectionPage';
+    protected string $type = 'OrderedCollectionPage';
 
     /**
      * A non-negative integer value identifying the relative position
      * within the logical view of a strictly ordered collection.
      *
-     * @var int
+     * @var int|null
      */
-    protected $startIndex;
+    protected null|int $startIndex = null;
 }

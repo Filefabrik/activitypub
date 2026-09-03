@@ -13,9 +13,14 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Support\TraitValidateTime;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\UpdatedValidator is a dedicated
  * validator for updated attribute.
  */
-class UpdatedValidator extends EndTimeValidator
-{}
+final class UpdatedValidator implements ValidatorInterface
+{
+    use TraitValidateTime;
+}

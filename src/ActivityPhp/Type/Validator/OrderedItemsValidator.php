@@ -17,5 +17,6 @@ namespace ActivityPhp\Type\Validator;
  * \ActivityPhp\Type\Validator\OrderedItemsValidator is a dedicated
  * validator for orderedItems attribute.
  */
-class OrderedItemsValidator extends ItemsValidator
-{}
+final class OrderedItemsValidator extends AbstractItemsValidator
+{
+}

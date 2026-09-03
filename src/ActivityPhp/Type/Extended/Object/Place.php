@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Place is an implementation of
@@ -23,12 +23,12 @@ use ActivityPhp\Type\Core\ObjectType;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-place
  */
-class Place extends ObjectType
+final class Place extends AbstractObjectType
 {
     /**
      * @var string
      */
-    protected $type = 'Place';
+    protected string $type = 'Place';
 
     /**
      * Indicates the accuracy of position coordinates on a Place

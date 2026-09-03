@@ -13,9 +13,14 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Support\TraitValidateTime;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\StartTimeValidator is a dedicated
  * validator for startTime attribute.
  */
-class StartTimeValidator extends EndTimeValidator
-{}
+final class StartTimeValidator implements ValidatorInterface
+{
+    use TraitValidateTime;
+}

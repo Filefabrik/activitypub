@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Extended\Object\Contracts\DocumentInterface;
+
 /**
  * \ActivityPhp\Type\Extended\Object\Page is an implementation of
  * one of the Activity Streams Extended Types.
@@ -21,10 +24,10 @@ namespace ActivityPhp\Type\Extended\Object;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-page
  */
-class Page extends Document
+final class Page extends AbstractObjectType implements DocumentInterface
 {
     /**
      * @var string
      */
-    protected $type = 'Page';
+    protected string $type = 'Page';
 }

@@ -23,10 +23,10 @@ use ActivityPhp\Type\Extended\AbstractActor;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-organization
  */
-class Organization extends AbstractActor
+final class Organization extends AbstractActor
 {
     /**
      * @var string
      */
-    protected $type = 'Organization';
+    protected string $type = 'Organization';
 }

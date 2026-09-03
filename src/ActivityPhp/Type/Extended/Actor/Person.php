@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Actor;
 
-use ActivityPhp\Type\Extended\AbstractActor;
-
 /**
  * \ActivityPhp\Type\Extended\Actor\Person is an implementation of
  * one of the Activity Streams Extended Types.
@@ -23,10 +21,6 @@ use ActivityPhp\Type\Extended\AbstractActor;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-person
  */
-class Person extends AbstractActor
+final class Person extends AbstractPerson
 {
-    /**
-     * @var string
-     */
-    protected $type = 'Person';
 }

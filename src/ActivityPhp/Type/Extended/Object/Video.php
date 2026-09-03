@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
+use ActivityPhp\Type\Core\AbstractObjectType;
+
 /**
  * \ActivityPhp\Type\Extended\Object\Video is an implementation of
  * one of the Activity Streams Extended Types.
@@ -21,10 +23,10 @@ namespace ActivityPhp\Type\Extended\Object;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-video
  */
-class Video extends Document
+final class Video extends AbstractObjectType
 {
     /**
      * @var string
      */
-    protected $type = 'Video';
+    protected string $type = 'Video';
 }

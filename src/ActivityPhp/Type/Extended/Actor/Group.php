@@ -23,10 +23,10 @@ use ActivityPhp\Type\Extended\AbstractActor;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-group
  */
-class Group extends AbstractActor
+final class Group extends AbstractActor
 {
     /**
      * @var string
      */
-    protected $type = 'Group';
+    protected string $type = 'Group';
 }

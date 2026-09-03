@@ -12,10 +12,11 @@
 namespace ActivityPhp\Server\Activity;
 
 use ActivityPhp\Type\Core\AbstractActivity;
+use Exception;
 
 /**
  * A Like activity handler
- */ 
+ */
 class LikeHandler extends AbstractHandler
 {
     /**
@@ -25,22 +26,23 @@ class LikeHandler extends AbstractHandler
 
     /**
      * Constructor
-     * 
+     *
      * @param \ActivityPhp\Type\Core\AbstractActivity $activity
      */
     public function __construct(AbstractActivity $activity)
     {
         parent::__construct();
 
-        $this->activity = $activity;   
+        $this->activity = $activity;
     }
 
     /**
      * Handle activity
-     * 
+     *
      * @return $this
+     * @throws Exception
      */
-    public function handle()
+    public function handle(): static
     {
         $this->getResponse()->setStatusCode(201);
         $this->getResponse()->headers->set(

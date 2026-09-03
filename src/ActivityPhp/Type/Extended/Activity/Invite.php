@@ -22,10 +22,10 @@ namespace ActivityPhp\Type\Extended\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-invite
  */
-class Invite extends Offer
+final class Invite extends AbstractOffer
 {
     /**
      * @var string
      */
-    protected $type = 'Invite';
+    protected string $type = 'Invite';
 }

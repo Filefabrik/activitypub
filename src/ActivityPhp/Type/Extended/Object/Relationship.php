@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Core\ObjectType;
 
 /**
@@ -24,41 +26,35 @@ use ActivityPhp\Type\Core\ObjectType;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-relationship
  */
-class Relationship extends ObjectType
+final class Relationship extends AbstractObjectType
 {
     /**
      * @var string
      */
-    protected $type = 'Relationship';
+    protected string $type = 'Relationship';
 
     /**
      * One of the connected individuals.
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-subject
      *
-     * @var  string
-     *     | \ActivityPhp\Type\Core\ObjectType
-     *     | \ActivityPhp\Type\Core\Link
-     *     | null
+     * @var  string| ObjectType| Link| null
      */
-    protected $subject;
+    protected Link|string|null|ObjectType $subject = null;
 
     /**
      * The entity to which the subject is related.
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-object-term
      *
-     * @var string
-     *    | \ActivityPhp\Type\Core\Object
-     *    | \ActivityPhp\Type\Core\Link
-     *    | null
+     * @var string| ObjectType| Link| null
      */
-    protected $object;
+    protected Link|string|null|ObjectType $object = null;
 
     /**
      * Type of relationship
      *
-     * @var string URL
+     * @var string|null URL
      */
-    protected $relationship;
+    protected ?string $relationship = null;
 }

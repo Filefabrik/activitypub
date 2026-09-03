@@ -13,13 +13,15 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\OrderedCollection;
+use ActivityPhp\Type\Core\OrderedCollectionPage;
 
 /**
  * \ActivityPhp\Type\Extended\AbstractActor is an abstract class that
  * provides dedicated Actor's properties
  */
-abstract class AbstractActor extends ObjectType
+abstract class AbstractActor extends AbstractObjectType
 {
     /**
      * A reference to an ActivityStreams OrderedCollection comprised of
@@ -27,11 +29,9 @@ abstract class AbstractActor extends ObjectType
      *
      * @see https://www.w3.org/TR/activitypub/#inbox
      *
-     * @var \ActivityPhp\Type\Core\OrderedCollection
-     *    | \ActivityPhp\Type\Core\OrderedCollectionPage
-     *    | null
+     * @var null|OrderedCollection| OrderedCollectionPage
      */
-    protected $inbox;
+    protected null|OrderedCollection|OrderedCollectionPage $inbox = null;
 
     /**
      * A reference to an ActivityStreams OrderedCollection comprised of
@@ -39,11 +39,9 @@ abstract class AbstractActor extends ObjectType
      *
      * @see https://www.w3.org/TR/activitypub/#outbox
      *
-     * @var \ActivityPhp\Type\Core\OrderedCollection
-     *    | \ActivityPhp\Type\Core\OrderedCollectionPage
-     *    | null
+     * @var null|OrderedCollection|OrderedCollectionPage
      */
-    protected $outbox;
+    protected null|OrderedCollection|OrderedCollectionPage $outbox = null;
 
     /**
      * A link to an ActivityStreams collection of the actors that this
@@ -51,9 +49,9 @@ abstract class AbstractActor extends ObjectType
      *
      * @see https://www.w3.org/TR/activitypub/#following
      *
-     * @var string
+     * @var null|OrderedCollection| OrderedCollectionPage
      */
-    protected $following;
+    protected null|OrderedCollection|OrderedCollectionPage $following = null;
 
     /**
      * A link to an ActivityStreams collection of the actors that
@@ -61,9 +59,9 @@ abstract class AbstractActor extends ObjectType
      *
      * @see https://www.w3.org/TR/activitypub/#followers
      *
-     * @var string
+     * @var null|OrderedCollection|OrderedCollectionPage
      */
-    protected $followers;
+    protected null|OrderedCollection|OrderedCollectionPage $followers = null;
 
     /**
      * A link to an ActivityStreams collection of objects this actor has
@@ -71,9 +69,9 @@ abstract class AbstractActor extends ObjectType
      *
      * @see https://www.w3.org/TR/activitypub/#liked
      *
-     * @var string
+     * @var null|OrderedCollection|OrderedCollectionPage
      */
-    protected $liked;
+    protected null|OrderedCollection|OrderedCollectionPage $liked = null;
 
     /**
      * A list of supplementary Collections which may be of interest.
@@ -82,7 +80,7 @@ abstract class AbstractActor extends ObjectType
      *
      * @var array
      */
-    protected $streams = [];
+    protected array $streams = [];
 
     /**
      * A short username which may be used to refer to the actor, with no
@@ -92,7 +90,7 @@ abstract class AbstractActor extends ObjectType
      *
      * @var string|null
      */
-    protected $preferredUsername;
+    protected null|string $preferredUsername = null;
 
     /**
      * A JSON object which maps additional typically server/domain-wide
@@ -105,7 +103,7 @@ abstract class AbstractActor extends ObjectType
      *
      * @var string|array|null
      */
-    protected $endpoints;
+    protected string|array|null $endpoints = null;
 
     /**
      * It's not part of the ActivityPub protocol but it's a quite common
@@ -121,7 +119,7 @@ abstract class AbstractActor extends ObjectType
      *
      * @see https://www.w3.org/wiki/SocialCG/ActivityPub/Authentication_Authorization#Signing_requests_using_HTTP_Signatures
      *
-     * @var string|array|null
+     * @var string|array<string,string>|null
      */
-    protected $publicKey;
+    protected string|array|null $publicKey = null;
 }

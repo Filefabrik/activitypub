@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Type\Core\Support\TraitCollectionPage;
+
 /**
  * CollectionPage is an implementation of one
  * of the Activity Streams Core Types.
@@ -21,52 +23,13 @@ namespace ActivityPhp\Type\Core;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#paging
  */
-class CollectionPage extends Collection
+final class CollectionPage extends AbstractCollection
 {
-    /**
-     * @var string
-     */
-    protected $type = 'CollectionPage';
+    use TraitCollectionPage;
 
     /**
      * @var string
      */
-    protected $id;
+    protected string $type = 'CollectionPage';
 
-    /**
-     * Identifies the Collection to which CollectionPage objects items
-     * belong.
-     *
-     * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-partof
-     *
-     * @var string
-     *    | Link
-     *    | Collection
-     *    | null
-     */
-    protected $partOf;
-
-    /**
-     * Indicates the next page of items.
-     *
-     * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-next
-     *
-     * @var string
-     *    | Link
-     *    | CollectionPage
-     *    | null
-     */
-    protected $next;
-
-    /**
-     * Identifies the previous page of items.
-     *
-     * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-prev
-     *
-     * @var string
-     *    | Link
-     *    | CollectionPage
-     *    | null
-     */
-    protected $prev;
 }

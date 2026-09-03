@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Core\ObjectType;
+use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -21,7 +21,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\GeneratorValidator is a dedicated
  * validator for generator attribute.
  */
-class GeneratorValidator implements ValidatorInterface
+final class GeneratorValidator implements ValidatorInterface
 {
     /**
      * Validate a generator attribute value
@@ -32,7 +32,7 @@ class GeneratorValidator implements ValidatorInterface
     public function validate($value, $container): bool
     {
         // Validate that container has an ObjectType type
-        Util::subclassOf($container, ObjectType::class, true);
+        Util::subclassOf($container, AbstractObjectType::class, true);
 
         if (Util::validateUrl($value)) {
             return true;

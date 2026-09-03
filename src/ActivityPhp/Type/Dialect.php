@@ -44,29 +44,31 @@ abstract class Dialect
      *  ]
      * ]
      */
-    private static $definitions = [];
+    private static array $definitions = [];
 
     /**
      * Loaded types definitions
      *
      * @var array
      */
-    private static $loaded = [];
+    private static array $loaded = [];
 
     /**
      * Clear all dialects, definitions and loaded array
      */
     public static function clear(): void
     {
-        self::$dialects = [];
+        self::$dialects    = [];
         self::$definitions = [];
-        self::$loaded = [];
+        self::$loaded      = [];
     }
 
     /**
      * Load a dialect as an active one.
      *
-     * @param  string $dialect Dialect name.
+     * @param string $dialect Dialect name.
+     *
+     * @throws Exception
      */
     public static function load(string $dialect): void
     {
@@ -80,14 +82,14 @@ abstract class Dialect
 
         foreach ($dialects as $dialect) {
             // Dialect does not exist
-            if (! in_array($dialect, self::$dialects)) {
+            if (!in_array($dialect, self::$dialects)) {
                 throw new Exception(
-                    "Dialect '{$dialect}' has no definition"
+                    "Dialect '{$dialect}' has no definition",
                 );
             }
 
             // dialect not already loaded ?
-            if (! in_array($dialect, self::$loaded)) {
+            if (!in_array($dialect, self::$loaded)) {
                 array_push(self::$loaded, $dialect);
             }
         }
@@ -96,7 +98,7 @@ abstract class Dialect
         foreach (self::$definitions as $type => $properties) {
             foreach ($properties as $property => $definition) {
                 if (count(array_intersect($definition['dialects'], self::$loaded))) {
-                    if (! TypeResolver::exists($type)) {
+                    if (!TypeResolver::exists($type)) {
                         TypeResolver::addDialectType($type);
                     }
                 }
@@ -113,16 +115,16 @@ abstract class Dialect
     {
         self::$loaded = array_filter(
             self::$loaded,
-            static function ($value) use ($dialect): bool {
+            static function($value) use ($dialect): bool {
                 return $value !== $dialect
                     && $dialect !== '*';
-            }
+            },
         );
 
         // Unload new types
         foreach (self::$definitions as $type => $properties) {
             foreach ($properties as $property => $definition) {
-                if (! count(array_intersect($definition['dialects'], self::$loaded))) {
+                if (!count(array_intersect($definition['dialects'], self::$loaded))) {
                     if (TypeResolver::exists($type)) {
                         TypeResolver::removeDialectType($type);
                     }
@@ -134,13 +136,13 @@ abstract class Dialect
     /**
      * Add a dialect definition in the pool.
      *
-     * @param  string $name       Dialect name.
-     * @param  array  $definition Types definitions
+     * @param string $name       Dialect name.
+     * @param array  $definition Types definitions
      */
     public static function add(string $name, array $definition, bool $load = true): void
     {
         // dialect not already defined ?
-        if (! in_array($name, self::$dialects)) {
+        if (!in_array($name, self::$dialects)) {
             array_push(self::$dialects, $name);
         }
 
@@ -151,23 +153,23 @@ abstract class Dialect
         foreach ($definition as $types => $properties) {
             $xpt = explode('|', $types);
             foreach ($xpt as $type) {
-                if (! is_array($properties)) {
+                if (!is_array($properties)) {
                     throw new Exception(
                         "Properties for Type '{$type}' must be an array."
-                        . ' Given=' . print_r($properties, true)
+                        .' Given='.print_r($properties, true),
                     );
                 }
                 self::putType($type, $properties, $name);
 
                 // Define new types if needed
-                if ($load && ! TypeResolver::exists($type)) {
+                if ($load && !TypeResolver::exists($type)) {
                     TypeResolver::addDialectType($type);
                 }
             }
         }
 
         // load if needed
-        if ($load && ! in_array($name, self::$loaded)) {
+        if ($load && !in_array($name, self::$loaded)) {
             array_push(self::$loaded, $name);
         }
     }
@@ -175,13 +177,13 @@ abstract class Dialect
     /**
      * Add a type in the pool.
      *
-     * @param  string $type Type name.
-     * @param  string $dialect Dialect name
+     * @param string $type    Type name.
+     * @param string $dialect Dialect name
      */
     private static function putType(string $type, array $properties, string $dialect): void
     {
         // Type already extended ?
-        if (! isset(self::$definitions[$type])) {
+        if (!isset(self::$definitions[$type])) {
             self::$definitions[$type] = [];
         }
 
@@ -199,7 +201,11 @@ abstract class Dialect
      * Transform various form of property configs into a local and
      * exploitable property configuration.
      *
-     * @param   string|array $config
+     * @param string       $type
+     * @param string       $property
+     * @param string|array $config
+     * @param string       $dialect
+     *
      * @return  array
      */
     private static function createProperty(string $type, string $property, $config, string $dialect): array
@@ -216,8 +222,8 @@ abstract class Dialect
         }
 
         // New dialect attachment for this property
-        if (! in_array($dialect, $local['dialects'])) {
-            array_push($local['dialects'], $dialect);
+        if (!in_array($dialect, $local['dialects'])) {
+            $local['dialects'][] = $dialect;
         }
 
         $local['defaultValue'] = is_array($config) && isset($config['defaultValue'])
@@ -239,7 +245,7 @@ abstract class Dialect
     public static function extend(AbstractObject $type): void
     {
         // No extensions for this type
-        if (! isset(self::$definitions[$type->type])) {
+        if (!isset(self::$definitions[$type->type])) {
             return;
         }
 
@@ -247,13 +253,12 @@ abstract class Dialect
 
         foreach ($definition as $property => $config) {
             // Dialect is not loaded for this property
-            if (! count(array_intersect(self::$loaded, $config['dialects']))) {
+            if (!count(array_intersect(self::$loaded, $config['dialects']))) {
                 continue;
             }
 
             // Extends type
             $type->extend($property, $config['defaultValue']);
-
             // @todo Loads a validator for property
         }
     }

@@ -29,7 +29,7 @@ abstract class Util
      *
      * @var array<string>
      */
-    protected static array $units = [
+    protected static array $units           = [
         'cm',
         'feet',
         'inches',
@@ -37,6 +37,7 @@ abstract class Util
         'm',
         'miles',
     ];
+    private static string  $dateTimePattern = '/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(.*)$/';
 
     /**
      * Transform an array into an ActivityStreams type
@@ -82,8 +83,7 @@ abstract class Util
      */
     public static function validateRel($value): bool
     {
-        return is_string($value)
-            && preg_match("/^[^\s\r\n\,]+\z/i", $value);
+        return is_string($value) && preg_match("/^[^\s\r\n\,]+\z/i", $value);
     }
 
     /**
@@ -301,7 +301,7 @@ abstract class Util
         if (
             !is_string($value)
             || !preg_match(
-                '/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(.*)$/',
+                self::$dateTimePattern,
                 $value,
             )
         ) {
@@ -309,38 +309,37 @@ abstract class Util
         }
 
         try {
-            $dt = new DateTime($value);
+            new DateTime($value);
 
             return true;
         } catch (Exception $e) {
             return false;
         }
-
-        return false;
     }
 
     /**
      * Check that container class is a subclass of a given class
      *
      * @param object       $container
-     * @param string|array $classes
+     * @param array|string $classes
      * @param bool         $strict If true, throws an exception
      *
-     * @throws \Exception
+     * @return bool
+     * @throws Exception
      */
-    public static function subclassOf($container, $classes, bool $strict = false): bool
+    public static function subclassOf(object $container, array|string $classes, bool $strict = false): bool
     {
         if (!is_array($classes)) {
             $classes = [$classes];
         }
 
-        foreach ($classes as $class) {
-            if (
-                get_class($container) === $class
+        if (
+            array_any($classes, fn($class) => get_class($container) === $class
                 || is_subclass_of($container, $class)
-            ) {
-                return true;
-            }
+                || self::implementsCheck($container, $class))
+
+        ) {
+            return true;
         }
 
         if ($strict) {
@@ -354,6 +353,11 @@ abstract class Util
         }
 
         return false;
+    }
+
+    private static function implementsCheck($container, $class)
+    {
+        return (($impl = class_implements($class)) && in_array($container, $impl));
     }
 
     /**

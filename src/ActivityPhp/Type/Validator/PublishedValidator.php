@@ -13,9 +13,14 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Support\TraitValidateTime;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\PublishedValidator is a dedicated
  * validator for published attribute.
  */
-class PublishedValidator extends EndTimeValidator
-{}
+final class PublishedValidator implements ValidatorInterface
+{
+    use TraitValidateTime;
+}
