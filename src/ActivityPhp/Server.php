@@ -107,6 +107,8 @@ final class Server
      * It's a local instance
      *
      * @param string $handle An actor name
+     *
+     * @throws Exception
      */
     public function inbox(string $handle): Inbox
     {
@@ -134,6 +136,8 @@ final class Server
 
     /**
      * Build a server-oriented actor object
+     *
+     * @throws Exception
      */
     public function actor(string $handle): Actor
     {
@@ -151,6 +155,8 @@ final class Server
     /**
      * Get an outbox instance
      * It may be a local or a distant outbox.
+     *
+     * @throws Exception
      */
     public function outbox(string $handle): Outbox
     {

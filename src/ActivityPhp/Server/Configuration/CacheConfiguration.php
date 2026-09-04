@@ -41,9 +41,9 @@ final class CacheConfiguration extends AbstractConfiguration
     protected string|CacheItemPoolInterface $pool = self::DEFAULT_DRIVER;
 
     /**
-     * @var string Cache stream
+     * @var null|string Cache stream
      */
-    protected string $stream;
+    protected ?string $stream = null;
 
     /**
      * @var int Time To live in seconds
@@ -76,47 +76,24 @@ final class CacheConfiguration extends AbstractConfiguration
             return null;
         }
 
-        if (is_string($this->pool) && !class_exists($this->pool)) {
-            throw new Exception(
-                sprintf("Cache pool driver does not exist. Given='%s'", $this->pool),
-            );
-        }
-
-        // Create a filesystem pool
-        if (('filesystem' === $this->type) && ($this->pool === self::DEFAULT_DRIVER)) {
-            return new $this->pool($this->ttl, 0, $this->stream);
-        }
-
-        // Instantiate a pool with a custom driver name
         if (is_string($this->pool)) {
+            if (!class_exists($this->pool)) {
+                throw new Exception(
+                    sprintf("Cache pool driver does not exist. Given='%s'", $this->pool),
+                );
+            }
+
+            // Create a filesystem pool
+            if ('filesystem' === $this->type && $this->pool === self::DEFAULT_DRIVER) {
+                return new $this->pool($this->ttl, 0, $this->stream);
+            }
+
+            // Instantiate a pool with a custom driver name
             return new $this->pool();
         }
 
         // An instantiated pool has been given as parameter
-        if ($this->pool instanceof CacheItemPoolInterface) {
-            return $this->pool;
-        }
-
-        // An instantiated pool has been given as parameter but is not
-        // Psr\Cache compliant
-        if (is_object($this->pool) && !($this->pool instanceof CacheItemPoolInterface)) {
-            $message = sprintf(
-                "Given cache instance '%s' does not respect '%s' definition.",
-                get_class($this->pool),
-                CacheItemPoolInterface::class,
-            );
-
-            throw new Exception($message);
-        }
-
-        // Finally throw an exception because cache configuration does
-        // not satisfy requirements
-        $message = sprintf(
-            "Cache pool has not been instantiated. Given parameter '%s'",
-            $this->pool,
-        );
-
-        throw new Exception($message);
+        return $this->pool;
     }
 
     /**

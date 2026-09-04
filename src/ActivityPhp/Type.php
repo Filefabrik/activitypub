@@ -22,7 +22,7 @@ use Exception;
 /**
  * \ActivityPhp\Type is a Factory for ActivityStreams 2.0 types.
  *
- * It provides shortcuts methods for type instanciation and more.
+ * It provides shortcuts methods for type instantiation and more.
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#types
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#activity-types
@@ -100,7 +100,7 @@ abstract class Type
     /**
      * ActivityPub real world applications not only implements the basic
      * vocabulary.
-     * They extends basic protocol with custom properties.
+     * They extend basic protocol with custom properties.
      * These extensions are called dialects.
      *
      * This method dynamically overloads local types with
