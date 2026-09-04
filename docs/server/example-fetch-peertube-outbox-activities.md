@@ -8,10 +8,10 @@ excerpt: How to fetch Peertube Outbox activities in PHP.
 Fetch Peertube Outbox activities
 ================================
 
-For some usages, you may use an instance without having to configure 
+For some usages, you may use an instance without having to configure
 many items.
 
-For instance, if you want to fetch some public activities, you don't 
+For instance, if you want to fetch some public activities, you don't
 need to have a fully-configured server instance. Indeed, you don't need
 any configuration at all.
 
@@ -47,18 +47,18 @@ while ($page->next !== null) {
 
 And that's it, you have an array containing all pages.
 
-Therefore, if you test this implementation on a real world 
-ActivityPub-powered application like Peertube, you would have something 
+Therefore, if you test this implementation on a real world
+ActivityPub-powered application like Peertube, you would have something
 like:
 
 ```sh
 Exception: Property "uuid" is not defined. Type="Video", Class="\ActivityPhp\Type\Extended\Object\Video"
 ```
 
-Indeed, Peertube (and others like Mastodon) extends the ActivityPub 
+Indeed, Peertube (and others like Mastodon) extends the ActivityPub
 object model to fit their needs.
 
-So, in order to fetch Peertube's activities, we need to extend our base 
+So, in order to fetch Peertube's activities, we need to extend our base
 models with Peertube dialect.
 
 ________________________________________________________________________
@@ -71,7 +71,6 @@ We will only *partially* implement peertube's model.
 
 After a step-by-step exceptions analysis, we've collected all attributes
 that are specific.
-
 
 ```php
 use ActivityPhp\Type;
@@ -91,7 +90,7 @@ class Person extends BasePerson
 // Channel
 class Group extends Person
 {
-    protected $support;         // Peertube specific    
+    protected $support;         // Peertube specific
 }
 
 class Video extends BaseVideo
@@ -133,7 +132,7 @@ class HashTag extends ObjectType
 }
 ```
 
-If you need to implement a specific dialect, just have a look at our 
+If you need to implement a specific dialect, just have a look at our
 [ActivityStreams types]({{ site.doc_baseurl }}/activitystreams-types.html).
 Then, you may see which properties are already defined:
 
@@ -215,7 +214,7 @@ use ActivityPhp\Type;
 use ActivityPhp\Server;
 
 /* ------------------------------------------------------------------
- | We'll use the following definitions to fit PeerTube's dialect 
+ | We'll use the following definitions to fit PeerTube's dialect
    ------------------------------------------------------------------ */
 use ActivityPhp\Type\Core\ObjectType;
 use ActivityPhp\Type\Core\Link as BaseLink;
@@ -233,7 +232,7 @@ class Person extends BasePerson
 // Channel
 class Group extends Person
 {
-    protected $support;         // Peertube specific    
+    protected $support;         // Peertube specific
 }
 
 class Video extends BaseVideo
@@ -325,12 +324,12 @@ ________________________________________________________________________
 Read more
 ---------
 
-- [Fetching Peertube outbox activities using dialects]({{ site.doc_baseurl }}/fetch-peertube-outbox-activities-using-dialects.html).
+- [Fetching Peertube outbox activities using dialects]({{ site.doc_baseurl
+  }}/fetch-peertube-outbox-activities-using-dialects.html).
 
 - [Configuring a server instance]({{ site.doc_baseurl }}/activitypub-server-usage.html).
 
 - [How a server instance is working]({{ site.doc_baseurl }}/#server).
-
 
 ________________________________________________________________________
 
