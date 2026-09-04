@@ -22,6 +22,8 @@ abstract class AbstractConfiguration
 {
     /**
      * Dispatch configuration parameters
+     *
+     * @throws Exception
      */
     public function __construct(array $params = [])
     {

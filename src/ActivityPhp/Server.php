@@ -19,7 +19,6 @@ use ActivityPhp\Server\Actor\Outbox;
 use ActivityPhp\Server\Cache\CacheHelper;
 use ActivityPhp\Server\Configuration;
 use Exception;
-use Psr\Cache\CacheItemPoolInterface;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -101,14 +100,6 @@ final class Server
     public static function server(array $settings = []): self
     {
         return self::$singleton ??= new self($settings);
-    }
-
-    /**
-     * Get cache instance
-     */
-    public function cache(): ?CacheItemPoolInterface
-    {
-        return $this->cache;
     }
 
     /**

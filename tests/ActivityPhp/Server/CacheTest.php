@@ -10,7 +10,7 @@ use Symfony\Component\Cache\Adapter\ArrayAdapter;
 /*
  * These scenarios are around server caching
  */
-class CacheTest extends TestCase
+final class CacheTest extends TestCase
 {
     /**
      * Check that an actor is cached
@@ -19,17 +19,17 @@ class CacheTest extends TestCase
     {
         $server = new Server([
             'instance' => [
-                'host'  => 'localhost',
-                'port'  => 8000,
-                'debug' => true,
+                'host'      => 'localhost',
+                'port'      => 8000,
+                'debug'     => true,
                 'actorPath' => '/accounts/<handle>',
             ],
-            'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+            'logger'   => [
+                'driver' => '\Psr\Log\NullLogger',
             ],
-            'cache' => [
+            'cache'    => [
                 'enabled' => true,
-            ]
+            ],
         ]);
 
         $actor = $server->actor('bob@localhost:8000');
@@ -38,7 +38,7 @@ class CacheTest extends TestCase
         // Assert no public key is set
         $this->assertEquals(
             false,
-            $actor->getPublicKeyPem()
+            $actor->getPublicKeyPem(),
         );
     }
 
@@ -50,15 +50,15 @@ class CacheTest extends TestCase
     {
         $server = new Server([
             'cache' => [
-                'pool'  => '\Symfony\Component\Cache\Adapter\ArrayAdapter'
-            ]
+                'pool' => '\Symfony\Component\Cache\Adapter\ArrayAdapter',
+            ],
         ]);
 
         CacheHelper::set('123456789', 'testValue');
 
         $this->assertEquals(
             'testValue',
-            CacheHelper::get('123456789')
+            CacheHelper::get('123456789'),
         );
     }
 
@@ -70,15 +70,15 @@ class CacheTest extends TestCase
     {
         $server = new Server([
             'cache' => [
-                'pool'  => new ArrayAdapter
-            ]
+                'pool' => new ArrayAdapter(),
+            ],
         ]);
 
         CacheHelper::set('12345678', 'testValue');
 
         $this->assertEquals(
             'testValue',
-            CacheHelper::get('12345678')
+            CacheHelper::get('12345678'),
         );
     }
 
@@ -88,12 +88,12 @@ class CacheTest extends TestCase
      */
     public function testCacheMustBePsrCacheCompliant()
     {
-        $this->expectException(\Exception::class);
+        $this->expectException(\TypeError::class);
 
         $server = new Server([
             'cache' => [
-                'pool'  => new \stdClass
-            ]
+                'pool' => new \stdClass(),
+            ],
         ]);
     }
 
@@ -103,12 +103,12 @@ class CacheTest extends TestCase
      */
     public function testCacheInstanciationFailedForRequirements()
     {
-        $this->expectException(\Exception::class);
+        $this->expectException(\TypeError::class);
 
         $server = new Server([
             'cache' => [
-                'pool'  => 123
-            ]
+                'pool' => 123,
+            ],
         ]);
     }
 }

@@ -13,6 +13,7 @@ namespace ActivityPhp\Server\Configuration;
 
 use Exception;
 use Psr\Cache\CacheItemPoolInterface;
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 
 /**
  * Cache configuration stack
@@ -22,7 +23,7 @@ final class CacheConfiguration extends AbstractConfiguration
     /**
      * @const default driver name
      */
-    public const string DEFAULT_DRIVER = '\Symfony\Component\Cache\Adapter\FilesystemAdapter';
+    public const string DEFAULT_DRIVER = FilesystemAdapter::class;
 
     /**
      * @var string Cache type
@@ -35,9 +36,9 @@ final class CacheConfiguration extends AbstractConfiguration
     protected bool $enabled = true;
 
     /**
-     * @var string A cache pool or a driver name
+     * @var string|CacheItemPoolInterface A cache pool or a driver name
      */
-    protected $pool = '\Symfony\Component\Cache\Adapter\FilesystemAdapter';
+    protected string|CacheItemPoolInterface $pool = self::DEFAULT_DRIVER;
 
     /**
      * @var string Cache stream
@@ -71,14 +72,14 @@ final class CacheConfiguration extends AbstractConfiguration
      */
     public function createPool(): ?CacheItemPoolInterface
     {
+        if (!$this->enabled) {
+            return null;
+        }
+
         if (is_string($this->pool) && !class_exists($this->pool)) {
             throw new Exception(
                 sprintf("Cache pool driver does not exist. Given='%s'", $this->pool),
             );
-        }
-
-        if (!$this->enabled) {
-            return null;
         }
 
         // Create a filesystem pool
@@ -98,10 +99,7 @@ final class CacheConfiguration extends AbstractConfiguration
 
         // An instantiated pool has been given as parameter but is not
         // Psr\Cache compliant
-        if (
-            is_object($this->pool)
-            && !($this->pool instanceof CacheItemPoolInterface)
-        ) {
+        if (is_object($this->pool) && !($this->pool instanceof CacheItemPoolInterface)) {
             $message = sprintf(
                 "Given cache instance '%s' does not respect '%s' definition.",
                 get_class($this->pool),
