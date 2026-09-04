@@ -10,17 +10,16 @@ ActivityPhp is an implementation of ActivityPub layers in PHP.
 It provides two layers:
 
 - A __client to server protocol__, or "Social API"
-    This protocol permits a client to act on behalf of a user.
+  This protocol permits a client to act on behalf of a user.
 - A [__server to server protocol__](#server), or "Federation Protocol"
-    This protocol is used to distribute activities between actors on different servers, tying them into the same social graph.
+  This protocol is used to distribute activities between actors on different servers, tying them into the same social
+  graph.
 
 As the two layers are implemented, it aims to be an ActivityPub conformant Federated Server
 
-All normalized types are implemented too. If you need to create a new
-one, just extend existing types.
+All normalized types are implemented too. If you need to create a new one, just extend existing types.
 
-[See the full documentation](https://landrok.github.io/activitypub) or
-an overview below.
+[See the full documentation](https://landrok.github.io/activitypub) or an overview below.
 
 Table of contents
 =================
@@ -46,12 +45,12 @@ Table of contents
     - [Server configuration](https://landrok.github.io/activitypub/activitypub-server-usage.html)
     - [Verify HTTP signatures](https://landrok.github.io/activitypub/activitypub-server-verify-http-signatures.html)
     - [WebFinger](#webfinger)
-    - [WebFinger::toArray()](#webfingertoarray)
-    - [WebFinger::getSubject()](#webfingergetsubject)
-    - [WebFinger::getProfileId()](#webfingergetprofileid)
-    - [WebFinger::getHandle()](#webfingergethandle)
-    - [WebFinger::getAliases()](#webfingergetaliases)
-    - [WebFinger::getLinks()](#webfingergetlinks)
+    - [WebFinger::toArray ()](#webfingertoarray)
+    - [WebFinger::getSubject ()](#webfingergetsubject)
+    - [WebFinger::getProfileId ()](#webfingergetprofileid)
+    - [WebFinger::getHandle ()](#webfingergethandle)
+    - [WebFinger::getAliases ()](#webfingergetaliases)
+    - [WebFinger::getLinks ()](#webfingergetlinks)
 
 ________________________________________________________________________
 
@@ -172,8 +171,7 @@ $note = Type::create('Note');
 
 ```
 
-Instanciating a type and setting properties is possible with the second
-parameter.
+Instanciating a type and setting properties is possible with the second parameter.
 
 ```php
 use ActivityPhp\Type;
@@ -184,8 +182,7 @@ $note = Type::create('Note', [
 
 ```
 
-Starting from an array with a 'type' key, it's even possible to directly
-instanciate your type.
+Starting from an array with a 'type' key, it's even possible to directly instanciate your type.
 
 ```php
 use ActivityPhp\Type;
@@ -198,6 +195,7 @@ $array = [
 $note = Type::create($array);
 
 ```
+
 ________________________________________________________________________
 
 ### Properties names
@@ -300,11 +298,9 @@ $note->setId('https://example.com/custom-notes/1');
 
 Whenever you assign a value, the format of this value is checked.
 
-This action is made by a validator. If rules are not respected an
-Exception is thrown.
+This action is made by a validator. If rules are not respected an Exception is thrown.
 
-When a property does not exist, an Exception is thrown in strict mode.
-You can define 3 different behaviours:
+When a property does not exist, an Exception is thrown in strict mode. You can define 3 different behaviours:
 
 - throw an exception (default=strict)
 - ignore property (ignore)
@@ -336,8 +332,7 @@ ________________________________________________________________________
 
 ### Set several properties
 
-With __Type factory__, you can instanciate a type and set several
-properties.
+With __Type factory__, you can instanciate a type and set several properties.
 
 ```php
 use ActivityPhp\Type;
@@ -348,13 +343,12 @@ $note = Type::create('Note', [
 ]);
 
 ```
+
 ________________________________________________________________________
 
 ### Create a copy
 
-Sometimes you may use a copy in order not to affect values of the
-original type.
-
+Sometimes you may use a copy in order not to affect values of the original type.
 
 ```php
 use ActivityPhp\Type;
@@ -405,12 +399,12 @@ $note = Type::create('Note');
 
 ________________________________________________________________________
 
-
 ### Use your own extended types
 
 If you need some custom attributes, you can extend predefined types.
 
 - Create your custom type:
+
 ```php
 use ActivityPhp\Type\Extended\Object\Note;
 
@@ -447,20 +441,17 @@ $note = Type::create('MyNote', [
 ]);
 ```
 
-Extending types preserves benefits of getters, setters and
-their validators.
+Extending types preserves benefits of getters, setters and their validators.
 
 ________________________________________________________________________
 
-
 ### Create your own property validator
 
-Use a custom property validator when you define custom attributes or
-when you want to override ActivityPub attribute default validation.
+Use a custom property validator when you define custom attributes or when you want to override ActivityPub attribute
+default validation.
 
-Regarding to previous example with a custom attribute `$myProperty`, if
-you try to set this property, it would be done without any check on
-values you're providing.
+Regarding to previous example with a custom attribute `$myProperty`, if you try to set this property, it would be done
+without any check on values you're providing.
 
 You can easily cope with that implementing a custom validator using
 `Validator`.
@@ -499,6 +490,7 @@ use ActivityPhp\Type;
 Type::addValidator('myProperty', MyPropertyValidator::class);
 
 ```
+
 ________________________________________________________________________
 
 
@@ -521,11 +513,9 @@ For more configuration parameters, [See the full documentation](https://landrok.
 
 ### WebFinger
 
-WebFinger is a protocol that allows for discovery of information about
-people.
+WebFinger is a protocol that allows for discovery of information about people.
 
-Given a handle, ActivityPub instances can discover profiles using this
-protocol.
+Given a handle, ActivityPub instances can discover profiles using this protocol.
 
 ```php
 use ActivityPhp\Server;
@@ -538,9 +528,7 @@ $handle = 'bob@example.org';
 $webfinger = $server->actor($handle)->webfinger();
 ```
 
-In this implementation, we can use an Object Identifier (URI) instead of
-a WebFinger handle.
-
+In this implementation, we can use an Object Identifier (URI) instead of a WebFinger handle.
 
 ```php
 use ActivityPhp\Server;
@@ -552,9 +540,10 @@ $handle = 'https://example.org/users/bob';
 // Get a WebFinger instance
 $webfinger = $server->actor($handle)->webfinger();
 ```
+
 ________________________________________________________________________
 
-### WebFinger::toArray()
+### WebFinger::toArray ()
 
 Get all WebFinger data as an array.
 
@@ -598,9 +587,10 @@ Array
         )
 )
 ```
+
 ________________________________________________________________________
 
-### WebFinger::getSubject()
+### WebFinger::getSubject ()
 
 Get a WebFinger resource.
 
@@ -609,9 +599,10 @@ echo $webfinger->getSubject();
 
 // Would output 'acct:bob@example.org'
 ```
+
 ________________________________________________________________________
 
-### WebFinger::getProfileId()
+### WebFinger::getProfileId ()
 
 Get ActivityPub object identifier (URI).
 
@@ -620,9 +611,10 @@ echo $webfinger->getProfileId();
 
 // Would output 'http://example.org/users/bob'
 ```
+
 ________________________________________________________________________
 
-### WebFinger::getHandle()
+### WebFinger::getHandle ()
 
 Get a profile handle.
 
@@ -631,9 +623,10 @@ echo $webfinger->getHandle();
 
 // Would output 'bob@example.org'
 ```
+
 ________________________________________________________________________
 
-### WebFinger::getAliases()
+### WebFinger::getAliases ()
 
 Get all aliases entries for this profile.
 
@@ -654,7 +647,7 @@ Array
 
 ________________________________________________________________________
 
-### WebFinger::getLinks()
+### WebFinger::getLinks ()
 
 Get all links entries for this profile.
 
@@ -680,6 +673,7 @@ Array
 )
 
 ```
+
 ________________________________________________________________________
 
 
@@ -688,8 +682,8 @@ More
 
 - [See the full documentation](https://landrok.github.io/activitypub/)
 
-- To discuss new features, make feedback or simply to share ideas, you
-  can contact me on Mastodon at [https://phpc.social/@landrok](https://phpc.social/@landrok)
+- To discuss new features, make feedback or simply to share ideas, you can contact me on Mastodon
+  at [https://phpc.social/@landrok](https://phpc.social/@landrok)
 - [ActivityPub](https://www.w3.org/TR/activitypub/)
 - [ActivityStreams 2.0](https://www.w3.org/TR/activitystreams-core/)
 - [JSON-LD](https://www.w3.org/TR/json-ld/)
