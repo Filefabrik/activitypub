@@ -8,19 +8,15 @@ excerpt: Usage of ActivityStreams 2.0 types in PHP.
 ActivityStreams types
 =====================
 
-ActivityStreams 2.0 defines a standardized collection of objects called
-Vocabulary.
+ActivityStreams 2.0 defines a standardized collection of objects called Vocabulary.
 
 This collection is divided into 2 parts: Core Types and Extended Types.
 
-Extended Types are divided into 3 parts: Actor, Activity and Object 
-Types.
+Extended Types are divided into 3 parts: Actor, Activity and Object Types.
 
-In this manual, we'll see how they are implemented in ActivityPhp and 
-how to use them.
+In this manual, we'll see how they are implemented in ActivityPhp and how to use them.
 
 ________________________________________________________________________
-
 
 - [ActivityStreams Core Types]({{ site.doc_baseurl }}/activitystreams-types.html#activitystreams-core-types)
 - [ActivityStreams Extended Types]({{ site.doc_baseurl }}/activitystreams-types.html#activitystreams-extended-types)
@@ -35,8 +31,8 @@ ________________________________________________________________________
 ActivityStreams Core Types
 --------------------------
 
-Core types are __Activity__, __Collection__, __CollectionPage__,
-__IntransitiveActivity__, __Link__, __Object__, __OrderedCollection__
+Core types are __Activity__, __Collection__, __CollectionPage__, __IntransitiveActivity__, __Link__, __Object__,
+__OrderedCollection__
 and __OrderedCollectionPage__.
 
 They are all provided in the __ActivityPhp\Type\Core__ namespace.
@@ -47,13 +43,13 @@ use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\CollectionPage;
 use ActivityPhp\Type\Core\IntransitiveActivity;
 use ActivityPhp\Type\Core\Link;
-use ActivityPhp\Type\Core\ObjectType; // Object is a reserved keyword in PHP
+use ActivityPhp\Type\Core\AbstractObjectType; // Object is a reserved keyword in PHP
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
 ```
 
-Instead of using them with namespace imports (use ...), you may wish to
-call them by their short names with only one import using the *Type*
+Instead of using them with namespace imports (use ...), you may wish to call them by their short names with only one
+import using the *Type*
 factory.
 
 ```php
@@ -81,8 +77,7 @@ All extended types are provided:
 
 ### Actor types
 
-They are all provided in the 
-__ActivityPhp\Type\Extended\Actor__ namespace.
+They are all provided in the __ActivityPhp\Type\Extended\Actor__ namespace.
 
 ```php
 use ActivityPhp\Type\Extended\Actor\Application;
@@ -92,8 +87,7 @@ use ActivityPhp\Type\Extended\Actor\Person;
 use ActivityPhp\Type\Extended\Actor\Service;
 ```
 
-Like Core types, you may wish to call them by their short names using 
-the *Type* factory.
+Like Core types, you may wish to call them by their short names using the *Type* factory.
 
 ```php
 use ActivityPhp\Type;
@@ -107,8 +101,7 @@ $service      = Type::create('Service');
 
 ### Activity types
 
-They are all provided in the 
-__ActivityPhp\Type\Extended\Activity__ namespace.
+They are all provided in the __ActivityPhp\Type\Extended\Activity__ namespace.
 
 ```php
 use ActivityPhp\Type\Extended\Activity\Accept;
@@ -141,8 +134,7 @@ use ActivityPhp\Type\Extended\Activity\Update;
 use ActivityPhp\Type\Extended\Activity\View;
 ```
 
-As usual, you may wish to call them by their short names using the 
-*Type* factory.
+As usual, you may wish to call them by their short names using the *Type* factory.
 
 ```php
 use ActivityPhp\Type;
@@ -178,11 +170,9 @@ $view            = Type::create('View');
 
 ```
 
-
 ### Object types
 
-They are all provided in the 
-__ActivityPhp\Type\Extended\Object__ namespace.
+They are all provided in the __ActivityPhp\Type\Extended\Object__ namespace.
 
 ```php
 use ActivityPhp\Type\Extended\Object\Article;
@@ -200,8 +190,7 @@ use ActivityPhp\Type\Extended\Object\Tombstone;
 use ActivityPhp\Type\Extended\Object\Video;
 ```
 
-As usual, you may wish to call them by their short names using the 
-*Type* factory.
+As usual, you may wish to call them by their short names using the *Type* factory.
 
 ```php
 use ActivityPhp\Type;
@@ -229,7 +218,7 @@ Custom Types
 
 If you would like to create custom types, you may extend existing types.
 
-An example is given in 
+An example is given in
 [this part of the manual]({{ site.doc_baseurl }}#use-your-own-extended-types).
 
 ________________________________________________________________________
@@ -237,14 +226,12 @@ ________________________________________________________________________
 Real world examples
 -------------------
 
-These examples are illustrating how to easily use implemented types to 
-customize your models.
+These examples are illustrating how to easily use implemented types to customize your models.
 
 - [Fetch Peertube Outbox activities]({{ site.doc_baseurl }}/fetch-peertube-outbox-activities.html)
-
 
 ________________________________________________________________________
 
 
-{% capture doc_url %}{{ site.doc_repository_url }}/activitystreams-types.md{% endcapture %}
-{% include edit-doc-link.html %}
+{% capture doc_url %}{{ site.doc_repository_url }}/activitystreams-types.md{% endcapture %} {% include
+edit-doc-link.html %}
