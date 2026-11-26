@@ -12,6 +12,8 @@ class ActorTest extends TestCase
 {
     /**
      * Check that an actor has no public key
+     *
+     * @throws \Exception
      */
     public function testActorWithNoPublicKeyPem()
     {
