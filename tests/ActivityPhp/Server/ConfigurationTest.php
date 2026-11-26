@@ -2,7 +2,6 @@
 
 namespace ActivityPhpTest\Server;
 
-use ActivityPhp\Server;
 use ActivityPhp\Server\Configuration;
 use Exception;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -17,9 +16,9 @@ class ConfigurationTest extends TestCase
     {
         # data
         return [
-            [[['http']]          ], # Key is an array
-            [['https' => 'bob']  ], # property does not exist
-            [['http' => 'bob']   ], # property must have an array as value
+            [[['http']]], # Key is an array
+            [['https' => 'bob']], # property does not exist
+            [['http' => 'bob']], # property must have an array as value
         ];
     }
 

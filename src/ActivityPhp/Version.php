@@ -22,18 +22,18 @@ abstract class Version
 {
     /**
      * Get ActivityPhp version
+     *
+     * @throws \Exception
      */
     public static function getVersion(): string
     {
-        $filename = dirname(__DIR__, 2) . '/composer.json';
+        $filename = dirname(__DIR__, 2).'/composer.json';
 
         self::checkFile($filename);
 
-        $composer = json_decode(
-            file_get_contents($filename)
-        );
+        $composer = json_decode(file_get_contents($filename), false, 512, JSON_THROW_ON_ERROR);
 
-        if (json_last_error() === JSON_ERROR_NONE) {
+        if (JSON_ERROR_NONE === json_last_error()) {
             if (isset($composer->version) && is_string($composer->version)) {
                 return $composer->version;
             }
@@ -59,16 +59,16 @@ abstract class Version
     public static function checkFile(string $filename): void
     {
         // Must be readable
-        if (! is_readable($filename)) {
+        if (!is_readable($filename)) {
             throw new Exception(
-                "FILE_ERROR Filename '{$filename}' is not readable"
+                "FILE_ERROR Filename '{$filename}' is not readable",
             );
         }
 
         // Must be a file
-        if (! is_file($filename)) {
+        if (!is_file($filename)) {
             throw new Exception(
-                "FILE_ERROR Filename '{$filename}' must be a file"
+                "FILE_ERROR Filename '{$filename}' must be a file",
             );
         }
     }

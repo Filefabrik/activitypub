@@ -11,13 +11,16 @@
     "homepage": "https://github.com/filefabrik/activitypub",
     "license": "MIT",
     "require": {
-        "php": "^8.5",
+        "php": "^8.4|^8.5",
         "guzzlehttp/guzzle": ">=6.3",
         "psr/log": "^1.0|^2.0|^3.0",
         "symfony/http-foundation": ">=3.4",
         "phpseclib/phpseclib": "^3.0.7",
         "psr/cache": "^1.0|^2.0|^3.0",
-        "symfony/cache": ">=4.0"
+        "symfony/cache": ">=4.0",
+        "filefabrik/rfc9421": "@stable",
+        "nyholm/psr7": "^1.8",
+        "symfony/psr-http-message-bridge": "^v8.1.0"
     },
     "require-dev": {
         "phpunit/phpunit": "*"

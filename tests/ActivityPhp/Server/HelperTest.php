@@ -3,15 +3,15 @@
 namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server\Helper;
-use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
 class HelperTest extends TestCase
 {
     /**
      * Test accept accept headers
      */
-    public static function getAcceptHeaderScenarios()
+    public static function getAcceptHeaderScenarios(): array
     {
         # input / expected
         return [
@@ -32,8 +32,11 @@ class HelperTest extends TestCase
         ];
 	}
 
+    /**
+     * @throws \Exception
+     */
     #[DataProvider('getAcceptHeaderScenarios')]
-    public function testAcceptHeaderScenarios($input, $expected)
+    public function testAcceptHeaderScenarios($input, $expected): void
     {
         $this->assertEquals(
             $expected,

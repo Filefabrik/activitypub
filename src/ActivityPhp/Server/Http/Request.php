@@ -105,9 +105,10 @@ final class Request
      *
      * @param string $url
      *
-     * @return string
      * @throws GuzzleException
-     * @throws Exception
+     * @throws Exception|\Psr\Cache\InvalidArgumentException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @return string
      */
     public function get(string $url): string
     {
@@ -172,7 +173,7 @@ final class Request
      */
     protected function setMethod(string $method): void
     {
-        if (in_array($method, $this->allowedMethods)) {
+        if (in_array($method, $this->allowedMethods, true)) {
             $this->method = $method;
         }
     }

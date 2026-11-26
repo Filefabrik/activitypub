@@ -7,6 +7,7 @@ use ActivityPhp\Type;
 use ActivityPhp\Type\Ontology;
 use Exception;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 
 /*
  * These scenarios are around ontologies loading
@@ -15,8 +16,11 @@ final class ServerOntologyTest extends TestCase
 {
     /**
      * Check that an ontology can be defined from server configuration
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testOntologyServerLoading()
+    public function testOntologyServerLoading(): void
     {
         $ontologies = [
             'peertube',
@@ -25,7 +29,7 @@ final class ServerOntologyTest extends TestCase
         $server = new Server([
             'ontologies' => $ontologies,
             'logger'     => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'      => [
                 'enabled' => false,
@@ -34,7 +38,7 @@ final class ServerOntologyTest extends TestCase
 
         $person = Type::create('Person', ['playlists' => 'bob']);
 
-        $this->assertEquals(
+        self::assertEquals(
             'bob',
             $person->getPlaylists(),
         );
@@ -44,8 +48,11 @@ final class ServerOntologyTest extends TestCase
 
     /**
      * Add a new ontology
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testAddCustomOntology()
+    public function testAddCustomOntology(): void
     {
         // because of phpstan bug
 
@@ -56,7 +63,7 @@ final class ServerOntologyTest extends TestCase
         new Server([
             'ontologies' => $ontologies,
             'logger'     => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'      => [
                 'enabled' => false,
@@ -65,7 +72,7 @@ final class ServerOntologyTest extends TestCase
 
         $person = Type::create('Person', ['myOntologyField' => 'bob']);
 
-        $this->assertEquals(
+        self::assertEquals(
             'bob',
             $person->myOntologyField,
         );
@@ -75,8 +82,11 @@ final class ServerOntologyTest extends TestCase
 
     /**
      * Check that an ontology can be defined from server configuration
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testLoadAllOntologiesServerLoading()
+    public function testLoadAllOntologiesServerLoading(): void
     {
         $ontologies = [
             '*',
@@ -85,7 +95,7 @@ final class ServerOntologyTest extends TestCase
         $server = new Server([
             'ontologies' => $ontologies,
             'logger'     => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'      => [
                 'enabled' => false,
@@ -94,7 +104,7 @@ final class ServerOntologyTest extends TestCase
 
         $person = Type::create('Person', ['playlists' => 'bob']);
 
-        $this->assertEquals(
+        self::assertEquals(
             'bob',
             $person->getPlaylists(),
         );
@@ -105,7 +115,7 @@ final class ServerOntologyTest extends TestCase
     /**
      * Try to load an undefined ontology
      */
-    public function testLoadUndefinedOntologyLoading()
+    public function testLoadUndefinedOntologyLoading(): void
     {
         $this->expectException(Exception::class);
 
@@ -113,10 +123,10 @@ final class ServerOntologyTest extends TestCase
             'undefined',
         ];
 
-        $server = new Server([
+        new Server([
             'ontologies' => $ontologies,
             'logger'     => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'      => [
                 'enabled' => false,

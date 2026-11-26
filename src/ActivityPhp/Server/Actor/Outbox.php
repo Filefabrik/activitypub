@@ -28,33 +28,45 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * A server-side outbox
  */
-class Outbox extends AbstractBox
+final class Outbox extends AbstractBox
 {
     /**
      * Outbox constructor
      *
-     * @param  \ActivityPhp\Server\Actor $actor An actor
-     * @param  \ActivityPhp\Server $server
+     * @param \ActivityPhp\Server\Actor $actor An actor
+     * @param \ActivityPhp\Server       $server
+     *
+     * @throws \Exception
      */
     public function __construct(Actor $actor, Server $server)
     {
-        $server->logger()->info(
-            $actor->get()->preferredUsername . ':' . __METHOD__
-        );
+        $server->logger()
+               ->info(
+                   $actor->get()->preferredUsername.':'.__METHOD__,
+               )
+        ;
         parent::__construct($actor, $server);
     }
 
     /**
      * Get items from an outbox
      *
-     * @param  string $url A page URL
+     * @param string $url A page URL
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Exception
+     * @throws \Exception
+     * @return \ActivityPhp\Type\AbstractObject
      */
     public function getPage(string $url): AbstractObject
     {
-        $this->server->logger()->info(
-            $this->actor->webfinger()->getHandle() . ':' . __METHOD__,
-            [$url]
-        );
+        $this->server->logger()
+                     ->info(
+                         $this->actor->webfinger()
+                                     ->getHandle().':'.__METHOD__,
+                         [$url],
+                     )
+        ;
 
         return Type::create(Helper::fetch($url));
     }
@@ -62,30 +74,42 @@ class Outbox extends AbstractBox
     /**
      * Fetch an outbox
      *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      * @return void|\ActivityPhp\Type\Core\OrderedCollection
      */
     public function get()
     {
-        if (! is_null($this->orderedCollection)) {
+        if (null !== $this->orderedCollection) {
             return $this->orderedCollection;
         }
 
-        $this->server->logger()->info(
-            $this->actor->webfinger()->getHandle() . ':' . __METHOD__
-        );
+        $this->server->logger()
+                     ->info(
+                         $this->actor->webfinger()
+                                     ->getHandle().':'.__METHOD__,
+                     )
+        ;
 
         $url = $this->actor->get('outbox');
 
-        if (is_null($url)) {
-            $this->server->logger()->warning(
-                $this->actor->webfinger()->getHandle()
-                . ': Outbox is not defined'
-            );
+        if (null === $url) {
+            $this->server->logger()
+                         ->warning(
+                             $this->actor->webfinger()
+                                         ->getHandle()
+                             .': Outbox is not defined',
+                         )
+            ;
+
             return;
         }
 
         $this->orderedCollection = Type::create(
-            Helper::fetch($url)
+            Helper::fetch($url),
         );
 
         return $this->orderedCollection;
@@ -94,44 +118,53 @@ class Outbox extends AbstractBox
     /**
      * Post a message to the world
      *
-     * @param  \Symfony\Component\HttpFoundation\Request $request
+     * @param \Symfony\Component\HttpFoundation\Request $request
+     *
+     * @throws \Exception
      * @return \Symfony\Component\HttpFoundation\Response
      */
     public function post(Request $request)
     {
+        // todo with signed request
+
         try {
             // Check accept header
             Helper::validateAcceptHeader(
                 $request->headers->get('accept'),
-                true
+                true,
             );
 
             // Check current actor can post
 
-
             // Get content
             $payload = Util::decodeJson(
-                (string)$request->getContent()
+                (string)$request->getContent(),
             );
 
             // Cast as an ActivityStreams type
             $activity = Type::create($payload);
-
         } catch (Exception $exception) {
-            $this->getServer()->logger()->error(
-                $this->actor->get()->preferredUsername. ':' . __METHOD__, [
-                    $exception->getMessage()
-                ]
-            );
+            $this->getServer()
+                 ->logger()
+                 ->error(
+                     $this->actor->get()->preferredUsername.':'.__METHOD__,
+                     [
+                         $exception->getMessage(),
+                     ],
+                 )
+            ;
 
             return new Response('', 400);
         }
 
         // Log
-        $this->getServer()->logger()->debug(
-            $this->actor->get()->preferredUsername. ':' . __METHOD__ . '(starting)',
-            $activity->toArray()
-        );
+        $this->getServer()
+             ->logger()
+             ->debug(
+                 $this->actor->get()->preferredUsername.':'.__METHOD__.'(starting)',
+                 $activity->toArray(),
+             )
+        ;
 
         // If it's not an activity, wrap into a Create activity
         if (!Util::subclassOf($activity, AbstractActivity::class)) {
@@ -144,20 +177,20 @@ class Outbox extends AbstractBox
         //  Add, Remove, Like, Block, Undo
         if (!isset($activity->object)) {
             throw new Exception(
-                "A posted activity must have an 'object' property"
+                "A posted activity must have an 'object' property",
             );
         }
 
         // Prepare an activity handler
         $handler = sprintf(
             '\ActivityPhp\Server\Activity\%sHandler',
-            $activity->type
+            $activity->type,
         );
 
         if (!class_exists($handler)) {
             throw new Exception(
                 "No handler has been defined for this activity "
-                . "'{$activity->type}'"
+                ."'{$activity->type}'",
             );
         }
 
@@ -167,17 +200,22 @@ class Outbox extends AbstractBox
         if (!($handler instanceof HandlerInterface)) {
             throw new Exception(
                 "An activity handler must implement "
-                . HandlerInterface::class
+                .HandlerInterface::class,
             );
         }
 
         // Log
-        $this->getServer()->logger()->debug(
-            $this->actor->get()->preferredUsername. ':' . __METHOD__ . '(posted)',
-            $activity->toArray()
-        );
+        $this->getServer()
+             ->logger()
+             ->debug(
+                 $this->actor->get()->preferredUsername.':'.__METHOD__.'(posted)',
+                 $activity->toArray(),
+             )
+        ;
 
         // Return a standard HTTP Response
-        return $handler->handle()->getResponse();
+        return $handler->handle()
+                       ->getResponse()
+        ;
     }
 }

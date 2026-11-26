@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Request;
  */
 final class HttpSignature
 {
-    public const SIGNATURE_PATTERN = '/^
+    public const string SIGNATURE_PATTERN = '/^
         keyId="(?P<keyId>
             (https?:\/\/[\w\-\.]+[\w]+)
             (:[\d]+)?
