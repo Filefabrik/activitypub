@@ -13,9 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server\Actor;
 
-use ActivityPhp\Server;
 use ActivityPhp\Server\Activity\HandlerInterface;
-use ActivityPhp\Server\Actor;
 use ActivityPhp\Server\Helper;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
@@ -30,22 +28,7 @@ use Psr\Http\Message\RequestInterface;
  */
 final class Outbox extends AbstractBox
 {
-    /**
-     * Outbox constructor
-     *
-     * @param \ActivityPhp\Server\Actor $actor An actor
-     *
-     * @throws \Exception
-     */
-    public function __construct(Actor $actor, Server $server)
-    {
-        $server->logger()
-               ->info(
-                   $actor->get()->preferredUsername.':'.__METHOD__,
-               )
-        ;
-        parent::__construct($actor, $server);
-    }
+
 
     /**
      * Fetch an outbox

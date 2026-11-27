@@ -4,22 +4,24 @@ namespace ActivityPhpTest\Server\Cache;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Cache\CacheHelper;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
+use stdClass;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use TypeError;
 
 /*
  * These scenarios are around server caching
  */
 #[CoversClass(CacheHelper::class)]
-final class CacheHelperTest extends TestCase
+final class CacheHelperTest extends InternalTestCase
 {
     /**
      * Check that an actor is cached
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Exception
      */
     public function testActorCacheSet(): void
@@ -102,11 +104,11 @@ final class CacheHelperTest extends TestCase
      */
     public function testCacheMustBePsrCacheCompliant(): void
     {
-        $this->expectException(\TypeError::class);
+        $this->expectException(TypeError::class);
 
         $server = new Server([
             'cache' => [
-                'pool' => new \stdClass(),
+                'pool' => new stdClass(),
             ],
         ]);
     }
@@ -119,7 +121,7 @@ final class CacheHelperTest extends TestCase
      */
     public function testCacheInstanciationFailedForRequirements(): void
     {
-        $this->expectException(\TypeError::class);
+        $this->expectException(TypeError::class);
 
         $server = new Server([
             'cache' => [

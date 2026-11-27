@@ -6,6 +6,7 @@ namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\HttpSignature;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use ActivityPhpTest\Helpers\PemLoader;
 use Filefabrik\Rfc9421\Enums\DerivedComponentEnum;
 use Filefabrik\Rfc9421\RequestSigner;
@@ -13,13 +14,14 @@ use Filefabrik\Rfc9421\SigningComponents;
 use Filefabrik\Rfc9421\SigningConfiguration;
 use GuzzleHttp\Psr7\Request;
 use phpseclib3\Crypt\PublicKeyLoader;
-use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
 
 /**
  * work with newer Format
  */
-final class HttpSignatureRfc9421 extends TestCase
+#[CoversClass(HttpSignature::class)]
+final class HttpSignatureRfc9421 extends InternalTestCase
 {
     /**
      * Check that a given request is correctly signed
@@ -39,7 +41,7 @@ final class HttpSignatureRfc9421 extends TestCase
             ],
         ]);
 
-        $payload = json_encode([]);
+        $payload = json_encode([], JSON_THROW_ON_ERROR);
 
         /* ------------------------------------------------------------------
          | Prepare signature
@@ -78,9 +80,7 @@ final class HttpSignatureRfc9421 extends TestCase
         $request = $signer->sign();
 
         // Assert verify method returns true
-        self::assertTrue(
-            $httpSignature->verify($request),
-        );
+        self::assertTrue($httpSignature->verify($request));
     }
 
 }

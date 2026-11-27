@@ -1,18 +1,21 @@
 <?php
 
-namespace ActivityPhpTest\Server;
+namespace ActivityPhpTest\Type;
 
 use ActivityPhp\Server;
 use ActivityPhp\Type;
 use ActivityPhp\Type\Ontology;
+use ActivityPhpTest\Helpers\InternalTestCase;
+use ActivityPhpTest\MyCustomOntology;
 use Exception;
-use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
 
 /*
  * These scenarios are around ontologies loading
  */
-final class ServerOntologyTest extends TestCase
+#[CoversClass(Ontology::class)]
+final class ServerOntologyTest extends InternalTestCase
 {
     /**
      * Check that an ontology can be defined from server configuration
@@ -57,7 +60,7 @@ final class ServerOntologyTest extends TestCase
         // because of phpstan bug
 
         $ontologies = [
-            'custom-ontology' => \ActivityPhpTest\MyCustomOntology::class,
+            'custom-ontology' => MyCustomOntology::class,
         ];
 
         new Server([

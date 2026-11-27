@@ -2,12 +2,12 @@
 
 namespace ActivityPhp;
 
+use ActivityPhpTest\Helpers\InternalTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 #[CoversClass(Server::class)]
-final class ServerHttpTest extends TestCase
+final class ServerHttpTest extends InternalTestCase
 {
     /**
      * @throws \Exception

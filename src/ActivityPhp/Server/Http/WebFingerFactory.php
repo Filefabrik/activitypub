@@ -20,7 +20,7 @@ use Exception;
  */
 final class WebFingerFactory
 {
-    public const WEBFINGER_URL = '%s://%s%s/.well-known/webfinger?resource=acct:%s';
+    public const string WEBFINGER_URL = '%s://%s%s/.well-known/webfinger?resource=acct:%s';
 
     /**
      * @var null|Server
@@ -39,8 +39,13 @@ final class WebFingerFactory
      * @param string $handle
      * @param string $scheme Only for testing purpose
      *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      * @return \ActivityPhp\Server\Http\WebFinger
-     * @throws \Exception if handle is malformed.
      */
     public static function get(string $handle, string $scheme = 'https')
     {
@@ -57,7 +62,7 @@ final class WebFingerFactory
         }
 
         // Unformat Mastodon handle @user@host => user@host
-        $handle = strpos($handle, '@') === 0
+        $handle = str_starts_with($handle, '@')
             ? substr($handle, 1) : $handle;
 
         // Build a WebFinger URL

@@ -90,14 +90,6 @@ final class Server
     }
 
     /**
-     * @throws \Exception
-     */
-    public function configString(string $parameter): string
-    {
-        return $this->configuration->getConfig($parameter);
-    }
-
-    /**
      * Get server instance with a static call
      * Todo named preconfigured server-Instances
      *

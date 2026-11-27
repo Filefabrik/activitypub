@@ -369,7 +369,11 @@ abstract class Util
 
     private static function implementsCheck($container, $class)
     {
-        return (($impl = class_implements($class)) && in_array($container, $impl));
+        if(class_exists($class) && $impl = class_implements($class)){
+            return $impl && in_array($container, $impl);
+        }
+
+       return false;
     }
 
     /**

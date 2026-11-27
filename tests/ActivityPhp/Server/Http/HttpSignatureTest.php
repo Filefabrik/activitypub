@@ -4,12 +4,12 @@ namespace ActivityPhpTest\Server\Http;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\HttpSignature;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use ActivityPhpTest\Helpers\PemLoader;
 use Exception;
 use GuzzleHttp\Psr7\Request;
 use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 /*
@@ -18,7 +18,7 @@ use Psr\Log\NullLogger;
  * Requests are sent from localhost:8001 (distant)
  */
 #[CoversClass(HttpSignature::class)]
-final class HttpSignatureTest extends TestCase
+final class HttpSignatureTest extends InternalTestCase
 {
     /**
      * Check that a given request is correctly signed
@@ -37,7 +37,7 @@ final class HttpSignatureTest extends TestCase
             ],
         ]);
 
-        $payload = json_encode([]);
+        $payload = json_encode([], JSON_THROW_ON_ERROR);
 
         /* ------------------------------------------------------------------
          | Prepare signature
@@ -58,7 +58,7 @@ final class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
 
-        $request = new \GuzzleHttp\Psr7\Request('POST', 'http://localhost:8000'.$path, body: $payload)
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
             ->withHeader(
                 'accept',
                 'application/activity+json',
@@ -107,12 +107,12 @@ final class HttpSignatureTest extends TestCase
 
         $split = $verifier->splitSignature($signature);
 
-        self::assertEquals($split, [
+        self::assertEquals([
             'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => '',
             'headers'   => ' host date',
             'signature' => 'FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg==',
-        ]);
+        ], $split);
 
         // Split a signature with headers and algorithm
         $signature =
@@ -120,12 +120,12 @@ final class HttpSignatureTest extends TestCase
 
         $split = $verifier->splitSignature($signature);
 
-        self::assertEquals($split, [
+        self::assertEquals([
             'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => 'rsa-sha256',
             'headers'   => ' host date',
             'signature' => 'FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg==',
-        ]);
+        ], $split);
 
         // Split a signature with headers (headers contains hyphens), algorithm.
         // For informtion, the following signature is false, no problem here as
@@ -136,12 +136,12 @@ final class HttpSignatureTest extends TestCase
 
         $split = $verifier->splitSignature($signature);
 
-        self::assertEquals($split, [
+        self::assertEquals([
             'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => 'rsa-sha256',
             'headers'   => ' host content-type digest date',
             'signature' => 'FbVtmZhMWrfbqQpXf1v86+ie/fL8Ng4O67PePKvxChnUtV7J8N6lndQcNfXcDuKDJ4Nda6gKUQabAF2JK2qeYPNZNJ1AdAa5Lak3hQd+rAbdMJdvQpzGhAaSWK6atqOTH9v2CWdjAQbzvY0nOfGiw3ymtDSvTL0pVlIvq116uMtci0WOHeIbuBSyzM23liJmBomlm4EeB3/V1BVWY2MwaQ1cHVzxR7epP6XYts3C1KbZrdMKxhlWJFLdbLy0YGu5HRkYZepAh2q2NriSikNg8YTJ67owgQv/LqhFKnObgZU6np54fBMSpg7eAdWSIbhhg1a/WHtzFicc9cgoWMRhEg==',
-        ]);
+        ], $split);
     }
 
     /**
@@ -162,7 +162,7 @@ final class HttpSignatureTest extends TestCase
             ],
         ]);
 
-        $payload = json_encode([]);
+        $payload = json_encode([], JSON_THROW_ON_ERROR);
 
         /* ------------------------------------------------------------------
          | Prepare signature
@@ -181,7 +181,7 @@ final class HttpSignatureTest extends TestCase
          | Prepare request
          | ------------------------------------------------------------------ */
 
-        $request = new \GuzzleHttp\Psr7\Request('POST', 'http://localhost:8000'.$path, body: $payload)
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
             ->withHeader(
                 'accept',
                 'application/activity+json',
@@ -221,7 +221,7 @@ final class HttpSignatureTest extends TestCase
             ],
         ]);
 
-        $payload = json_encode([]);
+        $payload = json_encode([], JSON_THROW_ON_ERROR);
 
         /* ------------------------------------------------------------------
          | Prepare signature
@@ -239,7 +239,7 @@ final class HttpSignatureTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request       = new \GuzzleHttp\Psr7\Request('POST', 'http://localhost:8000'.$path, body: $payload)
+        $request       = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
             ->withHeader(
                 'accept',
                 'application/activity+json',
@@ -272,7 +272,7 @@ final class HttpSignatureTest extends TestCase
             ],
         ]);
 
-        $payload = json_encode([]);
+        $payload = json_encode([], JSON_THROW_ON_ERROR);
 
         /* ------------------------------------------------------------------
          | Prepare signature
@@ -330,7 +330,7 @@ final class HttpSignatureTest extends TestCase
             ],
         ]);
 
-        $payload = json_encode([]);
+        $payload = json_encode([], JSON_THROW_ON_ERROR);
 
         /* ------------------------------------------------------------------
          | Prepare signature
@@ -386,7 +386,7 @@ final class HttpSignatureTest extends TestCase
             ],
         ]);
 
-        $payload = json_encode([]);
+        $payload = json_encode([], JSON_THROW_ON_ERROR);
 
         /* ------------------------------------------------------------------
          | Prepare signature
@@ -442,7 +442,7 @@ final class HttpSignatureTest extends TestCase
             ],
         ]);
 
-        $payload = json_encode([]);
+        $payload = json_encode([], JSON_THROW_ON_ERROR);
 
         /* ------------------------------------------------------------------
          | Prepare signature

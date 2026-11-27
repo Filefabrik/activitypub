@@ -11,8 +11,6 @@
 
 namespace ActivityPhp\Server\Actor;
 
-use ActivityPhp\Server;
-use ActivityPhp\Server\Actor;
 use ActivityPhp\Server\Helper;
 use ActivityPhp\Server\Http\HttpSignature;
 use ActivityPhp\Type;
@@ -30,31 +28,18 @@ use Psr\Http\Message\RequestInterface;
  */
 class Inbox extends AbstractBox
 {
-    /**
-     * Inbox constructor
-     *
-     * @param \ActivityPhp\Server\Actor $actor  An actor
-     * @param \ActivityPhp\Server       $server todo check sending server
-     *
-     * @throws \Exception
-     * @throws \Exception
-     */
-    public function __construct(Actor $actor, Server $server)
-    {
-        $server->logger()
-               ->info(
-                   $actor->get('preferredUsername').':'.__METHOD__,
-               )
-        ;
-        parent::__construct($actor, $server);
-    }
 
     /**
      * Post a message to current actor
      * Todo, with old signing must also configurable
      *
      *
+     * @param \Psr\Http\Message\RequestInterface $request
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Exception
+     * @return \GuzzleHttp\Psr7\Response
      */
     public function post(RequestInterface $request): Response
     {
@@ -115,7 +100,11 @@ class Inbox extends AbstractBox
     }
 
     /**
-     * @throws \Exception
+     * @param \Psr\Http\Message\RequestInterface $request
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Response
      */
     private function verifySignature(RequestInterface $request): Response
     {

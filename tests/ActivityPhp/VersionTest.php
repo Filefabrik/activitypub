@@ -2,15 +2,16 @@
 
 namespace ActivityPhpTest;
 
+
 use ActivityPhp\Version;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\TestCase;
 
 /**
  * Tests ActivityPhp\Version
  */
 #[CoversClass(Version::class)]
-final class VersionTest extends TestCase
+final class VersionTest extends InternalTestCase
 {
     /**
      * @throws \Exception

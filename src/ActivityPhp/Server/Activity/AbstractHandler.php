@@ -20,7 +20,7 @@ use Psr\Http\Message\ResponseInterface;
 abstract class AbstractHandler implements HandlerInterface
 {
 
-    private Response $response;
+    private ResponseInterface $response;
 
     /**
      * Constructor
@@ -35,7 +35,7 @@ abstract class AbstractHandler implements HandlerInterface
      *
      * @return Response
      */
-    public function getResponse(): Response
+    public function getResponse(): ResponseInterface
     {
         return $this->response;
     }

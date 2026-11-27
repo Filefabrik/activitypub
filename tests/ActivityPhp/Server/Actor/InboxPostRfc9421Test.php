@@ -5,6 +5,7 @@ namespace ActivityPhpTest\Server\Actor;
 use ActivityPhp\Server;
 use ActivityPhp\Type;
 use ActivityPhp\Utils\JsonDecode;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use ActivityPhpTest\Helpers\PemLoader;
 use Filefabrik\Rfc9421\Enums\DerivedComponentEnum;
 use Filefabrik\Rfc9421\Enums\DigestAlgorithmsEnum;
@@ -15,7 +16,6 @@ use Filefabrik\Rfc9421\SigningConfiguration;
 use GuzzleHttp\Psr7\Request;
 use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 /*
@@ -25,7 +25,7 @@ use Psr\Log\NullLogger;
  *                   to   localhost:8000 (local)
  */
 #[CoversClass(Server\Actor\Inbox::class)]
-class InboxPostRfc9421Test extends TestCase
+class InboxPostRfc9421Test extends InternalTestCase
 {
     /**
      * Check that a given request is correctly signed

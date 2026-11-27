@@ -25,12 +25,14 @@ use ActivityPhp\Type\Extended\Object\Relationship;
 use ActivityPhp\Type\Extended\Object\Tombstone;
 use ActivityPhp\Type\Extended\Object\Video;
 use ActivityPhp\Type\Validator;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use Exception;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use stdClass;
 
-final class AttributeFormatValidationTest extends TestCase
+#[CoversClass(Validator::class)]
+final class AttributeFormatValidationTest extends InternalTestCase
 {
     /**
      * Valid scenarios provider
@@ -2405,7 +2407,7 @@ final class AttributeFormatValidationTest extends TestCase
                 $value = Type::create($value);
             } elseif (is_int(key($value))) {
                 $value = array_map(
-                    function($value) {
+                    function ($value) {
                         return is_array($value) && isset($value['type'])
                             ? Type::create($value)
                             : $value;

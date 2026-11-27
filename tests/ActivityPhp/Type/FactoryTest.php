@@ -3,18 +3,20 @@
 namespace ActivityPhpTest\Type;
 
 use ActivityPhp\Type;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use ActivityPhpTest\MyCustomType;
 use ActivityPhpTest\MyCustomValidator;
 use Exception;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-class FactoryTest extends TestCase
+#[CoversClass(Type::class)]
+class FactoryTest extends InternalTestCase
 {
     /**
      * Valid scenarios provider
      */
-    public static function getShortTypes()
+    public static function getShortTypes(): array
     {
         # Short type name
         return [
@@ -78,9 +80,11 @@ class FactoryTest extends TestCase
 
     /**
      * Check that all core objects have a correct type property.
+     *
+     * @throws \Exception
      */
     #[DataProvider('getShortTypes')]
-    public function testShortTypesInstanciation($type)
+    public function testShortTypesInstanciation($type): void
     {
         $class = Type::create($type, ['name' => strtolower($type)]);
 
@@ -91,7 +95,7 @@ class FactoryTest extends TestCase
         );
 
         // Object has two names: Object and ObjectType
-        if ($type == 'ObjectType') {
+        if ('ObjectType' === $type) {
             $type = 'Object';
         }
 
@@ -105,7 +109,7 @@ class FactoryTest extends TestCase
     /**
      * Scenario for an undefined type
      */
-    public function testUndefinedType()
+    public function testUndefinedType(): void
     {
         $this->expectException(Exception::class);
 
@@ -117,8 +121,12 @@ class FactoryTest extends TestCase
      *
      * - Add a validator in the pool for 'customProperty' attribute
      * - Create a type with this property and affect a correct value
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testCustomValidatorSuccess()
+    public function testCustomValidatorSuccess(): void
     {
         Type::add('MyCustomType', MyCustomType::class);
         Type::addValidator('customProperty', MyCustomValidator::class);
@@ -136,8 +144,10 @@ class FactoryTest extends TestCase
 
     /**
      * Scenario for instanciating a Type with a single array parameter
+     *
+     * @throws \Exception
      */
-    public function testShortCallSuccess()
+    public function testShortCallSuccess(): void
     {
         $type = Type::create([
             'type' => 'Note',
@@ -161,7 +171,7 @@ class FactoryTest extends TestCase
      * Scenario for instanciating a Type with a single array parameter
      * for a failing value (missing type property)
      */
-    public function testShortCallFailing()
+    public function testShortCallFailing(): void
     {
         $this->expectException(Exception::class);
 
@@ -174,7 +184,7 @@ class FactoryTest extends TestCase
      * Scenario for instanciating a Type with a single parameter that
      * is not an array.
      */
-    public function testShortCallFailingIntGiven()
+    public function testShortCallFailingIntGiven(): void
     {
         $this->expectException(Exception::class);
 
@@ -187,7 +197,7 @@ class FactoryTest extends TestCase
      * Scenario for a custom classes and custom validator with an
      * failing value
      */
-    public function testCustomValidatorFailing()
+    public function testCustomValidatorFailing(): void
     {
         $this->expectException(Exception::class);
 
@@ -203,8 +213,11 @@ class FactoryTest extends TestCase
      *
      * - Add a Type in the pool with 'Person' name
      * - Instanciate and sets customType value
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testCustomTypeSuccess()
+    public function testCustomTypeSuccess(): void
     {
         Type::add('Person', MyCustomType::class);
         $type = Type::create(
@@ -222,7 +235,7 @@ class FactoryTest extends TestCase
     /**
      * Scenario for a custom classes with a failing value
      */
-    public function testCustomTypeFailing()
+    public function testCustomTypeFailing(): void
     {
         $this->expectException(Exception::class);
 
@@ -231,8 +244,11 @@ class FactoryTest extends TestCase
 
     /**
      * Test a copy of an AS object
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testCopy()
+    public function testCopy(): void
     {
         $original = Type::create([
             'type' => 'Note',
@@ -271,8 +287,11 @@ class FactoryTest extends TestCase
 
     /**
      * Test copy chaining
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testCopyChaining()
+    public function testCopyChaining(): void
     {
         $original = Type::create([
             'type' => 'Note',
@@ -298,8 +317,10 @@ class FactoryTest extends TestCase
 
     /**
      * Test creating a type from a JSON string
+     *
+     * @throws \Exception
      */
-    public function testFromJson()
+    public function testFromJson(): void
     {
         $json = '{"type":"Note","content":"A content for my note"}';
 
@@ -314,7 +335,7 @@ class FactoryTest extends TestCase
     /**
      * Test creating a type from a malformed JSON string
      */
-    public function testFromJsonMalformedJsonString()
+    public function testFromJsonMalformedJsonString(): void
     {
         $this->expectException(Exception::class);
 
@@ -326,7 +347,7 @@ class FactoryTest extends TestCase
      * Test creating a type from a JSON string which does not contains
      * an array.
      */
-    public function testFromJsonNotAnArray()
+    public function testFromJsonNotAnArray(): void
     {
         $this->expectException(Exception::class);
 

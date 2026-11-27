@@ -2,6 +2,7 @@
 
 namespace ActivityPhpTest\Type;
 
+use ActivityPhp\Type;
 use ActivityPhp\Type\Core\Activity;
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\CollectionPage;
@@ -56,15 +57,17 @@ use ActivityPhp\Type\Extended\Object\Profile;
 use ActivityPhp\Type\Extended\Object\Relationship;
 use ActivityPhp\Type\Extended\Object\Tombstone;
 use ActivityPhp\Type\Extended\Object\Video;
+use ActivityPhpTest\Helpers\InternalTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class TypesTypeAttributeTest extends TestCase
+#[CoversClass(Type::class)]
+final class TypesTypeAttributeTest extends InternalTestCase
 {
     /**
      * Valid scenarios provider
      */
-    public static function getObjectTypeScenarios()
+    public static function getObjectTypeScenarios(): array
     {
         # TypeClass, property, expected value
         return [
@@ -130,7 +133,7 @@ final class TypesTypeAttributeTest extends TestCase
      * It checks that getter is working well too.
      */
     #[DataProvider('getObjectTypeScenarios')]
-    public function testObjectTypeScenarios($type, $attr, $value)
+    public function testObjectTypeScenarios($type, $attr, $value): void
     {
         $object = new $type();
         self::assertEquals($value, $object->{$attr});

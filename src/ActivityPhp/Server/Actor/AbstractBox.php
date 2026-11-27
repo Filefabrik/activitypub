@@ -27,29 +27,23 @@ abstract class AbstractBox
     const MAX_ITEMS = 100;
 
     /**
-     * @var \ActivityPhp\Server
-     */
-    protected $server;
-
-    /**
-     * @var \ActivityPhp\Server\Actor
-     */
-    protected $actor;
-
-    /**
      * A box definition
      *
-     * @var \ActivityPhp\Type\Core\OrderedCollection
      */
-    protected $orderedCollection;
+    protected ?Type\Core\OrderedCollection $orderedCollection = null;
 
     /**
      * Box constructor
+     *
+     * @throws \Exception
      */
-    public function __construct(Actor $actor, Server $server)
+    public function __construct(protected Actor $actor, protected Server $server)
     {
-        $this->setServer($server);
-        $this->actor = $actor;
+        $server->logger()
+               ->info(
+                   $actor->get('preferredUsername').':'.__METHOD__,
+               )
+        ;
     }
 
     /**
@@ -59,7 +53,7 @@ abstract class AbstractBox
      *
      * @throws \Exception
      */
-    protected function wrapObject(AbstractObject $object)
+    protected function wrapObject(AbstractObject $object): AbstractObject
     {
         $activity = Type::create('Create', [
             '@context'  => $object->get('@context'),
@@ -118,7 +112,7 @@ abstract class AbstractBox
      * @return string
      * @todo Handle non local actors
      */
-    protected function actorUrl()
+    protected function actorUrl(): string
     {
         return $this->config('instance.scheme')
             .'://'
@@ -138,7 +132,7 @@ abstract class AbstractBox
      * @return mixed A configuration parameter or an instance of
      *  \ActivityPhp\Server\Configuration\AbstractConfiguration
      */
-    public function config(string $param)
+    public function config(string $param): mixed
     {
         return $this->getServer()
                     ->config($param)
@@ -153,14 +147,6 @@ abstract class AbstractBox
     public function getServer()
     {
         return $this->server;
-    }
-
-    /**
-     * Server instance setter
-     */
-    public function setServer(Server $server)
-    {
-        $this->server = $server;
     }
 
     protected function serverLogger()

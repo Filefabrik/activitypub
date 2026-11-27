@@ -3,14 +3,14 @@
 namespace ActivityPhpTest\Server\Actor;
 
 use ActivityPhp\Server;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use GuzzleHttp\Psr7\Request;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 #[CoversClass(Server\Actor\Outbox::class)]
-class OutboxTest extends TestCase
+class OutboxTest extends InternalTestCase
 {
     /**
      * Valid scenarios provider
@@ -69,6 +69,13 @@ class OutboxTest extends TestCase
     /**
      * Check that all response are valid
      *
+     * @param        $payload
+     * @param string $accept
+     * @param int    $code
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws \Exception
      * @throws \Exception
      */
     #[DataProvider('getOutboxPostActivities')]

@@ -4,15 +4,20 @@ namespace ActivityPhpTest\Type;
 
 use ActivityPhp\Type;
 use ActivityPhp\Type\TypeConfiguration as Config;
-use PHPUnit\Framework\TestCase;
+use ActivityPhpTest\Helpers\InternalTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-class TypeConfigurationTest extends TestCase
+#[CoversClass(Type\TypeConfiguration::class)]
+class TypeConfigurationTest extends InternalTestCase
 {
     /**
      * Giving a value for an undefined property - 'ignore' mode
      * This should return null as property is ignored
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testIgnoreModeDoesNotThrowException()
+    public function testIgnoreModeDoesNotThrowException(): void
     {
         $type = Type::create('Note');
 
@@ -34,8 +39,11 @@ class TypeConfigurationTest extends TestCase
     /**
      * Giving a value for an undefined property - 'include' mode
      * This should returns the value when defined.
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testIncludeModeDoesNotThrowException()
+    public function testIncludeModeDoesNotThrowException(): void
     {
         $type = Type::create('Note');
 
@@ -56,8 +64,12 @@ class TypeConfigurationTest extends TestCase
 
     /**
      * Include mode create new types on the fly
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testIncludeModeDoesCreateNewTypes()
+    public function testIncludeModeDoesCreateNewTypes(): void
     {
         Config::set('undefined_properties', 'include');
 

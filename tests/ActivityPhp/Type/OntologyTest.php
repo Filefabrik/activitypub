@@ -4,29 +4,22 @@ namespace ActivityPhpTest\Type;
 
 use ActivityPhp\Type;
 use ActivityPhp\Type\Ontology;
-use Exception;
-use PHPUnit\Framework\TestCase;
+use ActivityPhpTest\Helpers\InternalTestCase;
+use ActivityPhpTest\Helpers\TestClasses\MyNotwellDefinedOntology;
 use ActivityPhpTest\MyCustomOntology;
+use Exception;
+use PHPUnit\Framework\Attributes\CoversNothing;
 
-abstract class MyNotwellDefinedOntology
-{
-    /**
-     * A definition of custom's ontology to overload Activity
-     * Streams vocabulary.
-     *
-     * @var array
-     */
-    protected static $definitions = [
-        'Person|Group' => ['myOntologyField'],
-    ];
-}
-
-class OntologyTest extends TestCase
+#[CoversNothing()]
+class OntologyTest extends InternalTestCase
 {
     /**
      * Add a new ontology
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testAddNewOne()
+    public function testAddNewOne(): void
     {
         Ontology::clear();
 
@@ -38,16 +31,16 @@ class OntologyTest extends TestCase
 
         self::assertEquals(
             1,
-            $type->myOntologyField
+            $type->myOntologyField,
         );
 
         Ontology::clear();
-	}
+    }
 
     /**
      * Should throw an Exception when ontology name is not allowed
      */
-    public function testNotAllowedOntologyName()
+    public function testNotAllowedOntologyName(): void
     {
         $this->expectException(Exception::class);
 
@@ -57,12 +50,12 @@ class OntologyTest extends TestCase
 
         // Add and load this dialect
         Ontology::add('*', $ontology);
-	}
+    }
 
     /**
      * Should throw an Exception when ontology class does not exist
      */
-    public function testNotExistingOntology()
+    public function testNotExistingOntology(): void
     {
         $this->expectException(Exception::class);
 
@@ -72,13 +65,13 @@ class OntologyTest extends TestCase
 
         // Add and load this dialect
         Ontology::add('cus-ontology', $ontology);
-	}
+    }
 
     /**
      * Should throw an Exception when ontology cdoes not implement
      * its interface
      */
-    public function testNotWellDefinedOntology()
+    public function testNotWellDefinedOntology(): void
     {
         $this->expectException(Exception::class);
 
@@ -86,5 +79,5 @@ class OntologyTest extends TestCase
 
         // Add and load this dialect
         Ontology::add('cus-ontology', MyNotwellDefinedOntology::class);
-	}
+    }
 }

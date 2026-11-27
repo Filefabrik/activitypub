@@ -4,10 +4,13 @@ namespace ActivityPhpTest\Type;
 
 use ActivityPhp\Type\Core\ObjectType;
 use ActivityPhp\Type\Util;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use Exception;
-use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use stdClass;
 
-final class UtilTest extends TestCase
+#[CoversClass(Util::class)]
+final class UtilTest extends InternalTestCase
 {
     /**
      * Pass a non object as container
@@ -27,7 +30,7 @@ final class UtilTest extends TestCase
      */
     public function testIsNotASubclass(): void
     {
-        $obj = new \StdClass();
+        $obj = new stdClass();
 
         self::assertFalse(
             Util::subclassOf($obj, 'Class'),
@@ -42,7 +45,7 @@ final class UtilTest extends TestCase
     {
         $this->expectException(Exception::class);
 
-        $obj = new \StdClass();
+        $obj = new stdClass();
 
         self::assertFalse(
             Util::subclassOf($obj, 'Class', true),
@@ -145,7 +148,7 @@ final class UtilTest extends TestCase
      */
     public function testHasPropertiesFailingNonStrictMode(): void
     {
-        $item = new \StdClass();
+        $item = new stdClass();
 
         self::assertFalse(
             Util::hasProperties($item, ['type']),

@@ -4,15 +4,20 @@ namespace ActivityPhpTest\Type;
 
 use ActivityPhp\Type;
 use ActivityPhp\Type\Dialect;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use Exception;
-use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-class DialectTest extends TestCase
+#[CoversClass(Dialect::class)]
+class DialectTest extends InternalTestCase
 {
     /**
      * Test basic getters
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testBasicGetters()
+    public function testBasicGetters(): void
     {
         Dialect::clear();
 
@@ -55,8 +60,11 @@ class DialectTest extends TestCase
 
     /**
      * Extend one type with one property
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testExtendOneTypeWithOneProperty()
+    public function testExtendOneTypeWithOneProperty(): void
     {
         Dialect::clear();
 
@@ -81,8 +89,12 @@ class DialectTest extends TestCase
 
     /**
      * Define and load a property for 2 dialect
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testExtendWithTwoDialects()
+    public function testExtendWithTwoDialects(): void
     {
         Dialect::clear();
 
@@ -108,8 +120,12 @@ class DialectTest extends TestCase
 
     /**
      * Extend 2 types type with one property
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testExtendTwoTypeWithOneProperty()
+    public function testExtendTwoTypeWithOneProperty(): void
     {
         Dialect::clear();
 
@@ -139,8 +155,12 @@ class DialectTest extends TestCase
 
     /**
      * Add and load a dialect in 2 steps
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testAddThenLoadDialect()
+    public function testAddThenLoadDialect(): void
     {
         Dialect::clear();
 
@@ -168,8 +188,12 @@ class DialectTest extends TestCase
 
     /**
      * Add and load all dialects in 2 steps
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testAddThenLoadAllDialect()
+    public function testAddThenLoadAllDialect(): void
     {
         Dialect::clear();
 
@@ -199,7 +223,7 @@ class DialectTest extends TestCase
      * Should throw an Exception when using a dialect that has
      * been defined and loaded, then unloaded
      */
-    public function testAddLoadUnloadDialect()
+    public function testAddLoadUnloadDialect(): void
     {
         $this->expectException(Exception::class);
 
@@ -224,7 +248,7 @@ class DialectTest extends TestCase
      * Should throw an Exception when using a dialect that has
      * been defined and loaded, then unloaded with *
      */
-    public function testAddLoadUnloadAllDialects()
+    public function testAddLoadUnloadAllDialects(): void
     {
         $this->expectException(Exception::class);
 
@@ -248,7 +272,7 @@ class DialectTest extends TestCase
     /**
      * Should throw an Exception when a property has a wrong definition
      */
-    public function testWrongPropertyDefinition()
+    public function testWrongPropertyDefinition(): void
     {
         $this->expectException(Exception::class);
 
@@ -269,7 +293,7 @@ class DialectTest extends TestCase
      * Should throw an Exception when using a define dialect that has
      * not been loaded
      */
-    public function testUsingNotLoadedDialect()
+    public function testUsingNotLoadedDialect(): void
     {
         $this->expectException(Exception::class);
 
@@ -293,7 +317,7 @@ class DialectTest extends TestCase
      * Should throw an Exception when trying to load an undefined
      * dialect
      */
-    public function testLoadingUndefinedDialect()
+    public function testLoadingUndefinedDialect(): void
     {
         $this->expectException(Exception::class);
 
@@ -306,7 +330,7 @@ class DialectTest extends TestCase
      * Throw an Exception when trying to use a type that has been
      * unloaded
      */
-    public function testUsingAnUnloadedType()
+    public function testUsingAnUnloadedType(): void
     {
         $this->expectException(Exception::class);
 
@@ -327,8 +351,11 @@ class DialectTest extends TestCase
 
     /**
      * Create a new callable type with dialect
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testCreateANewDialectType()
+    public function testCreateANewDialectType(): void
     {
         Dialect::clear();
 

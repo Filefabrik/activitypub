@@ -6,13 +6,13 @@ namespace ActivityPhpTest\Server\Configuration;
 
 use ActivityPhp\Server\Configuration;
 use ActivityPhp\Server\Configuration\HttpConfiguration;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
 #[CoversClass(HttpConfiguration::class)]
-class HttpConfigurationTest extends TestCase
+class HttpConfigurationTest extends InternalTestCase
 {
     /**
      * Scenarios which throw an Exception

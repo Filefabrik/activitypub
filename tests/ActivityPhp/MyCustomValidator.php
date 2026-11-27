@@ -14,8 +14,6 @@ final class MyCustomValidator implements ValidatorInterface
      */
     public function validate($value, $container): bool
     {
-        return $value !== 'Bad value'
-            ? true
-            : false;
+        return 'Bad value' !== $value;
     }
 }

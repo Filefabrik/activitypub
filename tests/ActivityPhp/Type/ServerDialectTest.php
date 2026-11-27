@@ -1,17 +1,20 @@
 <?php
 
-namespace ActivityPhpTest\Server;
+namespace ActivityPhpTest\Type;
 
 use ActivityPhp\Server;
 use ActivityPhp\Type;
+use ActivityPhp\Type\Dialect;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use Exception;
-use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
 
 /*
  * These scenarios are around dialects loading
  */
-final class ServerDialectTest extends TestCase
+#[CoversClass(Dialect::class)]
+final class ServerDialectTest extends InternalTestCase
 {
     /**
      * Check that a dialect can be defined from server configuration
@@ -40,14 +43,8 @@ final class ServerDialectTest extends TestCase
         $prop   = Type::create('PropertyValue', ['value' => 1]);
         $person = Type::create('Person', ['featured' => 2]);
 
-        self::assertEquals(
-            1,
-            $prop->getValue(),
-        );
+        self::assertEquals(1, $prop->getValue());
 
-        self::assertEquals(
-            2,
-            $person->getFeatured(),
-        );
+        self::assertEquals(2, $person->getFeatured());
     }
 }

@@ -3,12 +3,12 @@
 namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server\Helper;
+use ActivityPhpTest\Helpers\InternalTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Helper::class)]
-class HelperTest extends TestCase
+class HelperTest extends InternalTestCase
 {
     /**
      * Test accept headers
