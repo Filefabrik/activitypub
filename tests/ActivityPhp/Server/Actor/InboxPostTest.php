@@ -1,17 +1,13 @@
 <?php
 
-namespace ActivityPhpTest\Server;
+namespace ActivityPhpTest\Server\Actor;
 
 use ActivityPhp\Server;
 use ActivityPhp\Type;
-use Filefabrik\Rfc9421\Enums\DerivedComponentEnum;
-use Filefabrik\Rfc9421\Enums\DigestAlgorithmsEnum;
-use Filefabrik\Rfc9421\Enums\SigningEnum;
-use Filefabrik\Rfc9421\RequestSigner;
-use Filefabrik\Rfc9421\SigningComponents;
-use Filefabrik\Rfc9421\SigningConfiguration;
+use ActivityPhpTest\Helpers\PemLoader;
 use GuzzleHttp\Psr7\Request;
 use phpseclib3\Crypt\PublicKeyLoader;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
@@ -21,7 +17,8 @@ use Psr\Log\NullLogger;
  * Requests are sent from localhost:8001 (distant)
  *                   to   localhost:8000 (local)
  */
-class InboxPostRfc9421Test extends TestCase
+#[CoversClass(Server\Actor\Inbox::class)]
+class InboxPostTest extends TestCase
 {
     /**
      * Check that a given request is correctly signed
@@ -30,10 +27,6 @@ class InboxPostRfc9421Test extends TestCase
      */
     public function testValidSignature(): void
     {
-        /**
-         * sign a request
-         */
-
         $server = new Server([
             'instance' => [
                 'host'      => 'localhost',
@@ -51,19 +44,6 @@ class InboxPostRfc9421Test extends TestCase
                 'enabled' => false,
             ],
         ]);
-
-        $signingComponents = new SigningComponents()->sign(DerivedComponentEnum::requestTarget)
-                                                    ->sign('host')
-                                                    ->sign('date')
-                                                    ->sign('accept')
-        ;
-
-        $signingConfiguration = new SigningConfiguration()
-            ->setSigningComponents($signingComponents)
-            ->setSigningAlgorithm(SigningEnum::rsa_v_1_5_sha_256)
-            ->setSignatureKeyName('mySig=')
-            ->withContentDigest(DigestAlgorithmsEnum::sha512)
-        ;
 
         // Create a response to a message for example
         $object = json_decode(
@@ -97,31 +77,36 @@ class InboxPostRfc9421Test extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(
-            file_get_contents(
-                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
-            ),
-        )
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
                               ->withHash('sha256')
         ; // private key
-        $signingConfiguration->setPrivatePem($rsa);
+
+        $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
+        $signature = $rsa->sign($plaintext);
 
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload,);
 
-        $signingConfiguration->setKeyid('http://localhost:8001/accounts/bob#main-key');
-        $request = $request->withHeader('accept', 'application/activity+json')
-                           ->withHeader('host', $host)
-                           ->withHeader('date', $date)
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
+
+            // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
+            ->withHeader(
+                'Signature',
+                'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="'.base64_encode(
+                    $signature,
+                ).'"',
+            )
+            ->withHeader('host', $host)
+            ->withHeader('date', $date)
         ;
 
-        $requestSigner    = new RequestSigner($request, $signingConfiguration);
-        $psrSignedRequest = $requestSigner->sign();
-
         $response = $server->inbox('bob@localhost:8000')
-                           ->post($psrSignedRequest)
+                           ->post($request)
         ;
 
         // Assert HTTP status code

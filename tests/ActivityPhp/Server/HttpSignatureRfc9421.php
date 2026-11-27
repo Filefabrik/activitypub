@@ -6,6 +6,7 @@ namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\HttpSignature;
+use ActivityPhpTest\Helpers\PemLoader;
 use Filefabrik\Rfc9421\Enums\DerivedComponentEnum;
 use Filefabrik\Rfc9421\RequestSigner;
 use Filefabrik\Rfc9421\SigningComponents;
@@ -47,11 +48,10 @@ final class HttpSignatureRfc9421 extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $fPath = dirname(__DIR__, 4).'/tests/WebServer/distant/keys/private.pem';
-        $rsa   = PublicKeyLoader::loadPrivateKey(file_get_contents($fPath))
-                                ->withHash('sha256')
-        ; // private key
-
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
+                              ->withHash('sha256')
+        ;
+        
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */

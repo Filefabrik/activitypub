@@ -32,6 +32,9 @@ abstract class AbstractObject
      */
     private array $_props = [];
 
+    /**
+     * @throws \Exception
+     */
     public function hasNotNull(string $property, bool $strict = true): bool
     {
         return $this->has($property, $strict) && $this->notNull($property);
@@ -39,6 +42,8 @@ abstract class AbstractObject
 
     /**
      * Checks that property exists
+     *
+     * @throws \Exception
      */
     public function has(string $name, bool $strict = false): bool
     {
@@ -103,13 +108,13 @@ abstract class AbstractObject
      *
      * @param string $name
      *
-     * @return mixed
      * @throws Exception
+     * @return mixed
      */
     public function get(string $name): mixed
     {
         // Strict mode throws an exception when property is undefined
-        if (Config::get('undefined_properties') === 'strict') {
+        if ('strict' === Config::get('undefined_properties')) {
             $this->has($name, true);
             // Non-strict mode returns null when property is not defined
         } elseif (!$this->has($name)) {
@@ -124,8 +129,8 @@ abstract class AbstractObject
      *
      * @param string $property
      *
-     * @return bool if not null returns true
      * @throws Exception
+     * @return bool if not null returns true
      */
     public function notNull(string $property): bool
     {
@@ -157,7 +162,7 @@ abstract class AbstractObject
         $keys = array_keys(
             array_filter(
                 get_object_vars($this),
-                static function($value, $key): bool {
+                static function ($value, $key): bool {
                     return !is_null($value) && $key !== '_props';
                 },
                 ARRAY_FILTER_USE_BOTH,
@@ -175,7 +180,7 @@ abstract class AbstractObject
             } elseif (is_array($this->$key)) {
                 if (is_int(key($this->$key))) {
                     $stack[$key] = array_map(
-                        static function($value) {
+                        static function ($value) {
                             return $value instanceof self
                                 ? $value->toArray()
                                 : $value;
@@ -201,7 +206,7 @@ abstract class AbstractObject
             } elseif (is_array($value)) {
                 if (is_int(key($value))) {
                     $stack[$key] = array_map(
-                        static function($value) {
+                        static function ($value) {
                             return $value instanceof self
                                 ? $value->toArray()
                                 : $value;
@@ -239,8 +244,8 @@ abstract class AbstractObject
     /**
      * Get a copy of current object and return a new instance
      *
-     * @return self A new instance of this object
      * @throws Exception
+     * @return self A new instance of this object
      */
     public function copy(): self
     {
@@ -280,8 +285,8 @@ abstract class AbstractObject
     /**
      * Magical getter method
      *
-     * @return mixed
      * @throws Exception
+     * @return mixed
      */
     public function __get(string $name)
     {
@@ -308,8 +313,8 @@ abstract class AbstractObject
      * @param string $name
      * @param mixed  $value
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function set(string $name, mixed $value): static
     {
@@ -350,8 +355,8 @@ abstract class AbstractObject
      *
      * @param mixed $value
      *
-     * @return mixed
      * @throws Exception
+     * @return mixed
      */
     private function transform(mixed $value): mixed
     {
@@ -361,7 +366,7 @@ abstract class AbstractObject
                 return Type::create($value);
             } elseif (is_int(key($value))) {
                 return array_map(
-                    static function($value) {
+                    static function ($value) {
                         return is_array($value) && isset($value['type'])
                             ? Type::create($value)
                             : $value;
@@ -381,8 +386,8 @@ abstract class AbstractObject
     /**
      * Overloading methods
      *
-     * @return mixed
      * @throws Exception
+     * @return mixed
      */
     public function __call(string $name, ?array $arguments = [])
     {

@@ -34,7 +34,6 @@ final class Outbox extends AbstractBox
      * Outbox constructor
      *
      * @param \ActivityPhp\Server\Actor $actor An actor
-     * @param \ActivityPhp\Server       $server
      *
      * @throws \Exception
      */
@@ -64,16 +63,16 @@ final class Outbox extends AbstractBox
             return $this->orderedCollection;
         }
 
-        $this->server->logger()
-                     ->info(
-                         $this->actor->webfinger()
-                                     ->getHandle().':'.__METHOD__,
-                     )
+        $this->serverLogger()
+             ->info(
+                 $this->actor->webfinger()
+                             ->getHandle().':'.__METHOD__,
+             )
         ;
 
         $url = $this->actor->get('outbox');
 
-        if (null === $url) {
+        if ('' === $url) {
             $this->server->logger()
                          ->warning(
                              $this->actor->webfinger()
@@ -100,7 +99,6 @@ final class Outbox extends AbstractBox
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Exception
      * @throws \Exception
-     * @return \ActivityPhp\Type\AbstractObject
      */
     public function getPage(string $url): AbstractObject
     {
@@ -180,15 +178,11 @@ final class Outbox extends AbstractBox
         }
 
         // Prepare an activity handler
-        $handler = sprintf(
-            '\ActivityPhp\Server\Activity\%sHandler',
-            $activity->type,
-        );
+        $handler = sprintf('\ActivityPhp\Server\Activity\%sHandler', $activity->type);
 
         if (!class_exists($handler)) {
             throw new \RuntimeException(
-                'No handler has been defined for this activity '
-                ."'{$activity->type}'",
+                sprintf('No handler has been defined for this activity \'%s\'', $activity->type),
             );
         }
 
@@ -197,14 +191,12 @@ final class Outbox extends AbstractBox
 
         if (!($handler instanceof HandlerInterface)) {
             throw new \RuntimeException(
-                'An activity handler must implement '
-                .HandlerInterface::class,
+                sprintf('An activity handler must implement %s', HandlerInterface::class),
             );
         }
 
         // Log
-        $this->getServer()
-             ->logger()
+        $this->serverLogger()
              ->debug(
                  $this->actor->get()->preferredUsername.':'.__METHOD__.'(posted)',
                  $activity->toArray(),

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type;
 
 use ActivityPhp\Type;
+use ActivityPhp\Utils\JsonDecode;
 use DateInterval;
 use DateTime;
 use Exception;
@@ -44,9 +45,9 @@ abstract class Util
      *
      * @param array $item
      *
+     * @throws Exception
      * @return array|AbstractObject An ActivityStreams
      * type or given array if type key is not defined.
-     * @throws Exception
      */
     public static function arrayToType(array $item): AbstractObject|array
     {
@@ -79,9 +80,8 @@ abstract class Util
      *
      * @see https://tools.ietf.org/html/rfc5988
      *
-     * @param string $value
      */
-    public static function validateRel($value): bool
+    public static function validateRel(string $value): bool
     {
         return is_string($value) && preg_match("/^[^\s\r\n\,]+\z/i", $value);
     }
@@ -135,7 +135,7 @@ abstract class Util
     public static function validateUrl($value): bool
     {
         return is_string($value)
-            && filter_var($value, FILTER_VALIDATE_URL) !== false
+            && false !== filter_var($value, FILTER_VALIDATE_URL)
             && in_array(
                 parse_url($value, PHP_URL_SCHEME),
                 ['http', 'https', 'magnet', 'wss'],
@@ -146,12 +146,15 @@ abstract class Util
      * Validate an Object type
      *
      * @param object $item
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
     public static function validateObject($item): bool
     {
         return self::hasProperties($item, ['type'])
             && is_string($item->type)
-            && $item->type === 'Object';
+            && 'Object' === $item->type;
     }
 
     /**
@@ -162,8 +165,8 @@ abstract class Util
      * @param bool   $strict  If true throws an \Exception,
      *                        otherwise returns false
      *
-     * @return bool
      * @throws Exception if a property is not set
+     * @return bool
      */
     public static function hasProperties(
         object $item,
@@ -186,7 +189,9 @@ abstract class Util
                 }
 
                 return false;
-            } elseif (
+            }
+
+            if (
                 is_array($item)
                 && !array_key_exists($property, $item)
             ) {
@@ -214,10 +219,10 @@ abstract class Util
      */
     public static function decodeJson(string $value): array
     {
-        $json = json_decode($value, true);
+        $json = JsonDecode::toArray($value);
 
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            throw new Exception(
+        if (JSON_ERROR_NONE !== json_last_error()) {
+            throw new \RuntimeException(
                 'JSON decoding failed for string: '.$value,
             );
         }
@@ -229,13 +234,16 @@ abstract class Util
      * Validate a reference with a Link or an Object with an URL
      *
      * @param object $item
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
     public static function isLinkOrUrlObject(object $item): bool
     {
         self::hasProperties($item, ['type'], true);
 
         // Validate Link type
-        if ($item->type === 'Link') {
+        if ('Link' === $item->type) {
             return self::validateLink($item);
         }
 
@@ -249,6 +257,9 @@ abstract class Util
      * Validate a reference as Link
      *
      * @param array|object $item
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
     public static function validateLink($item): bool
     {
@@ -263,7 +274,7 @@ abstract class Util
         self::hasProperties($item, ['type'], true);
 
         // Validate Link type
-        if ($item->type !== 'Link') {
+        if ('Link' !== $item->type) {
             return false;
         }
 
@@ -324,8 +335,8 @@ abstract class Util
      * @param array|string $classes
      * @param bool         $strict If true, throws an exception
      *
-     * @return bool
      * @throws Exception
+     * @return bool
      */
     public static function subclassOf(object $container, array|string $classes, bool $strict = false): bool
     {
@@ -334,7 +345,7 @@ abstract class Util
         }
 
         if (
-            array_any($classes, fn($class) => get_class($container) === $class
+            array_any($classes, fn ($class) => get_class($container) === $class
                 || is_subclass_of($container, $class)
                 || self::implementsCheck($container, $class))
 

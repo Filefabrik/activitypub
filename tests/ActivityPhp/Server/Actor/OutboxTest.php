@@ -1,19 +1,21 @@
 <?php
 
-namespace ActivityPhpTest\Server;
+namespace ActivityPhpTest\Server\Actor;
 
 use ActivityPhp\Server;
 use GuzzleHttp\Psr7\Request;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
-class OutboxPostTest extends TestCase
+#[CoversClass(Server\Actor\Outbox::class)]
+class OutboxTest extends TestCase
 {
     /**
      * Valid scenarios provider
      */
-    public static function getOutboxPostActivities()
+    public static function getOutboxPostActivities(): array
     {
         # Activities or objects
         return [

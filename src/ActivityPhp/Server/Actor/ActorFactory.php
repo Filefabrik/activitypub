@@ -17,6 +17,7 @@ use ActivityPhp\Server;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Extended\AbstractActor;
+use ActivityPhp\Utils\JsonDecode;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
 
@@ -26,18 +27,13 @@ use GuzzleHttp\Exception\GuzzleException;
  */
 abstract class ActorFactory
 {
-    /**
-     * @var null|Server
-     */
     protected static ?Server $server;
 
     /**
      * Create an actor from its profile url
      *
-     * @param string $url
      *
-     * @return AbstractActor|AbstractObject
-     * @throws Exception|GuzzleException if actor does not exist
+     * @throws Exception|GuzzleException|\Psr\Cache\InvalidArgumentException if actor does not exist
      */
     public static function create(string $url): AbstractActor|AbstractObject
     {
@@ -45,18 +41,12 @@ abstract class ActorFactory
         if (self::isLocalRequest($url)) {
             return self::createLocalActor($url);
         }
-
-        $content = json_decode(
+        $content = JsonDecode::toArray(
             Server\Helper::getPreparedRequest()
                          ->get($url),
-            true,
         );
 
-        if (
-            !is_array($content)
-            || !count($content)
-            || !isset($content['type'])
-        ) {
+        if (!count($content) || !isset($content['type'])) {
             throw new Exception('Actor fetching failed');
         }
 
@@ -81,9 +71,7 @@ abstract class ActorFactory
     /**
      * Check the Request url handles against the own host
      *
-     * @param string $url
      *
-     * @return bool
      * @throws Exception
      */
     public static function isLocalRequest(string $url): bool
@@ -95,9 +83,7 @@ abstract class ActorFactory
     /**
      * Create an actor type from a profile id
      *
-     * @param string $url
      *
-     * @return AbstractObject|AbstractActor
      * @throws Exception
      */
     public static function createLocalActor(string $url): AbstractObject|AbstractActor
@@ -111,10 +97,8 @@ abstract class ActorFactory
 
     /**
      * Parse an actor handle from a profile id
+     * todo move out pattern
      *
-     * @param string $url
-     *
-     * @return string
      * @throws Exception
      */
     public static function extractHandle(string $url): string
@@ -141,8 +125,6 @@ abstract class ActorFactory
 
     /**
      * Inject a server instance
-     *
-     * @param Server $server
      */
     public static function setServer(Server $server): void
     {

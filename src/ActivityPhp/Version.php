@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace ActivityPhp;
 
-use Exception;
-
 /**
  * \ActivityPhp\Version handles current version of this package
  */
@@ -33,21 +31,11 @@ abstract class Version
 
         $composer = json_decode(file_get_contents($filename), false, 512, JSON_THROW_ON_ERROR);
 
-        if (JSON_ERROR_NONE === json_last_error()) {
-            if (isset($composer->version) && is_string($composer->version)) {
-                return $composer->version;
-            }
+        if ((JSON_ERROR_NONE === json_last_error()) && isset($composer->version) && is_string($composer->version)) {
+            return $composer->version;
         }
 
         return 'Undefined';
-    }
-
-    /**
-     * get root namespace
-     */
-    public static function getRootNamespace(): string
-    {
-        return __NAMESPACE__;
     }
 
     /**
@@ -56,20 +44,28 @@ abstract class Version
      * @throws \Exception if filename is not a file
      *                 or if file is not readable
      */
-    public static function checkFile(string $filename): void
+    private static function checkFile(string $filename): void
     {
         // Must be readable
         if (!is_readable($filename)) {
-            throw new Exception(
+            throw new \RuntimeException(
                 "FILE_ERROR Filename '{$filename}' is not readable",
             );
         }
 
         // Must be a file
         if (!is_file($filename)) {
-            throw new Exception(
+            throw new \RuntimeException(
                 "FILE_ERROR Filename '{$filename}' must be a file",
             );
         }
+    }
+
+    /**
+     * get root namespace
+     */
+    public static function getRootNamespace(): string
+    {
+        return __NAMESPACE__;
     }
 }

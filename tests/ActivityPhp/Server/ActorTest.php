@@ -3,11 +3,14 @@
 namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 
 /*
  * These scenarios are around server side actor instance
  */
+#[CoversClass(Server\Actor::class)]
 class ActorTest extends TestCase
 {
     /**
@@ -15,7 +18,7 @@ class ActorTest extends TestCase
      *
      * @throws \Exception
      */
-    public function testActorWithNoPublicKeyPem()
+    public function testActorWithNoPublicKeyPem(): void
     {
         $server = new Server([
             'instance' => [
@@ -25,7 +28,7 @@ class ActorTest extends TestCase
                 'actorPath' => '/accounts/<handle>',
             ],
             'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+               'driver' => NullLogger::class
             ],
             'cache' => [
                 'enabled' => false,
@@ -35,8 +38,7 @@ class ActorTest extends TestCase
         $actor = $server->actor('bob@localhost:8000');
 
         // Assert no public is set
-        $this->assertEquals(
-            false,
+        $this->assertFalse(
             $actor->getPublicKeyPem()
         );
     }

@@ -53,17 +53,13 @@ class Inbox extends AbstractBox
      * Post a message to current actor
      * Todo, with old signing must also configurable
      *
-     * @param RequestInterface $request
      *
      * @throws \Exception
-     * @return \GuzzleHttp\Psr7\Response
      */
     public function post(RequestInterface $request): Response
     {
         $this->server->logger()
-                     ->info(
-                         $this->actor->get('preferredUsername').':'.__METHOD__,
-                     )
+                     ->info($this->actor->get('preferredUsername').':'.__METHOD__)
         ;
 
         /**
@@ -149,8 +145,8 @@ class Inbox extends AbstractBox
         $verifyRequest = new VerifyRequest($verifyPrepareInstance);
         try {
             $verifyRequest->verifying();
-        } catch (AbstractRfc9421Exception$AbstractRfc9421Exception) {
-            echo $AbstractRfc9421Exception->getMessage();
+        } catch (AbstractRfc9421Exception$rfc9421Exception) {
+            echo $rfc9421Exception->getMessage();
 
             return new Response(403);
         }

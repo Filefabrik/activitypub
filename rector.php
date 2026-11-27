@@ -6,14 +6,13 @@ use Rector\Config\RectorConfig;
 use Rector\PHPUnit\AnnotationsToAttributes\Rector\Class_\CoversAnnotationWithValueToAttributeRector;
 use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
-use Rector\TypeDeclaration\Rector\StmtsAwareInterface\DeclareStrictTypesRector;
+use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 use Rector\ValueObject\PhpVersion;
 
 return static function (RectorConfig $rectorConfig) {
     $rectorConfig
         ->paths([
 
-            __DIR__.'/examples',
             __DIR__.'/src',
             __DIR__.'/tests',
         ])
@@ -31,7 +30,7 @@ return static function (RectorConfig $rectorConfig) {
             LevelSetList::UP_TO_PHP_84,
         ],
     );
-    $rectorConfig->rules([DeclareStrictTypesRector::class, CoversAnnotationWithValueToAttributeRector::class]);
+    $rectorConfig->rules([SafeDeclareStrictTypesRector::class, CoversAnnotationWithValueToAttributeRector::class]);
     $rectorConfig->phpVersion(PhpVersion::PHP_84);
     $rectorConfig->phpstanConfig(__DIR__.'/phpstan.neon.dist');
 };

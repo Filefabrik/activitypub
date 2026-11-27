@@ -37,7 +37,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "ActivityPhpTest\\": "tests/ActivityPhp/"
+            "ActivityPhpTest\\": "tests/ActivityPhp/",
+            "ActivityPhpTest\\Helpers\\": "tests/Helpers/"
         }
     },
     "prefer-stable": true,

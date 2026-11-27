@@ -4,9 +4,11 @@ namespace ActivityPhpTest\Server\Http;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\HttpSignature;
+use ActivityPhpTest\Helpers\PemLoader;
 use Exception;
 use GuzzleHttp\Psr7\Request;
 use phpseclib3\Crypt\PublicKeyLoader;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
@@ -15,6 +17,7 @@ use Psr\Log\NullLogger;
  *
  * Requests are sent from localhost:8001 (distant)
  */
+#[CoversClass(HttpSignature::class)]
 final class HttpSignatureTest extends TestCase
 {
     /**
@@ -43,11 +46,7 @@ final class HttpSignatureTest extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(
-            file_get_contents(
-                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
-            ),
-        )
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
                               ->withHash('sha256')
         ; // private key
 
@@ -78,8 +77,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns true
-        $this->assertEquals(
-            true,
+        $this->assertTrue(
             $httpSignature->verify($request),
         );
     }
@@ -173,13 +171,8 @@ final class HttpSignatureTest extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(
-            file_get_contents(
-                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
-            ),
-        )
-                              ->withHash('sha256')
-        ; // private key
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
+                              ->withHash('sha256');
 
         $plaintext = "(request-target) post $path\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -205,8 +198,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns true
-        $this->assertEquals(
-            true,
+        $this->assertTrue(
             $httpSignature->verify($request),
         );
     }
@@ -238,13 +230,8 @@ final class HttpSignatureTest extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(
-            file_get_contents(
-                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
-            ),
-        )
-                              ->withHash('sha256')
-        ; // private key
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
+                              ->withHash('sha256');
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -263,8 +250,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
-        $this->assertEquals(
-            false,
+        $this->assertFalse(
             $httpSignature->verify($request),
         );
     }
@@ -295,13 +281,8 @@ final class HttpSignatureTest extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(
-            file_get_contents(
-                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
-            ),
-        )
-                              ->withHash('sha256')
-        ; // private key
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
+                              ->withHash('sha256');
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -327,8 +308,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
-        $this->assertEquals(
-            false,
+        $this->assertFalse(
             $httpSignature->verify($request),
         );
     }
@@ -359,14 +339,8 @@ final class HttpSignatureTest extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(
-            file_get_contents(
-                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
-            ),
-        )
-                              ->withHash('sha256')
-        ; // private key
-
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
+                              ->withHash('sha256');
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
 
@@ -391,8 +365,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
-        $this->assertEquals(
-            false,
+        $this->assertFalse(
             $httpSignature->verify($request),
         );
     }
@@ -422,13 +395,8 @@ final class HttpSignatureTest extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(
-            file_get_contents(
-                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
-            ),
-        )
-                              ->withHash('sha256')
-        ; // private key
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
+                              ->withHash('sha256');
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -483,13 +451,8 @@ final class HttpSignatureTest extends TestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(
-            file_get_contents(
-                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
-            ),
-        )
-                              ->withHash('sha256')
-        ; // private key
+        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
+                              ->withHash('sha256');
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -519,8 +482,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
-        $this->assertEquals(
-            false,
+        $this->assertFalse(
             $httpSignature->verify($request),
         );
     }

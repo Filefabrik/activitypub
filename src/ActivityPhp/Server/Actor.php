@@ -44,7 +44,8 @@ final class Actor
      * @param string $handle URL or a WebFinger handle
      * @param Server $server
      *
-     * @throws Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Exception|\Psr\Cache\InvalidArgumentException
      */
     public function __construct(string $handle, Server $server)
     {
@@ -65,9 +66,9 @@ final class Actor
             $url = $handle;
         }
 
-        if (is_null($url)) {
-            throw new Exception(
-                "Invalid Actor handle: ".print_r($handle, true),
+        if (null === $url) {
+            throw new \RuntimeException(
+                'Invalid Actor handle: '.print_r($handle, true),
             );
         }
 
@@ -94,13 +95,13 @@ final class Actor
      *
      * @param null|string $property
      *
+     * @throws Exception
      * @return AbstractActor|string|array
      *
-     * @throws Exception
      */
     public function get(null|string $property = null): AbstractActor|string|array
     {
-        if (is_null($property)) {
+        if (null === $property) {
             return $this->actor;
         }
 
@@ -112,7 +113,7 @@ final class Actor
      *
      * @param string $url A profile id
      *
-     * @throws Exception|GuzzleException
+     * @throws Exception|GuzzleException|\Psr\Cache\InvalidArgumentException
      */
     private function createActor(string $url): void
     {
@@ -123,9 +124,9 @@ final class Actor
     /**
      * Get Actor's public key PEM
      *
-     * @return string|null
+     * @return false|string|null
      */
-    public function getPublicKeyPem()
+    public function getPublicKeyPem(): false|string|null
     {
         if (
             !isset($this->actor->publicKey)
@@ -148,8 +149,8 @@ final class Actor
     /**
      * Get WebFinger bound to a profile
      *
-     * @return Http\WebFinger
      * @throws Exception
+     * @return Http\WebFinger
      */
     public function webfinger(): Http\WebFinger
     {
@@ -157,7 +158,7 @@ final class Actor
         $scheme = $this->server->config('instance.debug')
             ? 'http' : 'https';
 
-        $port = !is_null(parse_url($this->actor->id, PHP_URL_PORT))
+        $port = null !== parse_url($this->actor->id, PHP_URL_PORT)
             ? ':'.parse_url($this->actor->id, PHP_URL_PORT)
             : '';
 
