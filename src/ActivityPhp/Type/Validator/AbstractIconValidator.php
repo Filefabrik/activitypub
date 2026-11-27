@@ -13,36 +13,38 @@ abstract class AbstractIconValidator implements ValidatorInterface
     /**
      * Validate icon item
      *
-     * @param string $item
-     * @param mixed  $container An object
+     * @param mixed $value
+     * @param mixed $container An object
      *
-     * @todo Support Image objects and Link objects
+     * @throws \Exception
+     * @throws \Exception
      * @todo Implement size checks
+     * @todo Support Image objects and Link objects
      */
-    public function validate($item, $container): bool
+    public function validate($value, $container): bool
     {
         // Validate that container is a ObjectType
         Util::subclassOf($container, AbstractObjectType::class, true);
 
-        if (is_string($item)) {
-            return Util::validateUrl($item);
+        if (is_string($value)) {
+            return Util::validateUrl($value);
         }
 
-        if (is_array($item)) {
-            $item = Util::arrayToType($item);
+        if (is_array($value)) {
+            $value = Util::arrayToType($value);
         }
 
-        if (is_array($item)) {
-            foreach ($item as $value) {
-                if (is_array($value)) {
-                    $value = Util::arrayToType($value);
+        if (is_array($value)) {
+            foreach ($value as $_value) {
+                if (is_array($_value)) {
+                    $_value = Util::arrayToType($_value);
                 }
 
-                if (is_string($value) && Util::validateUrl($value)) {
+                if (is_string($_value) && Util::validateUrl($_value)) {
                     continue;
                 }
 
-                if (!$this->validateObject($value)) {
+                if (!$this->validateObject($_value)) {
                     return false;
                 }
             }
@@ -51,13 +53,16 @@ abstract class AbstractIconValidator implements ValidatorInterface
         }
 
         // Must be an Image or a Link
-        return $this->validateObject($item);
+        return $this->validateObject($value);
     }
 
     /**
      * Validate an object format
      *
      * @param object $item
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
     protected function validateObject($item): bool
     {

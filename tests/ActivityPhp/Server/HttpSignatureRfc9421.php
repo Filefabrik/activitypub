@@ -51,7 +51,7 @@ final class HttpSignatureRfc9421 extends TestCase
         $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
                               ->withHash('sha256')
         ;
-        
+
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
@@ -78,7 +78,7 @@ final class HttpSignatureRfc9421 extends TestCase
         $request = $signer->sign();
 
         // Assert verify method returns true
-        $this->assertTrue(
+        self::assertTrue(
             $httpSignature->verify($request),
         );
     }

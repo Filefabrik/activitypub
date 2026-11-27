@@ -1,21 +1,28 @@
 <?php
 
-namespace ActivityPhpTest\Server;
+namespace ActivityPhpTest\Server\Cache;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Cache\CacheHelper;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 /*
  * These scenarios are around server caching
  */
-final class CacheTest extends TestCase
+#[CoversClass(CacheHelper::class)]
+final class CacheHelperTest extends TestCase
 {
     /**
      * Check that an actor is cached
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testActorCacheSet()
+    public function testActorCacheSet(): void
     {
         $server = new Server([
             'instance' => [
@@ -25,19 +32,18 @@ final class CacheTest extends TestCase
                 'actorPath' => '/accounts/<handle>',
             ],
             'logger'   => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'    => [
                 'enabled' => true,
             ],
         ]);
 
-        $actor = $server->actor('bob@localhost:8000');
+        $server->actor('bob@localhost:8000');
         $actor = $server->actor('bob@localhost:8000');
 
         // Assert no public key is set
-        $this->assertEquals(
-            false,
+        self::assertFalse(
             $actor->getPublicKeyPem(),
         );
     }
@@ -45,18 +51,21 @@ final class CacheTest extends TestCase
     /**
      * Check that cache->set is working with an array driver
      * given with a string parameter.
+     *
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws \Exception
      */
-    public function testCacheArrayDriverAsString()
+    public function testCacheArrayDriverAsString(): void
     {
         $server = new Server([
             'cache' => [
-                'pool' => '\Symfony\Component\Cache\Adapter\ArrayAdapter',
+                'pool' => ArrayAdapter::class,
             ],
         ]);
 
         CacheHelper::set('123456789', 'testValue');
 
-        $this->assertEquals(
+        self::assertEquals(
             'testValue',
             CacheHelper::get('123456789'),
         );
@@ -64,11 +73,14 @@ final class CacheTest extends TestCase
 
     /**
      * Check that cache->set is working with an array driver
-     * given with an instanciated pool
+     * given with an instantiated pool
+     *
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws \Exception
      */
-    public function testCacheArrayDriverAsInstanciatedPool()
+    public function testCacheArrayDriverAsInstanciatedPool(): void
     {
-        $server = new Server([
+        new Server([
             'cache' => [
                 'pool' => new ArrayAdapter(),
             ],
@@ -76,7 +88,7 @@ final class CacheTest extends TestCase
 
         CacheHelper::set('12345678', 'testValue');
 
-        $this->assertEquals(
+        self::assertEquals(
             'testValue',
             CacheHelper::get('12345678'),
         );
@@ -85,8 +97,10 @@ final class CacheTest extends TestCase
     /**
      * Check that cache configuration is throwing an exception if
      * given pool driver is not Psr\Cache compliant
+     *
+     * @throws \Exception
      */
-    public function testCacheMustBePsrCacheCompliant()
+    public function testCacheMustBePsrCacheCompliant(): void
     {
         $this->expectException(\TypeError::class);
 
@@ -100,8 +114,10 @@ final class CacheTest extends TestCase
     /**
      * Check that cache configuration is throwing an exception if
      * given configuration does not satisfy requirements
+     *
+     * @throws \Exception
      */
-    public function testCacheInstanciationFailedForRequirements()
+    public function testCacheInstanciationFailedForRequirements(): void
     {
         $this->expectException(\TypeError::class);
 

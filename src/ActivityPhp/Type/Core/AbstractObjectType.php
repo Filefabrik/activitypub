@@ -42,7 +42,10 @@ abstract class AbstractObjectType extends AbstractObject
     /**
      * @var string
      */
-    protected string $type = 'Object';
+    abstract protected string $type {
+        get;
+        set;
+    }
 
     /**
      * A resource attached or related to an object that potentially

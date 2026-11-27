@@ -38,7 +38,7 @@ class ActorTest extends TestCase
         $actor = $server->actor('bob@localhost:8000');
 
         // Assert no public is set
-        $this->assertFalse(
+        self::assertFalse(
             $actor->getPublicKeyPem()
         );
     }

@@ -12,10 +12,9 @@ final class UtilTest extends TestCase
     /**
      * Pass a non object as container
      */
-    public function testIsTypeReturnFalse()
+    public function testIsTypeReturnFalse(): void
     {
-        $this->assertEquals(
-            false,
+        self::assertFalse(
             Util::isType('hello', 'type'),
         );
     }
@@ -23,13 +22,14 @@ final class UtilTest extends TestCase
     /**
      * Pass an object which is not a subclass
      * without strict mode.
+     *
+     * @throws \Exception
      */
-    public function testIsNotASubclass()
+    public function testIsNotASubclass(): void
     {
         $obj = new \StdClass();
 
-        $this->assertEquals(
-            false,
+        self::assertFalse(
             Util::subclassOf($obj, 'Class'),
         );
     }
@@ -38,14 +38,13 @@ final class UtilTest extends TestCase
      * Pass an object which is not a subclass
      * with strict mode.
      */
-    public function testIsStrictlyNotASubclass()
+    public function testIsStrictlyNotASubclass(): void
     {
         $this->expectException(Exception::class);
 
         $obj = new \StdClass();
 
-        $this->assertEquals(
-            false,
+        self::assertFalse(
             Util::subclassOf($obj, 'Class', true),
         );
     }
@@ -53,11 +52,12 @@ final class UtilTest extends TestCase
     /**
      * Pass an malformed XML ISO 8601 duration
      * without strict mode.
+     *
+     * @throws \Exception
      */
-    public function testIsNotAValidDuration()
+    public function testIsNotAValidDuration(): void
     {
-        $this->assertEquals(
-            false,
+        self::assertFalse(
             Util::isDuration('MALFORMED'),
         );
     }
@@ -65,41 +65,41 @@ final class UtilTest extends TestCase
     /**
      * Test between() method.
      */
-    public function testBetween()
+    public function testBetween(): void
     {
         // tests true
-        $this->assertEquals(true, Util::between(0, 0, 20));
-        $this->assertEquals(true, Util::between(10.5, 10, null));
-        $this->assertEquals(true, Util::between(10, null, 10));
-        $this->assertEquals(true, Util::between(15, 15, null));
-        $this->assertEquals(true, Util::between(-9.6, -10, 10));
+        self::assertTrue(Util::between(0, 0, 20));
+        self::assertTrue(Util::between(10.5, 10, null));
+        self::assertTrue(Util::between(10, null, 10));
+        self::assertTrue(Util::between(15, 15, null));
+        self::assertTrue(Util::between(-9.6, -10, 10));
 
         // tests false
-        $this->assertEquals(false, Util::between(0, 10, 20));
-        $this->assertEquals(false, Util::between(0, 10, null));
-        $this->assertEquals(false, Util::between(15, null, 10));
-        $this->assertEquals(false, Util::between(15, null, null));
-        $this->assertEquals(false, Util::between("Hello", -10, 10));
+        self::assertFalse(Util::between(0, 10, 20));
+        self::assertFalse(Util::between(0, 10, null));
+        self::assertFalse(Util::between(15, null, 10));
+        self::assertFalse(Util::between(15, null, null));
+        self::assertFalse(Util::between('Hello', -10, 10));
     }
 
     /**
      * Pass an illegal type for validateBcp47 string
      */
-    public function testIsNotAValidBcp47Type()
+    public function testIsNotAValidBcp47Type(): void
     {
-        $this->assertEquals(
-            false,
+        self::assertFalse(
             Util::validateBcp47([]),
         );
     }
 
     /**
      * Pass an illegal type for validateCollection
+     *
+     * @throws \Exception
      */
-    public function testValidateCollectionNotAnObject()
+    public function testValidateCollectionNotAnObject(): void
     {
-        $this->assertEquals(
-            false,
+        self::assertFalse(
             Util::validateCollection('MyStringCollection'),
         );
     }
@@ -107,7 +107,7 @@ final class UtilTest extends TestCase
     /**
      * Pass an illegal type for validateCollectionPage
      */
-    public function testValidateCollectionPageInvalidObject()
+    public function testValidateCollectionPageInvalidObject(): void
     {
         $this->expectException(Exception::class);
 
@@ -117,7 +117,7 @@ final class UtilTest extends TestCase
     /**
      * Pass a malformed JSON string
      */
-    public function testDecodeJsonFailing()
+    public function testDecodeJsonFailing(): void
     {
         $this->expectException(Exception::class);
 
@@ -126,10 +126,12 @@ final class UtilTest extends TestCase
 
     /**
      * Pass JSON string and get an array
+     *
+     * @throws \Exception
      */
-    public function testDecodeJson()
+    public function testDecodeJson(): void
     {
-        $this->assertEquals(
+        self::assertEquals(
             ['name' => 'hello'],
             Util::decodeJson('{"name":"hello"}'),
         );
@@ -137,14 +139,15 @@ final class UtilTest extends TestCase
 
     /**
      * An object must have a property.
-     * In non strict mode, it must return false
+     * In non-strict mode, it must return false
+     *
+     * @throws \Exception
      */
-    public function testHasPropertiesFailingNonStrictMode()
+    public function testHasPropertiesFailingNonStrictMode(): void
     {
         $item = new \StdClass();
 
-        $this->assertEquals(
-            false,
+        self::assertFalse(
             Util::hasProperties($item, ['type']),
         );
     }
@@ -152,23 +155,21 @@ final class UtilTest extends TestCase
     /**
      * Pass a malformed magnet string
      */
-    public function testValidateMagnetFailing()
+    public function testValidateMagnetFailing(): void
     {
-        $this->assertEquals(
-            false,
-            Util::validateMagnet("magnet:?xx=false"),
+        self::assertFalse(
+            Util::validateMagnet('magnet:?xx=false'),
         );
     }
 
     /**
      * Pass a valid magnet link
      */
-    public function testValidateMagnet()
+    public function testValidateMagnet(): void
     {
-        $this->assertEquals(
-            true,
+        self::assertTrue(
             Util::validateMagnet(
-                "magnet:?xs=https%3A%2F%2Fexample.com%2Fstatic%2Ftorrents%2F3a1234-azerty.torrent&xt=urn:btih:e12f01fb316895&dn=A+dname%5D&tr=wss%3A%2F%2Fexample.com%3A443%2Ftracker%2Fsocket&tr=https%3A%2F%2Fexample.com%2Ftracker%2Fannounce&ws=https%3A%2F%2Fexample.com%2Fstatic%2Fwebseed%2F3af1234-azerty.mp4",
+                'magnet:?xs=https%3A%2F%2Fexample.com%2Fstatic%2Ftorrents%2F3a1234-azerty.torrent&xt=urn:btih:e12f01fb316895&dn=A+dname%5D&tr=wss%3A%2F%2Fexample.com%3A443%2Ftracker%2Fsocket&tr=https%3A%2F%2Fexample.com%2Ftracker%2Fannounce&ws=https%3A%2F%2Fexample.com%2Fstatic%2Fwebseed%2F3af1234-azerty.mp4',
             ),
         );
     }
@@ -176,22 +177,16 @@ final class UtilTest extends TestCase
     /**
      * Pass a valid media type
      */
-    public function testValidateMediaType()
+    public function testValidateMediaType(): void
     {
-        $this->assertEquals(
-            true,
-            Util::validateMediaType("application/json"),
-        );
+        self::assertTrue(Util::validateMediaType('application/json'));
     }
 
     /**
      * Pass a valid multiple media type
      */
-    public function testValidateMultiMediaType()
+    public function testValidateMultiMediaType(): void
     {
-        $this->assertEquals(
-            true,
-            Util::validateMediaType("application/x-bittorrent;x-scheme-handler/magnet"),
-        );
+        self::assertTrue(Util::validateMediaType('application/x-bittorrent;x-scheme-handler/magnet'));
     }
 }

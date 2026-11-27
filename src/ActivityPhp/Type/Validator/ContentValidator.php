@@ -30,7 +30,7 @@ class ContentValidator implements ValidatorInterface
     public function validate($value, $container): bool
     {
         // Must be a string or null
-        if (is_null($value) || is_string($value)) {
+        if (null === $value || is_string($value)) {
             return true;
         }
 

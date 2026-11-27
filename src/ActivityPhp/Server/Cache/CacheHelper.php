@@ -40,7 +40,7 @@ abstract class CacheHelper // implements CacheInterface
      *
      * @throws Exception
      */
-    public static function setPool(CacheConfiguration $config)
+    public static function setPool(CacheConfiguration $config): void
     {
         self::$config = $config;
         self::$pool   = $config->createPool();
@@ -51,10 +51,13 @@ abstract class CacheHelper // implements CacheInterface
      *
      * @param string $key
      * @param mixed  $value
+     *
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws \Psr\Cache\InvalidArgumentException
      */
     public static function set(string $key, $value)
     {
-        if (!is_null(self::$pool)) {
+        if (null !== self::$pool) {
             $item = self::$pool->getItem(
                 self::key($key),
             );
@@ -81,17 +84,19 @@ abstract class CacheHelper // implements CacheInterface
     /**
      * Get a cache item content
      *
+     * @param string $key
+     *
+     * @throws \Psr\Cache\InvalidArgumentException
      * @return mixed
-     * @throws InvalidArgumentException
      */
-    public static function get(string $key)
+    public static function get(string $key): mixed
     {
-        if (!is_null(self::$pool)) {
-            $item = self::$pool->getItem(
+        if (null !== self::$pool) {
+            return self::$pool->getItem(
                 self::key($key),
-            );
-
-            return $item->get();
+            )
+                              ->get()
+            ;
         }
     }
 
@@ -100,8 +105,8 @@ abstract class CacheHelper // implements CacheInterface
      *
      * @param string $key
      *
-     * @return bool
      * @throws InvalidArgumentException
+     * @return bool
      */
     public static function has(string $key): bool
     {

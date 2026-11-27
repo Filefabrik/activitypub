@@ -27,7 +27,10 @@ class RelValidator implements ValidatorInterface
      * Validate rel value
      *
      * @param string|array $value
-     * @param mixed  $container A Link
+     * @param mixed        $container A Link
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {
@@ -36,14 +39,7 @@ class RelValidator implements ValidatorInterface
 
         // Must be a valid Rel
         if (is_array($value)) {
-            foreach ($value as $key => $item) {
-                if (! is_int($key)
-                    || ! Util::validateRel($item)) {
-                    return false;
-                }
-            }
-
-            return true;
+            return array_all($value, fn ($item, $key) => is_int($key) && Util::validateRel($item));
         }
 
         return Util::validateRel($value);

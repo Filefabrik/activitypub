@@ -15,6 +15,10 @@ abstract class AbstractInReplyToValidator implements ValidatorInterface
      *
      * @param string|array|object $value
      * @param object              $container
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {

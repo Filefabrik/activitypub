@@ -1,18 +1,23 @@
 <?php
 
-namespace ActivityPhpTest\Server;
+declare(strict_types=1);
+
+namespace ActivityPhpTest\Server\Configuration;
 
 use ActivityPhp\Server\Configuration;
+use ActivityPhp\Server\Configuration\HttpConfiguration;
 use Exception;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class ConfigurationTest extends TestCase
+#[CoversClass(HttpConfiguration::class)]
+class HttpConfigurationTest extends TestCase
 {
     /**
      * Scenarios which throw an Exception
      */
-    public static function getFailingInstanceScenarios()
+    public static function getFailingInstanceScenarios(): array
     {
         # data
         return [
@@ -23,7 +28,7 @@ class ConfigurationTest extends TestCase
     }
 
     #[DataProvider('getFailingInstanceScenarios')]
-    public function testFailingInstanceScenarios($data)
+    public function testFailingInstanceScenarios(array $data): void
     {
         $this->expectException(Exception::class);
 
@@ -32,10 +37,10 @@ class ConfigurationTest extends TestCase
     }
 
     /**
-     * Check a call of getConfig() with a non existing parameter
+     * Check a call of getConfig() with a non-existing parameter
      * throws an Exception
      */
-    public function testFailingOnNonExistingParameter()
+    public function testFailingOnNonExistingParameter(): void
     {
         $this->expectException(Exception::class);
 

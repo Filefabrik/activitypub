@@ -28,13 +28,24 @@ use ActivityPhp\Type\Validator;
 use Exception;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 final class AttributeFormatValidationTest extends TestCase
 {
     /**
      * Valid scenarios provider
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
-    public static function getValidAttributesScenarios()
+    public static function getValidAttributesScenarios(): array
     {
         $link  = Type::create([
             'type' => 'Link',
@@ -46,11 +57,11 @@ final class AttributeFormatValidationTest extends TestCase
         ]);
         $place = Type::create([
             'type'      => 'Place',
-            'name'      => "Over the Arabian Sea, east of Socotra Island Nature Sanctuary",
+            'name'      => 'Over the Arabian Sea, east of Socotra Island Nature Sanctuary',
             'longitude' => 12.34,
             'latitude'  => 56.78,
             'altitude'  => 90,
-            'units'     => "m",
+            'units'     => 'm',
         ]);
 
         # TypeClass, property, value
@@ -71,9 +82,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'actor',
                 Activity::class,
                 [
-                    "type"    => "Person",
-                    "id"      => "http://sally.example.org",
-                    "summary" => "Sally",
+                    'type'    => 'Person',
+                    'id'      => 'http://sally.example.org',
+                    'summary' => 'Sally',
                 ],
             ],
             # Set actor as an Actor type
@@ -81,23 +92,23 @@ final class AttributeFormatValidationTest extends TestCase
                 'actor',
                 Activity::class,
                 [
-                    "http://joe.example.org",
+                    'http://joe.example.org',
                     [
-                        "type" => "Person",
-                        "id"   => "http://sally.example.org",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://sally.example.org',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
             # Set actor as multiple actors, JSON encoded
-            ['actor', Activity::class, Type::create('Person', ["name" => "Sally"])],
+            ['actor', Activity::class, Type::create('Person', ['name' => 'Sally'])],
             # Set actor as an Actor type
             [
                 'actor',
                 Activity::class,
                 [
-                    Type::create('Person', ["name" => "Sally"]),
-                    Type::create('Person', ["name" => "Bob"]),
+                    Type::create('Person', ['name' => 'Sally']),
+                    Type::create('Person', ['name' => 'Bob']),
                 ],
             ],
             # Set actor as an Actor type
@@ -109,12 +120,12 @@ final class AttributeFormatValidationTest extends TestCase
                 Question::class,
                 [
                     [
-                        "type" => "Note",
-                        "name" => "Option A",
+                        'type' => 'Note',
+                        'name' => 'Option A',
                     ],
                     [
-                        "type" => "Note",
-                        "name" => "Option B",
+                        'type' => 'Note',
+                        'name' => 'Option B',
                     ],
                 ],
             ],
@@ -130,9 +141,9 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type"    => "Image",
-                        "content" => "This is what he looks like.",
-                        "url"     => "http://example.org/cat.jpeg",
+                        'type'    => 'Image',
+                        'content' => 'This is what he looks like.',
+                        'url'     => 'http://example.org/cat.jpeg',
                     ],
                 ],
             ],
@@ -142,22 +153,22 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type" => "Link",
-                        "href" => "http://example.org/cat.jpeg",
+                        'type' => 'Link',
+                        'href' => 'http://example.org/cat.jpeg',
                     ],
                 ],
             ],
-            # Set attachment with an Link
-            ['attachment', Note::class, ["http://example.org/cat.jpeg"]],
+            # Set attachment with a Link
+            ['attachment', Note::class, ['http://example.org/cat.jpeg']],
             # Set attachment with an indirect reference
             [
                 'attachment',
                 ObjectType::class,
                 [
                     [
-                        "type"    => "Image",
-                        "content" => "This is what he looks like.",
-                        "url"     => "http://example.org/cat.jpeg",
+                        'type'    => 'Image',
+                        'content' => 'This is what he looks like.',
+                        'url'     => 'http://example.org/cat.jpeg',
                     ],
                 ],
             ],
@@ -167,9 +178,9 @@ final class AttributeFormatValidationTest extends TestCase
                 Image::class,
                 [
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
-                        "id"   => "http://example.org/@sally",
+                        'type' => 'Person',
+                        'name' => 'Sally',
+                        'id'   => 'http://example.org/@sally',
                     ],
                 ],
             ],
@@ -178,9 +189,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'attributedTo',
                 Image::class,
                 [
-                    "type" => "Person",
-                    "name" => "Sally",
-                    "id"   => "http://example.org/@sally",
+                    'type' => 'Person',
+                    'name' => 'Sally',
+                    'id'   => 'http://example.org/@sally',
                 ],
             ],
             # Set attributedTo with a single actor
@@ -188,8 +199,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'attributedTo',
                 Image::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://joe.example.org",
+                    'type' => 'Link',
+                    'href' => 'http://joe.example.org',
                 ],
             ],
             # Set attributedTo with a Link
@@ -197,11 +208,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'attributedTo',
                 Image::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
-                        "id"   => "http://example.org/@sally",
+                        'type' => 'Person',
+                        'name' => 'Sally',
+                        'id'   => 'http://example.org/@sally',
                     ],
                 ],
             ],
@@ -214,8 +225,8 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -224,8 +235,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'audience',
                 Note::class,
                 [
-                    "type" => "Person",
-                    "name" => "Sally",
+                    'type' => 'Person',
+                    'name' => 'Sally',
                 ],
             ],
             # Set audience with a single actor
@@ -233,8 +244,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'audience',
                 Note::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://joe.example.org",
+                    'type' => 'Link',
+                    'href' => 'http://joe.example.org',
                 ],
             ],
             # Set audience with a Link
@@ -242,10 +253,10 @@ final class AttributeFormatValidationTest extends TestCase
                 'audience',
                 Note::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -254,11 +265,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'bcc',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Bob",
-                        "url"  => "http://bob.example.org",
+                        'type' => 'Person',
+                        'name' => 'Bob',
+                        'url'  => 'http://bob.example.org',
                     ],
                 ],
             ],
@@ -269,11 +280,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'bto',
                 Offer::class,
                 [
-                    "http://joe.example.org",
+                    'http://joe.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Bob",
-                        "url"  => "http://bob.example.org",
+                        'type' => 'Person',
+                        'name' => 'Bob',
+                        'url'  => 'http://bob.example.org',
                     ],
                 ],
             ],
@@ -284,11 +295,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'cc',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Bob",
-                        "url"  => "http://bob.example.org",
+                        'type' => 'Person',
+                        'name' => 'Bob',
+                        'url'  => 'http://bob.example.org',
                     ],
                 ],
             ],
@@ -305,9 +316,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'closed',
                 Question::class,
                 [
-                    "type" => "Object",
-                    "name" => "Bob",
-                    "url"  => "http://bob.example.org",
+                    'type' => 'Object',
+                    'name' => 'Bob',
+                    'url'  => 'http://bob.example.org',
                 ],
             ],
             # Set closed as an object
@@ -315,8 +326,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'closed',
                 Question::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://bob.example.org",
+                    'type' => 'Link',
+                    'href' => 'http://bob.example.org',
                 ],
             ],
             # Set closed as Link
@@ -330,9 +341,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'contentMap',
                 Note::class,
                 [
-                    "en"      => "A <em>simple</em> note",
-                    "es"      => "Una nota <em>sencilla</em>",
-                    "zh-Hans" => "一段<em>简单的</em>笔记",
+                    'en'      => 'A <em>simple</em> note',
+                    'es'      => 'Una nota <em>sencilla</em>',
+                    'zh-Hans' => '一段<em>简单的</em>笔记',
                 ],
             ],
             # Set a content map
@@ -342,9 +353,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'context',
                 ObjectType::class,
                 [
-                    "type" => "Object",
-                    "name" => "Bob",
-                    "url"  => "http://bob.example.org",
+                    'type' => 'Object',
+                    'name' => 'Bob',
+                    'url'  => 'http://bob.example.org',
                 ],
             ],
             # Set context as an object
@@ -352,8 +363,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'context',
                 ObjectType::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://bob.example.org",
+                    'type' => 'Link',
+                    'href' => 'http://bob.example.org',
                 ],
             ],
             # Set context as Link
@@ -364,9 +375,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'current',
                 OrderedCollection::class,
                 [
-                    "type" => "Link",
-                    "name" => "Most Recent Items",
-                    "href" => "http://example.org/collection",
+                    'type' => 'Link',
+                    'name' => 'Most Recent Items',
+                    'href' => 'http://example.org/collection',
                 ],
             ],
             # Set current as Link
@@ -398,12 +409,12 @@ final class AttributeFormatValidationTest extends TestCase
                 'endpoints',
                 Person::class,
                 [
-                    "proxyUrl"                   => "http://example.org/proxy.json",
-                    "oauthAuthorizationEndpoint" => "http://example.org/oauth.json",
-                    "oauthTokenEndpoint"         => "http://example.org/oauth/token.json",
-                    "provideClientKey"           => "http://example.org/provide-client-key.json",
-                    "signClientKey"              => "http://example.org/sign-client-key.json",
-                    "sharedInbox"                => "http://example.org/shared-inbox.json",
+                    'proxyUrl'                   => 'http://example.org/proxy.json',
+                    'oauthAuthorizationEndpoint' => 'http://example.org/oauth.json',
+                    'oauthTokenEndpoint'         => 'http://example.org/oauth/token.json',
+                    'provideClientKey'           => 'http://example.org/provide-client-key.json',
+                    'signClientKey'              => 'http://example.org/sign-client-key.json',
+                    'sharedInbox'                => 'http://example.org/shared-inbox.json',
                 ],
             ],
             # Set endpoints as a mapping
@@ -414,16 +425,16 @@ final class AttributeFormatValidationTest extends TestCase
                 'first',
                 OrderedCollection::class,
                 [
-                    "type" => "Link",
-                    "name" => "First Page",
-                    "href" => "http://example.org/collection?page=0",
+                    'type' => 'Link',
+                    'name' => 'First Page',
+                    'href' => 'http://example.org/collection?page=0',
                 ],
             ],
             # Set first as Link
             [
                 'followers',
                 Person::class,
-                "https://kenzoishii.example.com/followers.json",
+                'https://kenzoishii.example.com/followers.json',
             ],
             # Set followers as link
             ['followers', Person::class, new Collection()],
@@ -433,7 +444,7 @@ final class AttributeFormatValidationTest extends TestCase
             [
                 'following',
                 Person::class,
-                "https://kenzoishii.example.com/following.json",
+                'https://kenzoishii.example.com/following.json',
             ],
             # Set following as link
             ['following', Person::class, new Collection()],
@@ -443,14 +454,14 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['formerType', Tombstone::class, new Note()],
             # Set formerType as an Note
-            ['formerType', Tombstone::class, ["type" => "Video"]],
+            ['formerType', Tombstone::class, ['type' => 'Video']],
             # Set formerType as an Video array
             ['formerType', Tombstone::class, Type::create('Video')],
             # Set formerType as an Video type
 
             ['generator', ObjectType::class, new Person()],
             # Set generator as a Person
-            ['generator', Note::class, ["type" => "Application"]],
+            ['generator', Note::class, ['type' => 'Application']],
             # Set generator as an Application string
             ['generator', Note::class, 'http://example.org/generator'],
             # Set generator as URL
@@ -458,35 +469,35 @@ final class AttributeFormatValidationTest extends TestCase
                 'generator',
                 Note::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/generator",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/generator',
                 ],
             ],
             # Set generator as Link
             ['height', Link::class, 42],
             # Set height
 
-            ['href', Link::class, "http://example.org/generator"],
+            ['href', Link::class, 'http://example.org/generator'],
             # Set href
 
-            ['hreflang', Link::class, "i-navajo"],
+            ['hreflang', Link::class, 'i-navajo'],
             # Set hreflang irregular
-            ['hreflang', Link::class, "en-GB"],
+            ['hreflang', Link::class, 'en-GB'],
             # Set hreflang lang+region
-            ['hreflang', Link::class, "fr"],
+            ['hreflang', Link::class, 'fr'],
             # Set hreflang lang
-            ['hreflang', Link::class, "mn-Cyrl-MN"],
+            ['hreflang', Link::class, 'mn-Cyrl-MN'],
             # Set hreflang case
-            ['hreflang', Link::class, "mN-cYrL-Mn"],
+            ['hreflang', Link::class, 'mN-cYrL-Mn'],
             # Set hreflang icase
 
             [
                 'icon',
                 Note::class,
                 [
-                    "type" => "Image",
-                    "name" => "Note icon",
-                    "url"  => "http://example.org/note.png",
+                    'type' => 'Image',
+                    'name' => 'Note icon',
+                    'url'  => 'http://example.org/note.png',
                 ],
             ],
             # Set icon as  an Image
@@ -495,14 +506,14 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type"    => "Image",
-                        "summary" => "Note (16x16)",
-                        "url"     => "http://example.org/note1.png",
+                        'type'    => 'Image',
+                        'summary' => 'Note (16x16)',
+                        'url'     => 'http://example.org/note1.png',
                     ],
                     [
-                        "type"    => "Image",
-                        "summary" => "Note (32x32)",
-                        "url"     => "http://example.org/note2.png",
+                        'type'    => 'Image',
+                        'summary' => 'Note (32x32)',
+                        'url'     => 'http://example.org/note2.png',
                     ],
                 ],
             ],
@@ -511,19 +522,19 @@ final class AttributeFormatValidationTest extends TestCase
                 'icon',
                 Note::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/icon",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/icon',
                 ],
             ],
             # Set icon as Link
-            ['icon', Note::class, "http://example.org/icon"],
+            ['icon', Note::class, 'http://example.org/icon'],
             # Set icon as a string URL
             [
                 'icon',
                 Note::class,
                 [
-                    "href" => "http://example.org/icon",
-                    "href" => "http://example.org/icon2",
+                    'href' => 'http://example.org/icon',
+                    'href' => 'http://example.org/icon2',
                 ],
             ],
             # Set icon as an array of string URL
@@ -537,9 +548,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'image',
                 Note::class,
                 [
-                    "type" => "Image",
-                    "name" => "A Cat",
-                    "url"  => "http://example.org/cat.png",
+                    'type' => 'Image',
+                    'name' => 'A Cat',
+                    'url'  => 'http://example.org/cat.png',
                 ],
             ],
             # Set image as  an Image
@@ -548,14 +559,14 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type" => "Image",
-                        "name" => "Cat 1",
-                        "url"  => "http://example.org/cat1.png",
+                        'type' => 'Image',
+                        'name' => 'Cat 1',
+                        'url'  => 'http://example.org/cat1.png',
                     ],
                     [
-                        "type" => "Image",
-                        "name" => "Cat 2",
-                        "url"  => "http://example.org/cat2.png",
+                        'type' => 'Image',
+                        'name' => 'Cat 2',
+                        'url'  => 'http://example.org/cat2.png',
                     ],
                 ],
             ],
@@ -564,13 +575,13 @@ final class AttributeFormatValidationTest extends TestCase
                 'image',
                 Note::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/image",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/image',
                 ],
             ],
             # Set image as Link
 
-            ['inbox', Person::class, "http://example.org/name/inbox"],
+            ['inbox', Person::class, 'http://example.org/name/inbox'],
             # Set inbox as an URL
             ['inbox', Person::class, new OrderedCollection()],
             # Set inbox as an OrderedCollection
@@ -579,14 +590,14 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['inReplyTo', ObjectType::class, null],
             # Set inReplyTo as a NULL value
-            ['inReplyTo', ObjectType::class, "http://example.org/collection"],
+            ['inReplyTo', ObjectType::class, 'http://example.org/collection'],
             # Set inReplyTo as URL
             [
                 'inReplyTo',
                 ObjectType::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/image",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/image',
                 ],
             ],
             # Set inReplyTo as Link
@@ -599,9 +610,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'instrument',
                 Activity::class,
                 [
-                    "type"    => "Person",
-                    "id"      => "http://sally.example.org",
-                    "summary" => "Sally",
+                    'type'    => 'Person',
+                    'id'      => 'http://sally.example.org',
+                    'summary' => 'Sally',
                 ],
             ],
             # Set instrument as an instrument type, JSON encoded
@@ -609,11 +620,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'instrument',
                 Activity::class,
                 [
-                    "http://joe.example.org",
+                    'http://joe.example.org',
                     [
-                        "type" => "Person",
-                        "id"   => "http://sally.example.org",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://sally.example.org',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -630,12 +641,12 @@ final class AttributeFormatValidationTest extends TestCase
                 Collection::class,
                 [
                     [
-                        "type" => "Note",
-                        "name" => "Reminder for Going-Away Party",
+                        'type' => 'Note',
+                        'name' => 'Reminder for Going-Away Party',
                     ],
                     [
-                        "type" => "Note",
-                        "name" => "Meeting 2016-11-17",
+                        'type' => 'Note',
+                        'name' => 'Meeting 2016-11-17',
                     ],
                 ],
             ],
@@ -649,9 +660,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'last',
                 OrderedCollection::class,
                 [
-                    "type" => "Link",
-                    "name" => "Last page",
-                    "href" => "http://example.org/collection?page=1",
+                    'type' => 'Link',
+                    'name' => 'Last page',
+                    'href' => 'http://example.org/collection?page=1',
                 ],
             ],
             # Set last as Link
@@ -666,7 +677,7 @@ final class AttributeFormatValidationTest extends TestCase
             [
                 'liked',
                 Person::class,
-                "https://kenzoishii.example.com/liked.json",
+                'https://kenzoishii.example.com/liked.json',
             ],
             # Set liked as link
             ['liked', Person::class, new Collection()],
@@ -678,7 +689,7 @@ final class AttributeFormatValidationTest extends TestCase
             # Set location with a place
             ['location', ObjectType::class, $link],
             # Set location with a Link
-            ['location', ObjectType::class, "http://example.org/location"],
+            ['location', ObjectType::class, 'http://example.org/location'],
             # Set location with a URL
 
             ['longitude', Place::class, 92],
@@ -688,24 +699,24 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['mediaType', Link::class, null],
             # Set mediaType as null
-            ['mediaType', Link::class, "application/pdf"],
+            ['mediaType', Link::class, 'application/pdf'],
             # Set mediaType on a Link
-            ['mediaType', ObjectType::class, "multipart/form-data"],
+            ['mediaType', ObjectType::class, 'multipart/form-data'],
             # Set mediaType on an ObjectType
-            ['mediaType', ObjectType::class, "application/xhtml+xml"],
+            ['mediaType', ObjectType::class, 'application/xhtml+xml'],
             # Set mediaType
-            ['mediaType', ObjectType::class, "application/*"],
+            ['mediaType', ObjectType::class, 'application/*'],
             # Set mediaType
-            ['mediaType', ObjectType::class, "application/octet-stream"],
+            ['mediaType', ObjectType::class, 'application/octet-stream'],
             # Set mediaType
-            ['mediaType', ObjectType::class, "application/vnd.mspowerpoint"],
+            ['mediaType', ObjectType::class, 'application/vnd.mspowerpoint'],
             # Set mediaType
 
-            ['name', ObjectType::class, "Bob"],
+            ['name', ObjectType::class, 'Bob'],
             # Set name with a simple string
             ['name', ObjectType::class, null],
             # Set name with a null value
-            ['name', ObjectType::class, ""],
+            ['name', ObjectType::class, ''],
             # Set name with an empty string
             ['name', ObjectType::class, "Bob 123 !:.,\\/"],
             # Set name with words, digits and special characters
@@ -718,9 +729,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'nameMap',
                 Link::class,
                 [
-                    "en"      => "Bob ;§&~|=[][]*-+/%$^@#\"\'",
-                    "es"      => "Una nota sencilla",
-                    "zh-Hans" => "一段简单的笔记",
+                    'en'      => "Bob ;§&~|=[][]*-+/%$^@#\"\'",
+                    'es'      => 'Una nota sencilla',
+                    'zh-Hans' => '一段简单的笔记',
                 ],
             ],
             # Set nameMap with words, digits and special characters on a Link
@@ -729,9 +740,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'next',
                 CollectionPage::class,
                 [
-                    "type" => "Link",
-                    "name" => "Next Page",
-                    "href" => "http://example.org/collection?page=2",
+                    'type' => 'Link',
+                    'name' => 'Next Page',
+                    'href' => 'http://example.org/collection?page=2',
                 ],
             ],
             # Set next as a Link
@@ -740,14 +751,14 @@ final class AttributeFormatValidationTest extends TestCase
             ['next', CollectionPage::class, new CollectionPage()],
             # Set next as a CollectionPage
 
-            ['object', Activity::class, "http://example.org/object"],
+            ['object', Activity::class, 'http://example.org/object'],
             # Set object as URL
             [
                 'object',
                 Relationship::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/image",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/image',
                 ],
             ],
             # Set object as Link
@@ -757,11 +768,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'object',
                 Activity::class,
                 [
-                    "http://example.org/posts/1",
+                    'http://example.org/posts/1',
                     [
-                        "type"    => "Note",
-                        "name"    => "A simple note",
-                        "content" => "A simple note",
+                        'type'    => 'Note',
+                        'name'    => 'A simple note',
+                        'content' => 'A simple note',
                     ],
                 ],
             ],
@@ -777,12 +788,12 @@ final class AttributeFormatValidationTest extends TestCase
                 Question::class,
                 [
                     [
-                        "type" => "Note",
-                        "name" => "Option A",
+                        'type' => 'Note',
+                        'name' => 'Option A',
                     ],
                     [
-                        "type" => "Note",
-                        "name" => "Option B",
+                        'type' => 'Note',
+                        'name' => 'Option B',
                     ],
                 ],
             ],
@@ -797,12 +808,12 @@ final class AttributeFormatValidationTest extends TestCase
                 OrderedCollection::class,
                 [
                     [
-                        "type" => "Note",
-                        "name" => "Reminder for Going-Away Party",
+                        'type' => 'Note',
+                        'name' => 'Reminder for Going-Away Party',
                     ],
                     [
-                        "type" => "Note",
-                        "name" => "Meeting 2016-11-17",
+                        'type' => 'Note',
+                        'name' => 'Meeting 2016-11-17',
                     ],
                 ],
             ],
@@ -810,14 +821,14 @@ final class AttributeFormatValidationTest extends TestCase
             ['orderedItems', OrderedCollection::class, [$note, $note]],
             # Set orderedItems as a list, Array encoded
 
-            ['origin', Activity::class, "http://example.org/origin"],
+            ['origin', Activity::class, 'http://example.org/origin'],
             # Set origin as URL
             [
                 'origin',
                 Like::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/image",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/image',
                 ],
             ],
             # Set origin as Link
@@ -829,44 +840,44 @@ final class AttributeFormatValidationTest extends TestCase
             ['outbox', Application::class, new OrderedCollectionPage()],
             # Set outbox as an OrderedCollectionPage
 
-            ['partOf', CollectionPage::class, "http://example.org/collection"],
+            ['partOf', CollectionPage::class, 'http://example.org/collection'],
             # Set partOf as URL
             [
                 'partOf',
                 CollectionPage::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/image",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/image',
                 ],
             ],
             # Set partOf as Link
             ['partOf', CollectionPage::class, new Collection()],
             # Set partOf as Collection
 
-            ['preview', Link::class, "http://example.org/collection"],
+            ['preview', Link::class, 'http://example.org/collection'],
             # Set preview as URL
             [
                 'preview',
                 ObjectType::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/image",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/image',
                 ],
             ],
             # Set preview as Link
             ['preview', ObjectType::class, new ObjectType()],
             # Set preview as ObjectType
 
-            ['preferredUsername', Person::class, "My Name"],
+            ['preferredUsername', Person::class, 'My Name'],
             # Set preferredUsername as a string
 
             [
                 'prev',
                 CollectionPage::class,
                 [
-                    "type" => "Link",
-                    "name" => "Prev Page",
-                    "href" => "http://example.org/collection?page=1",
+                    'type' => 'Link',
+                    'name' => 'Prev Page',
+                    'href' => 'http://example.org/collection?page=1',
                 ],
             ],
             # Set prev as a Link
@@ -887,9 +898,9 @@ final class AttributeFormatValidationTest extends TestCase
             ['radius', Place::class, 42.6],
             # Set radius as a float number
 
-            ['rel', Link::class, ["canonical", "preview"]],
+            ['rel', Link::class, ['canonical', 'preview']],
             # Set rel as an array
-            ['rel', Link::class, "alternate"],
+            ['rel', Link::class, 'alternate'],
             # Set rel as a string
 
             ['replies', ObjectType::class, 'http://example.org/collection?page=1'],
@@ -902,21 +913,21 @@ final class AttributeFormatValidationTest extends TestCase
                 'replies',
                 CollectionPage::class,
                 [
-                    "type" => "Link",
-                    "name" => "Collection of replies",
-                    "href" => "http://example.org/replies",
+                    'type' => 'Link',
+                    'name' => 'Collection of replies',
+                    'href' => 'http://example.org/replies',
                 ],
             ],
             # Set replies as a Link
 
-            ['result', Activity::class, "http://example.org/result"],
+            ['result', Activity::class, 'http://example.org/result'],
             # Set result as URL
             [
                 'result',
                 Like::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/image",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/image',
                 ],
             ],
             # Set result as Link
@@ -927,8 +938,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'source',
                 ObjectType::class,
                 [
-                    "content"   => "I *really* like strawberries!",
-                    "mediaType" => "text/markdown",
+                    'content'   => 'I *really* like strawberries!',
+                    'mediaType' => 'text/markdown',
                 ],
             ],
             # Set source as a string object
@@ -936,8 +947,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'source',
                 Note::class,
                 [
-                    "content"   => "I *really* like strawberries!",
-                    "mediaType" => "text/markdown",
+                    'content'   => 'I *really* like strawberries!',
+                    'mediaType' => 'text/markdown',
                 ],
             ],
             # Set source as an array
@@ -965,9 +976,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'subject',
                 Relationship::class,
                 [
-                    "type" => "Link",
-                    "name" => "Collection of subject",
-                    "href" => "http://example.org/subject",
+                    'type' => 'Link',
+                    'name' => 'Collection of subject',
+                    'href' => 'http://example.org/subject',
                 ],
             ],
             # Set subject as a Link
@@ -978,9 +989,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'summaryMap',
                 Application::class,
                 [
-                    "en"      => "A simple <em>note</em>",
-                    "es"      => "Una <em>nota</em> sencilla",
-                    "zh-Hans" => "一段<em>简单的</em>笔记",
+                    'en'      => 'A simple <em>note</em>',
+                    'es'      => 'Una <em>nota</em> sencilla',
+                    'zh-Hans' => '一段<em>简单的</em>笔记',
                 ],
             ],
             # Set summaryMap as a map
@@ -990,8 +1001,8 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type" => "Image",
-                        "url"  => "http://example.org/tag",
+                        'type' => 'Image',
+                        'url'  => 'http://example.org/tag',
                     ],
                 ],
             ],
@@ -1001,21 +1012,21 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type" => "Link",
-                        "href" => "http://example.org/tag",
+                        'type' => 'Link',
+                        'href' => 'http://example.org/tag',
                     ],
                 ],
             ],
             # Set tag with an Link
-            ['tag', Note::class, ["http://example.org/tag"]],
+            ['tag', Note::class, ['http://example.org/tag']],
             # Set tag with an indirect reference
             [
                 'tag',
                 ObjectType::class,
                 [
                     [
-                        "type" => "Object",
-                        "url"  => "http://example.org/tag",
+                        'type' => 'Object',
+                        'url'  => 'http://example.org/tag',
                     ],
                 ],
             ],
@@ -1027,9 +1038,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'target',
                 Activity::class,
                 [
-                    "type"    => "Person",
-                    "id"      => "http://sally.example.org",
-                    "summary" => "Sally",
+                    'type'    => 'Person',
+                    'id'      => 'http://sally.example.org',
+                    'summary' => 'Sally',
                 ],
             ],
             # Set target as an target type, JSON encoded
@@ -1037,11 +1048,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'target',
                 Activity::class,
                 [
-                    "http://joe.example.org",
+                    'http://joe.example.org',
                     [
-                        "type" => "Person",
-                        "id"   => "http://sally.example.org",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://sally.example.org',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -1051,11 +1062,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'to',
                 Offer::class,
                 [
-                    "http://joe.example.org",
+                    'http://joe.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Bob",
-                        "url"  => "http://bob.example.org",
+                        'type' => 'Person',
+                        'name' => 'Bob',
+                        'url'  => 'http://bob.example.org',
                     ],
                 ],
             ],
@@ -1068,7 +1079,7 @@ final class AttributeFormatValidationTest extends TestCase
             ['totalItems', Collection::class, 42],
             # Set totalItems as 42
 
-            ['type', Person::class, "Person"],
+            ['type', Person::class, 'Person'],
             # Set type as a string
 
             ['units', Place::class, 'miles'],
@@ -1085,8 +1096,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'url',
                 Note::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/url",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/url',
                 ],
             ],
             # Set url as Link
@@ -1095,10 +1106,10 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type" => "Link",
-                        "href" => "http://example.org/url",
+                        'type' => 'Link',
+                        'href' => 'http://example.org/url',
                     ],
-                    "http://example.org/4q-sales-forecast.pdf",
+                    'http://example.org/4q-sales-forecast.pdf',
                 ],
             ],
             # Set url as an array of Link and URL
@@ -1108,7 +1119,7 @@ final class AttributeFormatValidationTest extends TestCase
             ['width', Link::class, 42],
             # Set width
 
-            ['id', ObjectType::class, "http://sally.example.org"],
+            ['id', ObjectType::class, 'http://sally.example.org'],
             # Set an id
         ];
     }
@@ -1120,7 +1131,7 @@ final class AttributeFormatValidationTest extends TestCase
     /**
      * Exception scenarios provider
      */
-    public static function getExceptionScenarios()
+    public static function getExceptionScenarios(): array
     {
         # TypeClass, property, value
         return [
@@ -1136,11 +1147,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'actor',
                 Activity::class,
                 [
-                    "http://joe.example.org",
+                    'http://joe.example.org',
                     [
-                        "type" => "Person",
-                        "id"   => "http://",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -1149,11 +1160,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'actor',
                 Activity::class,
                 [
-                    "http://",
+                    'http://',
                     [
-                        "type" => "Person",
-                        "id"   => "http://joe.example.org",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://joe.example.org',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -1163,7 +1174,7 @@ final class AttributeFormatValidationTest extends TestCase
             ['accuracy', Place::class, -0.0000001],
             # Set accuracy with a negative float
             ['accuracy', Place::class, 'A0.0000001'],
-            # Set accuracy with a non numeric value
+            # Set accuracy with a non-numeric value
             ['accuracy', Place::class, 100.000001],
             # Set accuracy with a float value out of range
             ['altitude', Place::class, '100'],
@@ -1185,25 +1196,11 @@ final class AttributeFormatValidationTest extends TestCase
                 Question::class,
                 [
                     [
-                        "type" => "Note",
+                        'type' => 'Note',
                     ],
                     [
-                        "type" => "Note",
-                        "name" => "Option B",
-                    ],
-                ],
-            ],
-            # Set anyOf with malformed choices
-            [
-                'anyOf',
-                Question::class,
-                [
-                    [
-                        "type" => "Note",
-                        "name" => "Option A",
-                    ],
-                    [
-                        "name" => "Option B",
+                        'type' => 'Note',
+                        'name' => 'Option B',
                     ],
                 ],
             ],
@@ -1212,8 +1209,22 @@ final class AttributeFormatValidationTest extends TestCase
                 'anyOf',
                 Question::class,
                 [
-                    "type" => "Note",
-                    "name" => "Option A",
+                    [
+                        'type' => 'Note',
+                        'name' => 'Option A',
+                    ],
+                    [
+                        'name' => 'Option B',
+                    ],
+                ],
+            ],
+            # Set anyOf with malformed choices
+            [
+                'anyOf',
+                Question::class,
+                [
+                    'type' => 'Note',
+                    'name' => 'Option A',
                 ],
             ],
             # Set anyOf with malformed choices
@@ -1222,12 +1233,12 @@ final class AttributeFormatValidationTest extends TestCase
                 Question::class,
                 [
                     [
-                        "type" => "Note",
-                        "name" => "Option A",
+                        'type' => 'Note',
+                        'name' => 'Option A',
                     ],
                     [
-                        "type" => "Note",
-                        "name" => ["Option B"],
+                        'type' => 'Note',
+                        'name' => ['Option B'],
                     ],
                 ],
             ],
@@ -1237,7 +1248,7 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        new \StdClass(),
+                        new stdClass(),
                     ],
                 ],
             ],
@@ -1247,8 +1258,8 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type"    => "Link",
-                        "content" => "This is what he looks like.",
+                        'type'    => 'Link',
+                        'content' => 'This is what he looks like.',
                     ],
                 ],
             ],
@@ -1258,7 +1269,7 @@ final class AttributeFormatValidationTest extends TestCase
                 Image::class,
                 [
                     [
-                        "type" => "Person",
+                        'type' => 'Person',
                     ],
                 ],
             ],
@@ -1267,7 +1278,7 @@ final class AttributeFormatValidationTest extends TestCase
                 'attributedTo',
                 Image::class,
                 [
-                    "name" => "Sally",
+                    'name' => 'Sally',
                 ],
             ],
             # Set attributedTo with a single malformed type
@@ -1275,7 +1286,7 @@ final class AttributeFormatValidationTest extends TestCase
                 'attributedTo',
                 Image::class,
                 [
-                    "type" => "Link",
+                    'type' => 'Link',
                 ],
             ],
             # Set attributedTo with a malformed Link
@@ -1283,9 +1294,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'attributedTo',
                 Image::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
+                        'type' => 'Person',
                     ],
                 ],
             ],
@@ -1295,7 +1306,7 @@ final class AttributeFormatValidationTest extends TestCase
                 Image::class,
                 [
                     [
-                        "type" => "Person",
+                        'type' => 'Person',
                     ],
                 ],
             ],
@@ -1304,7 +1315,7 @@ final class AttributeFormatValidationTest extends TestCase
                 'audience',
                 Image::class,
                 [
-                    "name" => "Sally",
+                    'name' => 'Sally',
                 ],
             ],
             # Set audience with a single malformed type
@@ -1312,7 +1323,7 @@ final class AttributeFormatValidationTest extends TestCase
                 'audience',
                 Image::class,
                 [
-                    "type" => "Link",
+                    'type' => 'Link',
                 ],
             ],
             # Set audience with a malformed Link
@@ -1320,25 +1331,25 @@ final class AttributeFormatValidationTest extends TestCase
                 'audience',
                 Image::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
+                        'type' => 'Person',
                     ],
                 ],
             ],
             # Set audience with an array of mixed URL and persons (malformed)
             ['audience', Image::class, 42],
             # Set audience with an integer
-            ['audience', Link::class, ["http://sally.example.org"]],
+            ['audience', Link::class, ['http://sally.example.org']],
             # Set audience with on a bad container (Link)
             [
                 'bcc',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -1347,26 +1358,26 @@ final class AttributeFormatValidationTest extends TestCase
                 'bcc',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
-                        "url"  => "Not an URL",
+                        'type' => 'Person',
+                        'name' => 'Sally',
+                        'url'  => 'Not an URL',
                     ],
                 ],
             ],
             # Set bcc with an array of mixed URL and persons (URL property is not valid)
-            ['bcc', Offer::class, ["Not a valid URL"]],
+            ['bcc', Offer::class, ['Not a valid URL']],
             # Set bcc with malformed URL
 
             [
                 'bto',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -1375,26 +1386,26 @@ final class AttributeFormatValidationTest extends TestCase
                 'bto',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
-                        "url"  => "Not an URL",
+                        'type' => 'Person',
+                        'name' => 'Sally',
+                        'url'  => 'Not an URL',
                     ],
                 ],
             ],
             # Set bto with an array of mixed URL and persons (URL property is not valid)
-            ['bto', Offer::class, ["Not a valid URL"]],
+            ['bto', Offer::class, ['Not a valid URL']],
             # Set bto with malformed URL
 
             [
                 'cc',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -1403,16 +1414,16 @@ final class AttributeFormatValidationTest extends TestCase
                 'cc',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
-                        "url"  => "Not an URL",
+                        'type' => 'Person',
+                        'name' => 'Sally',
+                        'url'  => 'Not an URL',
                     ],
                 ],
             ],
             # Set cc with an array of mixed URL and persons (URL property is not valid)
-            ['cc', Offer::class, ["Not a valid URL"]],
+            ['cc', Offer::class, ['Not a valid URL']],
             # Set cc with malformed URL
 
             ['closed', Question::class, '2016-05-10 00:00:00Z'],
@@ -1427,12 +1438,12 @@ final class AttributeFormatValidationTest extends TestCase
                 'closed',
                 Question::class,
                 [
-                    "type" => "BadType",
-                    "name" => "Bob",
+                    'type' => 'BadType',
+                    'name' => 'Bob',
                 ],
             ],
             # Set closed as a bad type
-            ['closed', Question::class, ["type" => "Link"]],
+            ['closed', Question::class, ['type' => 'Link']],
             # Set closed as a malformed Link
             ['closed', ObjectType::class, '2016-05-10T00:00:00Z'],
             # Set closed as a Datetime but on not allowed type
@@ -1444,14 +1455,14 @@ final class AttributeFormatValidationTest extends TestCase
                 'contentMap',
                 Note::class,
                 [
-                    "en" => "A <em>simple</em> note",
-                    "es" => "Una nota <em>sencilla</em>",
-                    1    => "一段<em>简单的</em>笔记",
+                    'en' => 'A <em>simple</em> note',
+                    'es' => 'Una nota <em>sencilla</em>',
+                    1    => '一段<em>简单的</em>笔记',
                 ],
             ],
             # Set a content map (bad key)
 
-            ['contentMap', Note::class, ["A <em>simple</em> note"]],
+            ['contentMap', Note::class, ['A <em>simple</em> note']],
             # Set a content map (bad key)
             ['contentMap', Note::class, 'A <em>simple</em> note'],
             # Set a content map (bad format, string)
@@ -1466,7 +1477,7 @@ final class AttributeFormatValidationTest extends TestCase
                 'context',
                 ObjectType::class,
                 [
-                    "type" => "Link",
+                    'type' => 'Link',
                 ],
             ],
             # Set context as a malformed Link
@@ -1479,8 +1490,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'current',
                 OrderedCollection::class,
                 [
-                    "type" => "Link",
-                    "name" => "Most Recent Items",
+                    'type' => 'Link',
+                    'name' => 'Most Recent Items',
                 ],
             ],
             # Set current as Link (malformed)
@@ -1527,16 +1538,16 @@ final class AttributeFormatValidationTest extends TestCase
                 'endpoints',
                 Person::class,
                 [
-                    "proxyUrl"                   => "http://example.org/proxy.json",
-                    "oauthAuthorizationEndpoint" => "http://example.org/oauth.json",
-                    "oauthTokenEndpoint"         => "http://example.org/oauth/token.json",
-                    "provideClientKey"           => "http://example.org/provide-client-key.json",
-                    "signClientKey"              => "htp://example.org/sign-client-key.json",
-                    "sharedInbox"                => "http://example.org/shared-inbox.json",
+                    'proxyUrl'                   => 'http://example.org/proxy.json',
+                    'oauthAuthorizationEndpoint' => 'http://example.org/oauth.json',
+                    'oauthTokenEndpoint'         => 'http://example.org/oauth/token.json',
+                    'provideClientKey'           => 'http://example.org/provide-client-key.json',
+                    'signClientKey'              => 'htp://example.org/sign-client-key.json',
+                    'sharedInbox'                => 'http://example.org/shared-inbox.json',
                 ],
             ],
             # Set endpoints as a mapping with a malformed URL
-            ['endpoints', Person::class, [["http://example.org/proxy.json"]]],
+            ['endpoints', Person::class, [['http://example.org/proxy.json']]],
             # Set endpoints as a mapping with a malformed key
 
             ['first', ObjectType::class, 'http://example.org/collection?page=0'],
@@ -1547,8 +1558,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'first',
                 OrderedCollection::class,
                 [
-                    "type"    => "Link",
-                    "summary" => "First page",
+                    'type'    => 'Link',
+                    'summary' => 'First page',
                 ],
             ],
             # Set first as Link (malformed)
@@ -1572,12 +1583,12 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['formerType', Tombstone::class, 'PoorString'],
             # Set formerType as a string
-            ['formerType', ObjectType::class, ["type" => "Person"]],
+            ['formerType', ObjectType::class, ['type' => 'Person']],
             # Set formerType on a bad Type
             ['formerType', Tombstone::class, 42],
             # Set formerType as an integer
 
-            ['generator', Note::class, ["type" => "Activity"]],
+            ['generator', Note::class, ['type' => 'Activity']],
             # Set generator as an activity
             ['generator', ObjectType::class, '2016-05-10T00:00:00Z'],
             # Set generator as a Datetime on a bad Type
@@ -1591,8 +1602,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'generator',
                 Note::class,
                 [
-                    "type" => "Link",
-                    "href" => "htp://example.org/generator",
+                    'type' => 'Link',
+                    'href' => 'htp://example.org/generator',
                 ],
             ],
             # Set generator as a malformed Link
@@ -1606,27 +1617,27 @@ final class AttributeFormatValidationTest extends TestCase
             ['height', Link::class, -42],
             # Set height with an out of range value
 
-            ['href', ObjectType::class, "http://example.org/generator"],
+            ['href', ObjectType::class, 'http://example.org/generator'],
             # Set href on a bad type
-            ['href', Link::class, "htp://example.org/generator"],
+            ['href', Link::class, 'htp://example.org/generator'],
             # Set href with a bad URL
             ['href', Link::class, new Type\Core\Activity()],
             # Set href with a bad type
 
-            ['hreflang', Link::class, "i-navajoK"],
+            ['hreflang', Link::class, 'i-navajoK'],
             # Set hreflang bad irregular
-            ['hreflang', Type\Core\Activity::class, "en-GB"],
+            ['hreflang', Type\Core\Activity::class, 'en-GB'],
             # Set hreflang on a bad type
 
             [
                 'icon',
                 Note::class,
                 [
-                    "type"   => "Imag",
-                    "name"   => "Note icon",
-                    "url"    => "http://example.org/note.png",
-                    "width"  => 16,
-                    "height" => 16,
+                    'type'   => 'Imag',
+                    'name'   => 'Note icon',
+                    'url'    => 'http://example.org/note.png',
+                    'width'  => 16,
+                    'height' => 16,
                 ],
             ],
             # Set icon as a bad type
@@ -1635,18 +1646,18 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type"    => "Imag",
-                        "summary" => "Note (16x16)",
-                        "url"     => "http://example.org/note1.png",
-                        "width"   => 16,
-                        "height"  => 16,
+                        'type'    => 'Imag',
+                        'summary' => 'Note (16x16)',
+                        'url'     => 'http://example.org/note1.png',
+                        'width'   => 16,
+                        'height'  => 16,
                     ],
                     [
-                        "type"    => "Image",
-                        "summary" => "Note (32x32)",
-                        "url"     => "http://example.org/note2.png",
-                        "width"   => 32,
-                        "height"  => 32,
+                        'type'    => 'Image',
+                        'summary' => 'Note (32x32)',
+                        'url'     => 'http://example.org/note2.png',
+                        'width'   => 32,
+                        'height'  => 32,
                     ],
                 ],
             ],
@@ -1655,18 +1666,18 @@ final class AttributeFormatValidationTest extends TestCase
                 'icon',
                 Note::class,
                 [
-                    "type" => "Link",
+                    'type' => 'Link',
                 ],
             ],
             # Set icon as Link
-            ['icon', Note::class, "htp://example.org/icon"],
+            ['icon', Note::class, 'htp://example.org/icon'],
             # Set icon as a malformed URL
             [
                 'icon',
                 Note::class,
                 [
-                    "href" => "http://example.org/icon",
-                    "href" => "htt://example.org/icon2",
+                    'href' => 'http://example.org/icon',
+                    'href' => 'htt://example.org/icon2',
                 ],
             ],
             # Set icon as an array of string URL (malformed last one)
@@ -1680,9 +1691,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'image',
                 Note::class,
                 [
-                    "type" => "Imag",
-                    "name" => "Note image",
-                    "url"  => "http://example.org/note.png",
+                    'type' => 'Imag',
+                    'name' => 'Note image',
+                    'url'  => 'http://example.org/note.png',
                 ],
             ],
             # Set image as a bad type
@@ -1691,14 +1702,14 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type"    => "Imag",
-                        "summary" => "Note image",
-                        "url"     => "http://example.org/note1.png",
+                        'type'    => 'Imag',
+                        'summary' => 'Note image',
+                        'url'     => 'http://example.org/note1.png',
                     ],
                     [
-                        "type"    => "Image",
-                        "summary" => "A cat",
-                        "url"     => "http://example.org/note2.png",
+                        'type'    => 'Image',
+                        'summary' => 'A cat',
+                        'url'     => 'http://example.org/note2.png',
                     ],
                 ],
             ],
@@ -1707,12 +1718,12 @@ final class AttributeFormatValidationTest extends TestCase
                 'image',
                 Note::class,
                 [
-                    "type" => "Link",
+                    'type' => 'Link',
                 ],
             ],
             # Set image as Link (malformed)
 
-            ['inbox', Person::class, "htp://example.org/name/inbox"],
+            ['inbox', Person::class, 'htp://example.org/name/inbox'],
             # Set inbox as an URL (malformed)
             ['inbox', Activity::class, new OrderedCollection()],
             # Set inbox on a bad type (Activity)
@@ -1723,9 +1734,9 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['inReplyTo', CollectionPage::class, []],
             # Set inReplyTo as a bad type
-            ['inReplyTo', ObjectType::class, "htp://example.org"],
+            ['inReplyTo', ObjectType::class, 'htp://example.org'],
             # Set inReplyTo as a bad URl value
-            ['inReplyTo', Link::class, "http://example.org"],
+            ['inReplyTo', Link::class, 'http://example.org'],
             # Set inReplyTo on a bad type (Link)
 
             ['instrument', Activity::class, 'https:/example.com/bob'],
@@ -1740,11 +1751,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'instrument',
                 Activity::class,
                 [
-                    "http://joe.example.org",
+                    'http://joe.example.org',
                     [
-                        "type" => "Person",
-                        "id"   => "http://",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -1753,11 +1764,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'instrument',
                 Activity::class,
                 [
-                    "http://",
+                    'http://',
                     [
-                        "type" => "Person",
-                        "id"   => "http://joe.example.org",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://joe.example.org',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -1765,14 +1776,14 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['items', Collection::class, 42],
             # Set items as an integer (bad type)
-            ['items', Activity::class, "A string collection"],
+            ['items', Activity::class, 'A string collection'],
             # Set items as a string (bad type)
             [
                 'items',
                 Activity::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/items",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/items',
                 ],
             ],
             # Set items on a bad type
@@ -1780,8 +1791,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'items',
                 Collection::class,
                 [
-                    "type" => "Note",
-                    "name" => "It\'s a note",
+                    'type' => 'Note',
+                    'name' => "It\'s a note",
                 ],
             ],
             # Set items as a bad type (must be a list)
@@ -1790,7 +1801,7 @@ final class AttributeFormatValidationTest extends TestCase
                 Collection::class,
                 [
                     [
-                        "name" => "It\'s a note",
+                        'name' => "It\'s a note",
                     ],
                 ],
             ],
@@ -1800,9 +1811,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'last',
                 Activity::class,
                 [
-                    "type" => "Link",
-                    "name" => "last Page",
-                    "href" => "htp://example.org/collection?page=2",
+                    'type' => 'Link',
+                    'name' => 'last Page',
+                    'href' => 'htp://example.org/collection?page=2',
                 ],
             ],
             # Set last on a bad type
@@ -1810,9 +1821,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'last',
                 CollectionPage::class,
                 [
-                    "type" => "Link",
-                    "name" => "last Page",
-                    "href" => "htp://example.org/collection?page=2",
+                    'type' => 'Link',
+                    'name' => 'last Page',
+                    'href' => 'htp://example.org/collection?page=2',
                 ],
             ],
             # Set last as a malformed Link
@@ -1835,9 +1846,9 @@ final class AttributeFormatValidationTest extends TestCase
             ['liked', Person::class, 'http:/example.org/liked'],
             # Set liked as a malformed URL
 
-            ['location', Link::class, "http://example.org/location"],
+            ['location', Link::class, 'http://example.org/location'],
             # Set location on a bad type
-            ['location', ObjectType::class, "htp://example.org/location"],
+            ['location', ObjectType::class, 'htp://example.org/location'],
             # Set location with a malformed URL
 
             ['longitude', Place::class, -182],
@@ -1847,25 +1858,25 @@ final class AttributeFormatValidationTest extends TestCase
             ['longitude', ObjectType::class, 42],
             # Set longitude on a bad type
 
-            ['mediaType', ObjectType::class, "application/audio-*"],
+            ['mediaType', ObjectType::class, 'application/audio-*'],
             # Set mediaType
-            ['mediaType', ObjectType::class, "application.octet-stream"],
+            ['mediaType', ObjectType::class, 'application.octet-stream'],
             # Set mediaType
-            ['mediaType', ObjectType::class, "application+vnd.mspowerpoint"],
+            ['mediaType', ObjectType::class, 'application+vnd.mspowerpoint'],
             # Set mediaType
 
-            ['name', Link::class, "Bob <span></span>"],
+            ['name', Link::class, 'Bob <span></span>'],
             # Set name with illegal characters (HTML)
-            ['name', ObjectType::class, "Bob <script></script>"],
+            ['name', ObjectType::class, 'Bob <script></script>'],
             # Set name with illegal characters (HTML)
 
             [
                 'nameMap',
                 Link::class,
                 [
-                    "en"      => "Bob ;§&~|=[][]*-+/%$^@#\"\'",
-                    "es"      => "Una nota sencilla",
-                    "zh-Hans" => "<script></script>",
+                    'en'      => "Bob ;§&~|=[][]*-+/%$^@#\"\'",
+                    'es'      => 'Una nota sencilla',
+                    'zh-Hans' => '<script></script>',
                 ],
             ],
             # Set nameMap with an illegal string (HTML)
@@ -1874,8 +1885,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'nameMap',
                 Link::class,
                 [
-                    "abcdefghijkl" => "Bob ;§&~|=[][]*-+/%$^@#\"\'",
-                    "es"           => "Una nota sencilla",
+                    'abcdefghijkl' => "Bob ;§&~|=[][]*-+/%$^@#\"\'",
+                    'es'           => 'Una nota sencilla',
                 ],
             ],
             # Set nameMap with an illegal key (Non valid BCP47)
@@ -1884,9 +1895,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'next',
                 Collection::class,
                 [
-                    "type" => "Link",
-                    "name" => "Next Page",
-                    "href" => "http://example.org/collection?page=2",
+                    'type' => 'Link',
+                    'name' => 'Next Page',
+                    'href' => 'http://example.org/collection?page=2',
                 ],
             ],
             # Set next on a bad type
@@ -1894,9 +1905,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'next',
                 CollectionPage::class,
                 [
-                    "type" => "Link",
-                    "name" => "Next Page",
-                    "href" => "htp://example.org/collection?page=2",
+                    'type' => 'Link',
+                    'name' => 'Next Page',
+                    'href' => 'htp://example.org/collection?page=2',
                 ],
             ],
             # Set next as a malformed Link
@@ -1913,7 +1924,7 @@ final class AttributeFormatValidationTest extends TestCase
             # Set object as a bad type
             ['object', Relationship::class, 42],
             # Set object as a bad type (int)
-            ['object', Activity::class, "htp://example.org"],
+            ['object', Activity::class, 'htp://example.org'],
             # Set object as a bad URL
             ['object', Relationship::class, [['key' => 'o']]],
             # Set object as a bad list type
@@ -1933,25 +1944,11 @@ final class AttributeFormatValidationTest extends TestCase
                 Question::class,
                 [
                     [
-                        "type" => "Note",
+                        'type' => 'Note',
                     ],
                     [
-                        "type" => "Note",
-                        "name" => "Option B",
-                    ],
-                ],
-            ],
-            # Set oneOf with malformed choices
-            [
-                'oneOf',
-                Question::class,
-                [
-                    [
-                        "type" => "Note",
-                        "name" => "Option A",
-                    ],
-                    [
-                        "name" => "Option B",
+                        'type' => 'Note',
+                        'name' => 'Option B',
                     ],
                 ],
             ],
@@ -1960,8 +1957,22 @@ final class AttributeFormatValidationTest extends TestCase
                 'oneOf',
                 Question::class,
                 [
-                    "type" => "Note",
-                    "name" => "Option A",
+                    [
+                        'type' => 'Note',
+                        'name' => 'Option A',
+                    ],
+                    [
+                        'name' => 'Option B',
+                    ],
+                ],
+            ],
+            # Set oneOf with malformed choices
+            [
+                'oneOf',
+                Question::class,
+                [
+                    'type' => 'Note',
+                    'name' => 'Option A',
                 ],
             ],
             # Set oneOf with malformed choices
@@ -1970,12 +1981,12 @@ final class AttributeFormatValidationTest extends TestCase
                 Question::class,
                 [
                     [
-                        "type" => "Note",
-                        "name" => "Option A",
+                        'type' => 'Note',
+                        'name' => 'Option A',
                     ],
                     [
-                        "type" => "Note",
-                        "name" => ["Option B"],
+                        'type' => 'Note',
+                        'name' => ['Option B'],
                     ],
                 ],
             ],
@@ -1985,8 +1996,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'orderedItems',
                 Activity::class,
                 [
-                    "type" => "Link",
-                    "href" => "http://example.org/orderedItems",
+                    'type' => 'Link',
+                    'href' => 'http://example.org/orderedItems',
                 ],
             ],
             # Set orderedItems on a bad type
@@ -1994,8 +2005,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'orderedItems',
                 OrderedCollection::class,
                 [
-                    "type" => "Note",
-                    "name" => "It's a note",
+                    'type' => 'Note',
+                    'name' => "It's a note",
                 ],
             ],
             # Set orderedItems as a bad type (must be a list)
@@ -2004,7 +2015,7 @@ final class AttributeFormatValidationTest extends TestCase
                 OrderedCollection::class,
                 [
                     [
-                        "name" => "It's a note",
+                        'name' => "It's a note",
                     ],
                 ],
             ],
@@ -2012,7 +2023,7 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['origin', Collection::class, []],
             # Set origin on a bad type
-            ['origin', Activity::class, "htp://example.org"],
+            ['origin', Activity::class, 'htp://example.org'],
             # Set origin as a bad URL
             ['origin', Activity::class, 42],
             # Set origin as a bad type (int)
@@ -2024,14 +2035,14 @@ final class AttributeFormatValidationTest extends TestCase
             ['outbox', Application::class, 'string'],
             # Set outbox as a bad type (Must be a valid object)
 
-            ['partOf', CollectionPage::class, "htp://example.org/collection"],
+            ['partOf', CollectionPage::class, 'htp://example.org/collection'],
             # Set partOf as a bad URL
             [
                 'partOf',
                 CollectionPage::class,
                 [
-                    "type" => "Lin",
-                    "href" => "http://example.org/image",
+                    'type' => 'Lin',
+                    'href' => 'http://example.org/image',
                 ],
             ],
             # Set partOf as as bad Link
@@ -2042,7 +2053,7 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['preview', CollectionPage::class, []],
             # Set preview as a bad type
-            ['preview', ObjectType::class, "htp://example.org"],
+            ['preview', ObjectType::class, 'htp://example.org'],
             # Set preview as a bad URL
 
             ['preferredUsername', Activity::class, 'My name'],
@@ -2054,9 +2065,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'prev',
                 Collection::class,
                 [
-                    "type" => "Link",
-                    "name" => "prev Page",
-                    "href" => "http://example.org/collection?page=2",
+                    'type' => 'Link',
+                    'name' => 'prev Page',
+                    'href' => 'http://example.org/collection?page=2',
                 ],
             ],
             # Set prev on a bad type
@@ -2064,9 +2075,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'prev',
                 CollectionPage::class,
                 [
-                    "type" => "Link",
-                    "name" => "prev Page",
-                    "href" => "htp://example.org/collection?page=2",
+                    'type' => 'Link',
+                    'name' => 'prev Page',
+                    'href' => 'htp://example.org/collection?page=2',
                 ],
             ],
             # Set prev as a malformed Link
@@ -2089,13 +2100,13 @@ final class AttributeFormatValidationTest extends TestCase
             ['radius', ObjectType::class, 42],
             # Set radius on a bad type
 
-            ['rel', Video::class, ["canonical", "preview"]],
+            ['rel', Video::class, ['canonical', 'preview']],
             # Set rel on a bad type
             ['rel', Link::class, new Note()],
             # Set rel as a bad type
-            ['rel', Link::class, "hello "],
+            ['rel', Link::class, 'hello '],
             # Set rel as an illegal chain " "
-            ['rel', Link::class, "hello,"],
+            ['rel', Link::class, 'hello,'],
             # Set rel as an illegal chain ,
             ['rel', Link::class, "hello\n"],
             # Set rel as an illegal chain \n
@@ -2114,24 +2125,24 @@ final class AttributeFormatValidationTest extends TestCase
                 'replies',
                 CollectionPage::class,
                 [
-                    "type" => "Object",
-                    "name" => "Collection of replies",
-                    "href" => "http://example.org/replies",
+                    'type' => 'Object',
+                    'name' => 'Collection of replies',
+                    'href' => 'http://example.org/replies',
                 ],
             ],
             # Set prev as a text Object (bad format)
 
             ['result', Collection::class, []],
             # Set result on a bad type
-            ['result', Activity::class, "htp://example.org"],
+            ['result', Activity::class, 'htp://example.org'],
             # Set result as a bad URL
 
             [
                 'source',
                 Link::class,
                 [
-                    "content"   => "I *really* like strawberries!",
-                    "mediaType" => "text/markdown",
+                    'content'   => 'I *really* like strawberries!',
+                    'mediaType' => 'text/markdown',
                 ],
             ],
             # Set source on a bad type
@@ -2139,7 +2150,7 @@ final class AttributeFormatValidationTest extends TestCase
                 'source',
                 ObjectType::class,
                 [
-                    "mediaType" => "text/markdown",
+                    'mediaType' => 'text/markdown',
                 ],
             ],
             # Set source with an incomplete object
@@ -2147,7 +2158,7 @@ final class AttributeFormatValidationTest extends TestCase
                 'source',
                 Note::class,
                 [
-                    "content" => "I *really* like strawberries!",
+                    'content' => 'I *really* like strawberries!',
                 ],
             ],
             # Set source with an incomplete object
@@ -2175,7 +2186,7 @@ final class AttributeFormatValidationTest extends TestCase
 
             ['subject', Relationship::class, 'htp://example.org/collection?page=1'],
             # Set subject as a bad URL
-            ['subject', Relationship::class, new \StdClass()],
+            ['subject', Relationship::class, new StdClass()],
             # Set subject as a bad type (object)
             ['subject', Relationship::class, 42],
             # Set subject as a bad type (int)
@@ -2185,9 +2196,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'subject',
                 Relationship::class,
                 [
-                    "type" => "Link",
-                    "name" => "Collection of subject",
-                    "href" => "htp://example.org/subject",
+                    'type' => 'Link',
+                    'name' => 'Collection of subject',
+                    'href' => 'htp://example.org/subject',
                 ],
             ],
             # Set subject as a malformed Link
@@ -2200,9 +2211,9 @@ final class AttributeFormatValidationTest extends TestCase
                 'summaryMap',
                 Link::class,
                 [
-                    "en"      => "A simple <em>note</em>",
-                    "es"      => "Una <em>nota</em> sencilla",
-                    "zh-Hans" => "一段<em>简单的</em>笔记",
+                    'en'      => 'A simple <em>note</em>',
+                    'es'      => 'Una <em>nota</em> sencilla',
+                    'zh-Hans' => '一段<em>简单的</em>笔记',
                 ],
             ],
             # Set summaryMap on a bad type
@@ -2214,7 +2225,7 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "content" => "This is what he looks like.",
+                        'content' => 'This is what he looks like.',
                     ],
                 ],
             ],
@@ -2224,8 +2235,8 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type"    => "Link",
-                        "content" => "This is what he looks like.",
+                        'type'    => 'Link',
+                        'content' => 'This is what he looks like.',
                     ],
                 ],
             ],
@@ -2243,11 +2254,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'target',
                 Activity::class,
                 [
-                    "http://joe.example.org",
+                    'http://joe.example.org',
                     [
-                        "type" => "Person",
-                        "id"   => "http://",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -2256,11 +2267,11 @@ final class AttributeFormatValidationTest extends TestCase
                 'target',
                 Activity::class,
                 [
-                    "http://",
+                    'http://',
                     [
-                        "type" => "Person",
-                        "id"   => "http://joe.example.org",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'id'   => 'http://joe.example.org',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -2270,10 +2281,10 @@ final class AttributeFormatValidationTest extends TestCase
                 'to',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
+                        'type' => 'Person',
+                        'name' => 'Sally',
                     ],
                 ],
             ],
@@ -2282,16 +2293,16 @@ final class AttributeFormatValidationTest extends TestCase
                 'to',
                 Offer::class,
                 [
-                    "http://sally.example.org",
+                    'http://sally.example.org',
                     [
-                        "type" => "Person",
-                        "name" => "Sally",
-                        "url"  => "Not an URL",
+                        'type' => 'Person',
+                        'name' => 'Sally',
+                        'url'  => 'Not an URL',
                     ],
                 ],
             ],
             # Set to with an array of mixed URL and persons (URL property is not valid)
-            ['to', Offer::class, ["Not a valid URL"]],
+            ['to', Offer::class, ['Not a valid URL']],
             # Set to with malformed URL
 
             ['totalItems', ObjectType::class, 42],
@@ -2303,7 +2314,7 @@ final class AttributeFormatValidationTest extends TestCase
             ['totalItems', Collection::class, -42],
             # Set totalItems with an out of range value
 
-            ['type', ObjectType::class, ""],
+            ['type', ObjectType::class, ''],
             # Set type as an empty string
             ['type', ObjectType::class, null],
             # Set type as a null value
@@ -2332,7 +2343,7 @@ final class AttributeFormatValidationTest extends TestCase
                 'url',
                 Note::class,
                 [
-                    "type" => "Link",
+                    'type' => 'Link',
                 ],
             ],
             # Set url as malformed Link
@@ -2340,8 +2351,8 @@ final class AttributeFormatValidationTest extends TestCase
                 'url',
                 Note::class,
                 [
-                    "type" => "Link",
-                    "href" => "htp://example.org/url",
+                    'type' => 'Link',
+                    'href' => 'htp://example.org/url',
                 ],
             ],
             # Set url as malformed Link
@@ -2350,10 +2361,10 @@ final class AttributeFormatValidationTest extends TestCase
                 Note::class,
                 [
                     [
-                        "type" => "Link",
-                        "href" => "http://example.org/url",
+                        'type' => 'Link',
+                        'href' => 'http://example.org/url',
                     ],
-                    "htp://example.org/4q-sales-forecast.pdf",
+                    'htp://example.org/4q-sales-forecast.pdf',
                 ],
             ],
             # Set url as an array of Link and URL (malformed URL)
@@ -2383,7 +2394,7 @@ final class AttributeFormatValidationTest extends TestCase
      * @throws Exception
      */
     #[DataProvider('getValidAttributesScenarios')]
-    public function testValidAttributesScenarios($attr, $type, $value)
+    public function testValidAttributesScenarios($attr, $type, $value): void
     {
         $object          = new $type();
         $object->{$attr} = $value;
@@ -2406,11 +2417,11 @@ final class AttributeFormatValidationTest extends TestCase
             }
         }
 
-        $this->assertEquals($value, $object->{$attr});
+        self::assertEquals($value, $object->{$attr});
     }
 
     #[DataProvider('getExceptionScenarios')]
-    public function testExceptionScenarios($attr, $type, $value)
+    public function testExceptionScenarios($attr, $type, $value): void
     {
         $this->expectException(Exception::class);
 
@@ -2422,7 +2433,7 @@ final class AttributeFormatValidationTest extends TestCase
      * Validator validate() method MUST receive an object as third
      * parameter
      */
-    public function testValidatorValidateContainer()
+    public function testValidatorValidateContainer(): void
     {
         $this->expectException(Exception::class);
 
@@ -2433,7 +2444,7 @@ final class AttributeFormatValidationTest extends TestCase
      * Validator add method MUST receive an object that implements
      * \ActivityPhp\Type\ValidatorInterface interface
      */
-    public function testValidatorAddNotValidCustomValidator()
+    public function testValidatorAddNotValidCustomValidator(): void
     {
         $this->expectException(Exception::class);
 

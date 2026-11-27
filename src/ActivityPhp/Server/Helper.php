@@ -45,8 +45,8 @@ abstract class Helper
      * @param null|string|array $accept
      * @param bool              $strict Strict mode
      *
-     * @return bool
      * @throws \Exception when strict mode enabled
+     * @return bool
      */
     public static function validateAcceptHeader($accept, $strict = false)
     {
@@ -82,11 +82,12 @@ abstract class Helper
      * @param string    $url
      * @param float|int $timeout
      *
-     * @return array
      * @throws GuzzleException
      * @throws Exception
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @return array
      */
-    public static function fetch($url, $timeout = 10.0): array
+    public static function fetch($url, float|int $timeout = 10.0): array
     {
         return Util::decodeJson(
             new HttpRequest($timeout)
@@ -102,7 +103,10 @@ abstract class Helper
         );
     }
 
-    public static function getPreparedRequest()
+    /**
+     * @throws \Exception
+     */
+    public static function getPreparedRequest(): HttpRequest
     {
         return new Request(
             Server::server()

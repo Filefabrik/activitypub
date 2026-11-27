@@ -133,6 +133,6 @@ final class TypesTypeAttributeTest extends TestCase
     public function testObjectTypeScenarios($type, $attr, $value)
     {
         $object = new $type();
-        $this->assertEquals($value, $object->{$attr});
+        self::assertEquals($value, $object->{$attr});
     }
 }

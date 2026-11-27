@@ -95,7 +95,7 @@ class OutboxTest extends TestCase
         ;
 
         // Assert HTTP status code
-        $this->assertEquals(
+        self::assertEquals(
             $code,
             $response->getStatusCode(),
         );

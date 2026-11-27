@@ -66,16 +66,18 @@ final class Configuration
 
     /**
      * Dispatch configuration parameters
+     *
+     * @throws \Exception
      */
     public function dispatchParameters(array $params): void
     {
         // Create default configuration for each component
         foreach (self::$availableConfigs as $config) {
             if (isset($params[$config]) && !is_array($params[$config])) {
-                throw new Exception(sprintf("Configuration value for '%s' must be an array", $config), );
+                throw new Exception(sprintf("Configuration value for '%s' must be an array", $config),);
             }
 
-            if (is_null($this->$config)) {
+            if (null === $this->$config) {
                 $handler = sprintf(self::CONFIG_NS_PATTERN, ucfirst($config));
 
                 $this->$config = new $handler($params[$config] ?? []);
@@ -86,7 +88,7 @@ final class Configuration
         }
 
         // Check if some parameters have been ignored.
-        if (count($params)) {
+        if (0 < count($params)) {
             throw new Exception(
                 sprintf(
                     "Following configuration parameters have been ignored:\n%s",
@@ -101,8 +103,8 @@ final class Configuration
      *
      * @param string $parameter
      *
-     * @return CacheConfiguration|OntologiesConfiguration|InstanceConfiguration|HttpConfiguration|LoggerConfiguration|string|int|float|array|bool|DialectsConfiguration
      * @throws Exception
+     * @return CacheConfiguration|OntologiesConfiguration|InstanceConfiguration|HttpConfiguration|LoggerConfiguration|string|int|float|array|bool|DialectsConfiguration
      */
     public function getConfig(
         string $parameter,
@@ -118,6 +120,6 @@ final class Configuration
             return $this->{$xpt[0]}->get($xpt[1]);
         }
 
-        throw new Exception("Configuration handler '{$xpt[0]}' does not exist");
+        throw new Exception(sprintf("Configuration handler '%s' does not exist", $xpt[0]));
     }
 }

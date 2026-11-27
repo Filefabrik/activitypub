@@ -103,7 +103,7 @@ class WebFingerTest extends TestCase
         $webfinger = $server->actor($handle)->webfinger();
 
         // Assert
-        $this->assertEquals(
+        self::assertEquals(
             $expected,
             $webfinger->$method()
         );
@@ -226,7 +226,7 @@ class WebFingerTest extends TestCase
         $webfinger = new WebFinger($data);
 
         // Assert
-        $this->assertEquals(
+        self::assertEquals(
             null,
             $webfinger->getProfileId()
         );

@@ -18,14 +18,14 @@ class TypeConfigurationTest extends TestCase
 
         Config::set('undefined_properties', 'ignore');
 
-        $this->assertEquals(
+        self::assertEquals(
             null,
             $type->undefined_property
         );
 
         $type->undefined_property = 'OK';
 
-        $this->assertEquals(
+        self::assertEquals(
             null,
             $type->undefined_property
         );
@@ -41,14 +41,14 @@ class TypeConfigurationTest extends TestCase
 
         Config::set('undefined_properties', 'include');
 
-        $this->assertEquals(
+        self::assertEquals(
             null,
             $type->undefined_property
         );
 
         $type->undefined_property = 'OK';
 
-        $this->assertEquals(
+        self::assertEquals(
             'OK',
             $type->undefined_property
         );
@@ -63,7 +63,7 @@ class TypeConfigurationTest extends TestCase
 
         $type = Type::create('CustomIncludeType');
 
-        $this->assertEquals(
+        self::assertEquals(
             'CustomIncludeType',
             $type->type
         );

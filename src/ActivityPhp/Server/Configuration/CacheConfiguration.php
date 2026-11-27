@@ -54,6 +54,9 @@ final class CacheConfiguration extends AbstractConfiguration
      * Dispatch configuration parameters
      *
      * @param array $params
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
     public function __construct(array $params = [])
     {
@@ -67,8 +70,8 @@ final class CacheConfiguration extends AbstractConfiguration
     /**
      * Create cache pool instance
      *
-     * @return CacheItemPoolInterface|null
      * @throws Exception
+     * @return CacheItemPoolInterface|null
      */
     public function createPool(): ?CacheItemPoolInterface
     {

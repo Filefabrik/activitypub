@@ -18,15 +18,15 @@ final class AbstractObjectTest extends TestCase
 
         $value    = 'http://example1.com';
         $type->id = $value;
-        $this->assertEquals($value, $type->id);
+        self::assertEquals($value, $type->id);
 
         $value = 'http://example2.com';
         $type->set('id', $value);
-        $this->assertEquals($value, $type->id);
+        self::assertEquals($value, $type->id);
 
         $value = 'http://example3.com';
         $type->setId($value);
-        $this->assertEquals($value, $type->id);
+        self::assertEquals($value, $type->id);
     }
 
     /**
@@ -38,15 +38,15 @@ final class AbstractObjectTest extends TestCase
 
         $value    = 'http://example1.com';
         $type->id = $value;
-        $this->assertEquals($value, $type->id);
+        self::assertEquals($value, $type->id);
 
         $value = 'http://example2.com';
         $type->set('id', $value);
-        $this->assertEquals($value, $type->getId());
+        self::assertEquals($value, $type->getId());
 
         $value = 'http://example3.com';
         $type->setId($value);
-        $this->assertEquals($value, $type->get('id'));
+        self::assertEquals($value, $type->get('id'));
     }
 
     /**
@@ -101,7 +101,7 @@ final class AbstractObjectTest extends TestCase
             'width',
         ];
 
-        $this->assertEquals(
+        self::assertEquals(
             $expected,
             Type::create('Link')
                 ->getProperties(),
@@ -119,7 +119,7 @@ final class AbstractObjectTest extends TestCase
             'href' => 'http://example.com',
         ];
 
-        $this->assertEquals(
+        self::assertEquals(
             $expected,
             Type::create('Link', $expected)
                 ->toArray(),
@@ -139,7 +139,7 @@ final class AbstractObjectTest extends TestCase
             'streams'            => [],
         ];
 
-        $this->assertEquals(
+        self::assertEquals(
             $expected,
             Type::create('MyCustomType', $expected)
                 ->toArray(),
@@ -155,7 +155,7 @@ final class AbstractObjectTest extends TestCase
             'type' => 'Link',
         ];
 
-        $this->assertEquals(
+        self::assertEquals(
             $expected,
             Type::create('Link')
                 ->toArray(),
@@ -171,7 +171,7 @@ final class AbstractObjectTest extends TestCase
             'type' => 'Link',
         ];
 
-        $this->assertEquals(
+        self::assertEquals(
             '{"type":"Link"}',
             Type::create('Link')
                 ->toJson(),
@@ -189,7 +189,7 @@ final class AbstractObjectTest extends TestCase
             'href' => 'http://example.com',
         ];
 
-        $this->assertEquals(
+        self::assertEquals(
             '{"type":"Link","name":"An example","href":"http:\/\/example.com"}',
             Type::create($expected)
                 ->toJson(),
@@ -207,7 +207,7 @@ final class AbstractObjectTest extends TestCase
             'href' => 'http://example.com',
         ];
 
-        $this->assertEquals(
+        self::assertEquals(
             '{'."\n".
             '    "type": "Link",'."\n".
             '    "name": "An example",'."\n".
@@ -236,7 +236,7 @@ final class AbstractObjectTest extends TestCase
     {
         $object = Type::create('ObjectType');
 
-        $this->assertEquals(
+        self::assertEquals(
             false,
             $object->has('UndefinedProperty'),
         );

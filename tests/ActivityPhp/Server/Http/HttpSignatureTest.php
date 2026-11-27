@@ -77,7 +77,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns true
-        $this->assertTrue(
+        self::assertTrue(
             $httpSignature->verify($request),
         );
     }
@@ -107,7 +107,7 @@ final class HttpSignatureTest extends TestCase
 
         $split = $verifier->splitSignature($signature);
 
-        $this->assertEquals($split, [
+        self::assertEquals($split, [
             'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => '',
             'headers'   => ' host date',
@@ -120,7 +120,7 @@ final class HttpSignatureTest extends TestCase
 
         $split = $verifier->splitSignature($signature);
 
-        $this->assertEquals($split, [
+        self::assertEquals($split, [
             'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => 'rsa-sha256',
             'headers'   => ' host date',
@@ -136,7 +136,7 @@ final class HttpSignatureTest extends TestCase
 
         $split = $verifier->splitSignature($signature);
 
-        $this->assertEquals($split, [
+        self::assertEquals($split, [
             'keyId'     => 'http://localhost:8001/accounts/bob#main-key',
             'algorithm' => 'rsa-sha256',
             'headers'   => ' host content-type digest date',
@@ -198,7 +198,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns true
-        $this->assertTrue(
+        self::assertTrue(
             $httpSignature->verify($request),
         );
     }
@@ -250,7 +250,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
-        $this->assertFalse(
+        self::assertFalse(
             $httpSignature->verify($request),
         );
     }
@@ -308,7 +308,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
-        $this->assertFalse(
+        self::assertFalse(
             $httpSignature->verify($request),
         );
     }
@@ -365,7 +365,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
-        $this->assertFalse(
+        self::assertFalse(
             $httpSignature->verify($request),
         );
     }
@@ -482,7 +482,7 @@ final class HttpSignatureTest extends TestCase
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
-        $this->assertFalse(
+        self::assertFalse(
             $httpSignature->verify($request),
         );
     }

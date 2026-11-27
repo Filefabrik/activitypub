@@ -17,7 +17,7 @@ final class VersionTest extends TestCase
      */
     public function testGetVersion(): void
     {
-        $this->assertMatchesRegularExpression(
+        self::assertMatchesRegularExpression(
             '/\d.1\d.\d/',
             Version::getVersion(),
         );

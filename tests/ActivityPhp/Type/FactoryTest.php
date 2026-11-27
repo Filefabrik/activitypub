@@ -85,7 +85,7 @@ class FactoryTest extends TestCase
         $class = Type::create($type, ['name' => strtolower($type)]);
 
         // Assert affectation
-        $this->assertEquals(
+        self::assertEquals(
             strtolower($type),
             $class->name
         );
@@ -96,7 +96,7 @@ class FactoryTest extends TestCase
         }
 
         // Assert type property
-        $this->assertEquals(
+        self::assertEquals(
             $type,
             $class->type
         );
@@ -128,7 +128,7 @@ class FactoryTest extends TestCase
         );
 
         // Assert type property
-        $this->assertEquals(
+        self::assertEquals(
             'My value',
             $type->customProperty
         );
@@ -145,13 +145,13 @@ class FactoryTest extends TestCase
         ]);
 
         // Assert type property
-        $this->assertEquals(
+        self::assertEquals(
             'Note',
             $type->type
         );
 
         // Assert another property
-        $this->assertEquals(
+        self::assertEquals(
             'http://example.org/missing-type',
             $type->id
         );
@@ -213,7 +213,7 @@ class FactoryTest extends TestCase
         );
 
         // Assert type property
-        $this->assertEquals(
+        self::assertEquals(
             'My value',
             $type->customProperty
         );
@@ -242,13 +242,13 @@ class FactoryTest extends TestCase
         $copy = $original->copy();
 
         // Assert type are equals
-        $this->assertEquals(
+        self::assertEquals(
             $original->type,
             $copy->type
         );
 
         // Assert all properties are equals
-        $this->assertEquals(
+        self::assertEquals(
             $original->toArray(),
             $copy->toArray()
         );
@@ -257,13 +257,13 @@ class FactoryTest extends TestCase
         $copy->id = 'http://example.org/copy-id';
 
         // Change is ok for the copy
-        $this->assertEquals(
+        self::assertEquals(
             'http://example.org/copy-id',
             $copy->id
         );
 
         // Assert original is not affected
-        $this->assertEquals(
+        self::assertEquals(
             'http://example.org/original-id',
             $original->id
         );
@@ -284,13 +284,13 @@ class FactoryTest extends TestCase
         );
 
         // Change is ok for the copy
-        $this->assertEquals(
+        self::assertEquals(
             'http://example.org/copy-id',
             $copy->id
         );
 
         // Assert original is not affected
-        $this->assertEquals(
+        self::assertEquals(
             'http://example.org/original-id',
             $original->id
         );
@@ -305,7 +305,7 @@ class FactoryTest extends TestCase
 
         $note = Type::fromJson($json);
 
-        $this->assertEquals(
+        self::assertEquals(
             $json,
             $note->toJson()
         );

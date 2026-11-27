@@ -90,6 +90,14 @@ final class Server
     }
 
     /**
+     * @throws \Exception
+     */
+    public function configString(string $parameter): string
+    {
+        return $this->configuration->getConfig($parameter);
+    }
+
+    /**
      * Get server instance with a static call
      * Todo named preconfigured server-Instances
      *
@@ -108,7 +116,10 @@ final class Server
      *
      * @param string $handle An actor name
      *
-     * @throws Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws \Exception
+     * @return \ActivityPhp\Server\Actor\Inbox
      */
     public function inbox(string $handle): Inbox
     {
@@ -137,7 +148,11 @@ final class Server
     /**
      * Build a server-oriented actor object
      *
-     * @throws Exception
+     * @param string $handle
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @return \ActivityPhp\Server\Actor
      */
     public function actor(string $handle): Actor
     {
@@ -156,7 +171,12 @@ final class Server
      * Get an outbox instance
      * It may be a local or a distant outbox.
      *
-     * @throws Exception
+     * @param string $handle
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws \Exception
+     * @return \ActivityPhp\Server\Actor\Outbox
      */
     public function outbox(string $handle): Outbox
     {

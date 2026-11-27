@@ -48,7 +48,7 @@ abstract class Validator
         }
 
         // Perform validation
-        if (self::$validators[$name] ?? null && TypeConfiguration::isStrict()) {
+        if ((self::$validators[$name] ?? null )&& TypeConfiguration::isStrict()) {
             return self::$validators[$name]->validate($value, $container);
         }
 

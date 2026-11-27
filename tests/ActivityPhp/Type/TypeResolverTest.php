@@ -15,8 +15,8 @@ class TypeResolverTest extends TestCase
     {
         $type = Type::create('Note');
 
-        $this->assertEquals(
-            false, 
+        self::assertEquals(
+            false,
             TypeResolver::isScope($type, 'undefined scope')
         );
 	}

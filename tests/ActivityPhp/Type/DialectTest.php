@@ -17,9 +17,9 @@ class DialectTest extends TestCase
         Dialect::clear();
 
         // test with empty stacks
-        $this->assertEquals([], Dialect::getLoadedDialects());
-        $this->assertEquals([], Dialect::getDialects());
-        $this->assertEquals([], Dialect::getDefinitions());
+        self::assertEquals([], Dialect::getLoadedDialects());
+        self::assertEquals([], Dialect::getDialects());
+        self::assertEquals([], Dialect::getDefinitions());
 
         $dialect = [
             // Add fields to one type
@@ -32,12 +32,12 @@ class DialectTest extends TestCase
         Dialect::add('mydialect', $dialect, false);
 
         // test with a little stack stacks
-        $this->assertEquals([], Dialect::getLoadedDialects());
-        $this->assertEquals(['mydialect'], Dialect::getDialects());
-        $this->assertEquals([
+        self::assertEquals([], Dialect::getLoadedDialects());
+        self::assertEquals(['mydialect'], Dialect::getDialects());
+        self::assertEquals([
             'Person' => [
                 'myDialectField' => [
-                    'defaultValue' => '', 
+                    'defaultValue' => '',
                     'validator'    => '',
                     'dialects'     => [
                         'mydialect',
@@ -45,12 +45,12 @@ class DialectTest extends TestCase
                 ]
             ]
         ], Dialect::getDefinitions());
-        
+
         // Load this dialect
         Dialect::load('mydialect');
 
-        $this->assertEquals(['mydialect'], Dialect::getLoadedDialects());
-        $this->assertEquals(['mydialect'], Dialect::getDialects());
+        self::assertEquals(['mydialect'], Dialect::getLoadedDialects());
+        self::assertEquals(['mydialect'], Dialect::getDialects());
     }
 
     /**
@@ -59,22 +59,22 @@ class DialectTest extends TestCase
     public function testExtendOneTypeWithOneProperty()
     {
         Dialect::clear();
-        
+
         $dialect = [
             // Add fields to one type
             'Person' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Add and load this dialect
         Dialect::add('mydialect', $dialect);
-        
+
         // Set this dialect property for one type
         $type = Type::create('Person', ['myDialectField' => 1]);
 
-        $this->assertEquals(
-            1, 
+        self::assertEquals(
+            1,
             $type->myDialectField
         );
 	}
@@ -85,23 +85,23 @@ class DialectTest extends TestCase
     public function testExtendWithTwoDialects()
     {
         Dialect::clear();
-        
+
         $dialect = [
             // Add fields to one type
             'Person' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Add and load these dialect
         Dialect::add('myDialect', $dialect);
         Dialect::add('mySecondDialect', $dialect);
-        
+
         // Set this dialect property for one type
         $type = Type::create('Person', ['myDialectField' => 1]);
 
-        $this->assertEquals(
-            1, 
+        self::assertEquals(
+            1,
             $type->myDialectField
         );
 	}
@@ -112,59 +112,59 @@ class DialectTest extends TestCase
     public function testExtendTwoTypeWithOneProperty()
     {
         Dialect::clear();
-        
+
         $dialect = [
             // Add fields to one type
             'Person|Application' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Add and load this dialect
         Dialect::add('mydialect', $dialect);
-        
+
         // Set this dialect property for one type
         $person = Type::create('Person', ['myDialectField' => 1]);
         $application = Type::create('Application', ['myDialectField' => 2]);
 
-        $this->assertEquals(
-            1, 
+        self::assertEquals(
+            1,
             $person->myDialectField
         );
-        $this->assertEquals(
-            2, 
+        self::assertEquals(
+            2,
             $application->myDialectField
         );
 	}
-    
+
     /**
      * Add and load a dialect in 2 steps
      */
     public function testAddThenLoadDialect()
     {
         Dialect::clear();
-        
+
         $dialect = [
             // Add fields to one type
             'Person|Application' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Simply add this dialect
         Dialect::add('mydialect', $dialect, false);
 
         // Load it
         Dialect::load('mydialect');
-        
+
         // Set this dialect property for one type
         $person = Type::create('Person', ['myDialectField' => 1]);
 
-        $this->assertEquals(
-            1, 
+        self::assertEquals(
+            1,
             $person->myDialectField
         );
-	} 
+	}
 
     /**
      * Add and load all dialects in 2 steps
@@ -172,28 +172,28 @@ class DialectTest extends TestCase
     public function testAddThenLoadAllDialect()
     {
         Dialect::clear();
-        
+
         $dialect = [
             // Add fields to one type
             'Person|Application' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Simply add this dialect
         Dialect::add('mydialect', $dialect, false);
 
         // Load it
         Dialect::load('*');
-        
+
         // Set this dialect property for one type
         $person = Type::create('Person', ['myDialectField' => 1]);
 
-        $this->assertEquals(
-            1, 
+        self::assertEquals(
+            1,
             $person->myDialectField
         );
-	} 
+	}
 
     /**
      * Should throw an Exception when using a dialect that has
@@ -204,21 +204,21 @@ class DialectTest extends TestCase
         $this->expectException(Exception::class);
 
         Dialect::clear();
-        
+
         $dialect = [
             // Add fields to one type
             'Person|Application' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Add and load this dialect
         Dialect::add('mydialect', $dialect);
         Dialect::unload('mydialect');
-        
+
         // Set this dialect property for one type
         $person = Type::create('Person', ['myDialectField' => 1]);
-	} 
+	}
 
     /**
      * Should throw an Exception when using a dialect that has
@@ -229,21 +229,21 @@ class DialectTest extends TestCase
         $this->expectException(Exception::class);
 
         Dialect::clear();
-        
+
         $dialect = [
             // Add fields to one type
             'Person|Application' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Add and load this dialect
         Dialect::add('mydialect', $dialect);
         Dialect::unload('*');
-        
+
         // Set this dialect property for one type
         $person = Type::create('Person', ['myDialectField' => 1]);
-	} 
+	}
 
     /**
      * Should throw an Exception when a property has a wrong definition
@@ -253,17 +253,17 @@ class DialectTest extends TestCase
         $this->expectException(Exception::class);
 
         Dialect::clear();
-        
+
         $dialect = [
             // Add a wrong definition (properties must be an array
-            'Person|Application' => 
+            'Person|Application' =>
                 'myDialectField'
             ,
         ];
-        
+
         // Add and load this dialect
         Dialect::add('mydialect', $dialect);
-	} 
+	}
 
     /**
      * Should throw an Exception when using a define dialect that has
@@ -274,20 +274,20 @@ class DialectTest extends TestCase
         $this->expectException(Exception::class);
 
         Dialect::clear();
-        
+
         $dialect = [
             // Add fields to one type
             'Person|Application' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Simply add this dialect
         Dialect::add('mydialect', $dialect, false);
-        
+
         // Set this dialect property for one type
         $person = Type::create('Person', ['myDialectField' => 1]);
-	} 
+	}
 
     /**
      * Should throw an Exception when trying to load an undefined
@@ -298,12 +298,12 @@ class DialectTest extends TestCase
         $this->expectException(Exception::class);
 
         Dialect::clear();
-        
+
         Dialect::load('mydialect');
-	} 
+	}
 
     /**
-     * Throw an Exception when trying to use a type that has been 
+     * Throw an Exception when trying to use a type that has been
      * unloaded
      */
     public function testUsingAnUnloadedType()
@@ -311,19 +311,19 @@ class DialectTest extends TestCase
         $this->expectException(Exception::class);
 
         Dialect::clear();
-        
+
         $dialect = [
             // A new type
             'MyDialectType' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Add and load
         Dialect::add('mydialect', $dialect);
         Dialect::unload('mydialect');
         Type::create('MyDialectType');
-	} 
+	}
 
     /**
      * Create a new callable type with dialect
@@ -331,21 +331,21 @@ class DialectTest extends TestCase
     public function testCreateANewDialectType()
     {
         Dialect::clear();
-        
+
         $dialect = [
             // A new type
             'MyDialectType' => [
                 'myDialectField'
             ],
         ];
-        
+
         // Add and load
         Dialect::add('mydialect', $dialect);
         $type = Type::create('MyDialectType', ['myDialectField' => 1]);
-        
-        $this->assertEquals(
-            1, 
+
+        self::assertEquals(
+            1,
             $type->myDialectField
         );
-	} 
+	}
 }

@@ -6,6 +6,7 @@ use ActivityPhp\Server;
 use ActivityPhp\Type;
 use Exception;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 
 /*
  * These scenarios are around dialects loading
@@ -17,19 +18,19 @@ final class ServerDialectTest extends TestCase
      *
      * @throws Exception
      */
-    public function testDialectsServerLoading()
+    public function testDialectsServerLoading(): void
     {
         $dialect = [
             'Person'        => ['featured'],
             'PropertyValue' => ['value'],
         ];
 
-        $server = new Server([
+        new Server([
             'dialects' => [
                 'mydialect' => $dialect,
             ],
             'logger'   => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'    => [
                 'enabled' => false,
@@ -39,12 +40,12 @@ final class ServerDialectTest extends TestCase
         $prop   = Type::create('PropertyValue', ['value' => 1]);
         $person = Type::create('Person', ['featured' => 2]);
 
-        $this->assertEquals(
+        self::assertEquals(
             1,
             $prop->getValue(),
         );
 
-        $this->assertEquals(
+        self::assertEquals(
             2,
             $person->getFeatured(),
         );

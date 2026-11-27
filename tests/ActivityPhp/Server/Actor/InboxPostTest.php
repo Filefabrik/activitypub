@@ -110,7 +110,7 @@ class InboxPostTest extends TestCase
         ;
 
         // Assert HTTP status code
-        $this->assertEquals(
+        self::assertEquals(
             201,
             $response->getStatusCode(),
         );

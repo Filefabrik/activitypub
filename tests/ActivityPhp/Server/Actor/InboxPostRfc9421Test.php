@@ -4,6 +4,7 @@ namespace ActivityPhpTest\Server\Actor;
 
 use ActivityPhp\Server;
 use ActivityPhp\Type;
+use ActivityPhp\Utils\JsonDecode;
 use ActivityPhpTest\Helpers\PemLoader;
 use Filefabrik\Rfc9421\Enums\DerivedComponentEnum;
 use Filefabrik\Rfc9421\Enums\DigestAlgorithmsEnum;
@@ -29,6 +30,21 @@ class InboxPostRfc9421Test extends TestCase
     /**
      * Check that a given request is correctly signed
      *
+     * @throws \Filefabrik\Rfc9421\Exceptions\AlreadySetException
+     * @throws \Filefabrik\Rfc9421\Exceptions\ContentDigestException
+     * @throws \Filefabrik\Rfc9421\Exceptions\EmptyException
+     * @throws \Filefabrik\Rfc9421\Exceptions\EnumTypeException
+     * @throws \Filefabrik\Rfc9421\Exceptions\InvalidHeaderKeyException
+     * @throws \Filefabrik\Rfc9421\Exceptions\MethodException
+     * @throws \Filefabrik\Rfc9421\Exceptions\PrepareMethodsException
+     * @throws \Filefabrik\Rfc9421\Exceptions\ProcessingException
+     * @throws \Filefabrik\Rfc9421\Exceptions\SignatureException
+     * @throws \Filefabrik\Rfc9421\Exceptions\SignatureExtractionException
+     * @throws \Filefabrik\Rfc9421\Exceptions\StructuredFieldException
+     * @throws \Filefabrik\Rfc9421\Exceptions\UnexpectedValue
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \JsonException
+     * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Exception
      */
     public function testValidSignature(): void
@@ -69,8 +85,8 @@ class InboxPostRfc9421Test extends TestCase
         ;
 
         // Create a response to a message for example
-        $object = json_decode(
-            ' {
+        $array = JsonDecode::toArray(
+            '{
                 "id": "http://localhost:8001/accounts/bob/status/123",
                 "type": "Note",
                 "published": "'.date('Y-m-d\TH:i:s\Z').'",
@@ -79,15 +95,12 @@ class InboxPostRfc9421Test extends TestCase
                 "content": "<p>Hello world</p>",
                 "to": "https://www.w3.org/ns/activitystreams#Public"
             }',
-            true,
-            512,
-            JSON_THROW_ON_ERROR,
         );
 
         $payload = json_encode(
             Type::create([
                 'type'   => 'Create',
-                'object' => $object,
+                'object' => $array,
             ])
                 ->toArray(),
             JSON_THROW_ON_ERROR,
@@ -124,7 +137,7 @@ class InboxPostRfc9421Test extends TestCase
         ;
 
         // Assert HTTP status code
-        $this->assertEquals(
+        self::assertEquals(
             201,
             $response->getStatusCode(),
         );
