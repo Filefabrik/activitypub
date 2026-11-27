@@ -11,10 +11,10 @@
 
 namespace ActivityPhp\Server\Actor;
 
-use ActivityPhp\Rfc9421Helper\RequestTransform;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Actor;
 use ActivityPhp\Server\Helper;
+use ActivityPhp\Server\Http\HttpSignature;
 use ActivityPhp\Type;
 use ActivityPhp\Type\Util;
 use Exception;
@@ -22,9 +22,8 @@ use Filefabrik\Rfc9421\Exceptions\AbstractRfc9421Exception;
 use Filefabrik\Rfc9421\SigningConfiguration;
 use Filefabrik\Rfc9421\VerifyRequest;
 use Filefabrik\Rfc9421\VerifyRequestPrepare;
+use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 
 /**
  * A server-side inbox
@@ -54,13 +53,12 @@ class Inbox extends AbstractBox
      * Post a message to current actor
      * Todo, with old signing must also configurable
      *
-     * @param \Symfony\Component\HttpFoundation\Request|RequestInterface $request
+     * @param RequestInterface $request
      *
      * @throws \Exception
-     * @throws \Exception
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @return \GuzzleHttp\Psr7\Response
      */
-    public function post(Request|RequestInterface $request): Response
+    public function post(RequestInterface $request): Response
     {
         $this->server->logger()
                      ->info(
@@ -68,8 +66,9 @@ class Inbox extends AbstractBox
                      )
         ;
 
-
-
+        /**
+         * Detector
+         */
         try {
             // Check accept header
             Helper::validateAcceptHeader($this->getAcceptHeader($request), true);
@@ -92,34 +91,38 @@ class Inbox extends AbstractBox
                  )
             ;
 
-            return new Response('', 400);
+            return new Response(400);
+        }
+        /**
+         * old way
+         */
+        if (!$request->hasHeader('signature-input')) {
+            $httpSignature = new HttpSignature($this->server);
+            if ($httpSignature->verify($request)) {
+                return new Response(201);
+            }
+
+            return new Response(403);
         }
 
         return $this->verifySignature($request);
     }
 
-    private function getAcceptHeader(Request|RequestInterface $request)
+    private function getAcceptHeader(RequestInterface $request): string
     {
-        if (method_exists($request, 'getHeaderLine')) {
-            return $request->getHeaderLine('accept');
-        }
-
-        return $request->headers->get('accept');
+        return $request->getHeaderLine('accept');
     }
 
-    private function getBodyFromRequest(Request|RequestInterface $request): string
+    private function getBodyFromRequest(RequestInterface $request): string
     {
-        if (method_exists($request, 'getBody')) {
-            return (string)$request->getBody();
-        }
-
-        return $request->getContent();
+        return (string)$request->getBody();
     }
 
-    private function verifySignature(Request|RequestInterface $symfonyRequest): Response
+    /**
+     * @throws \Exception
+     */
+    private function verifySignature(RequestInterface $request): Response
     {
-        $psrRequest = RequestTransform::transform($symfonyRequest);
-
         $verifierConfiguration = new SigningConfiguration();
 
         /*
@@ -127,7 +130,7 @@ class Inbox extends AbstractBox
          */
 
         $verifyPrepareInstance = new VerifyRequestPrepare(
-            message             : $psrRequest,
+            message             : $request,
             signingConfiguration: $verifierConfiguration,
         );
 
@@ -136,7 +139,7 @@ class Inbox extends AbstractBox
         } catch (AbstractRfc9421Exception $rfc9421Exception) {
             echo $rfc9421Exception->getMessage();
 
-            return new Response('', 403);
+            return new Response(403);
         }
 
         $actor = $this->server->actor($verifyPrepareInstance->signingConfiguration->getMetadata()->keyid);
@@ -149,9 +152,9 @@ class Inbox extends AbstractBox
         } catch (AbstractRfc9421Exception$AbstractRfc9421Exception) {
             echo $AbstractRfc9421Exception->getMessage();
 
-            return new Response('', 403);
+            return new Response(403);
         }
 
-        return new Response('', 201);
+        return new Response(201);
     }
 }

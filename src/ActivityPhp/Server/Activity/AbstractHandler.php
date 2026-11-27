@@ -11,17 +11,16 @@
 
 namespace ActivityPhp\Server\Activity;
 
-use Symfony\Component\HttpFoundation\Response;
+use GuzzleHttp\Psr7\Response;
+use Psr\Http\Message\ResponseInterface;
 
 /**
  * Abstract class for all activity handlers
- */ 
+ */
 abstract class AbstractHandler implements HandlerInterface
 {
-    /**
-     * @var \Symfony\Component\HttpFoundation\Response
-     */
-    private $response;
+
+    private Response $response;
 
     /**
      * Constructor
@@ -33,11 +32,18 @@ abstract class AbstractHandler implements HandlerInterface
 
     /**
      * Get HTTP response instance
-     * 
-     * @return \Symfony\Component\HttpFoundation\Response
+     *
+     * @return Response
      */
-    public function getResponse()
+    public function getResponse(): Response
     {
         return $this->response;
+    }
+
+    protected function setResponse(ResponseInterface $response): static
+    {
+        $this->response = $response;
+
+        return $this;
     }
 }

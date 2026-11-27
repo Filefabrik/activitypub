@@ -14,8 +14,8 @@ namespace ActivityPhp\Server\Activity;
 use ActivityPhp\Type\Core\AbstractActivity;
 
 /**
- * A Create activity handler
- */ 
+ * A Creation activity handler
+ */
 class CreateHandler extends AbstractHandler
 {
     /**
@@ -25,29 +25,33 @@ class CreateHandler extends AbstractHandler
 
     /**
      * Constructor
-     * 
+     *
      * @param \ActivityPhp\Type\Core\AbstractActivity $activity
      */
     public function __construct(AbstractActivity $activity)
     {
         parent::__construct();
 
-        $this->activity = $activity;   
+        $this->activity = $activity;
     }
 
     /**
      * Handle activity
-     * 
+     *
+     * @throws \Exception
      * @return $this
      */
-    public function handle()
+    public function handle(): static
     {
-        $this->getResponse()->setStatusCode(201);
-        $this->getResponse()->headers->set(
-            'location',
-            $this->activity->get('id')
-        );
-        
+        $res = $this->getResponse()
+                    ->withStatus(201)
+                    ->withHeader(
+                        'location',
+                        $this->activity->get('id'),
+                    )
+        ;
+        $this->setResponse($res);
+
         return $this;
     }
 }

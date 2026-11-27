@@ -22,8 +22,8 @@ use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Core\AbstractActivity;
 use ActivityPhp\Type\Util;
 use Exception;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
+use GuzzleHttp\Psr7\Response;
+use Psr\Http\Message\RequestInterface;
 
 /**
  * A server-side outbox
@@ -46,29 +46,6 @@ final class Outbox extends AbstractBox
                )
         ;
         parent::__construct($actor, $server);
-    }
-
-    /**
-     * Get items from an outbox
-     *
-     * @param string $url A page URL
-     *
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \Exception
-     * @throws \Exception
-     * @return \ActivityPhp\Type\AbstractObject
-     */
-    public function getPage(string $url): AbstractObject
-    {
-        $this->server->logger()
-                     ->info(
-                         $this->actor->webfinger()
-                                     ->getHandle().':'.__METHOD__,
-                         [$url],
-                     )
-        ;
-
-        return Type::create(Helper::fetch($url));
     }
 
     /**
@@ -116,21 +93,42 @@ final class Outbox extends AbstractBox
     }
 
     /**
+     * Get items from an outbox
+     *
+     * @param string $url A page URL
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Exception
+     * @throws \Exception
+     * @return \ActivityPhp\Type\AbstractObject
+     */
+    public function getPage(string $url): AbstractObject
+    {
+        $this->server->logger()
+                     ->info(
+                         $this->actor->webfinger()
+                                     ->getHandle().':'.__METHOD__,
+                         [$url],
+                     )
+        ;
+
+        return Type::create(Helper::fetch($url));
+    }
+
+    /**
      * Post a message to the world
      *
-     * @param \Symfony\Component\HttpFoundation\Request $request
      *
      * @throws \Exception
-     * @return \Symfony\Component\HttpFoundation\Response
      */
-    public function post(Request $request)
+    public function post(RequestInterface $request)
     {
         // todo with signed request
 
         try {
             // Check accept header
             Helper::validateAcceptHeader(
-                $request->headers->get('accept'),
+                $request->getHeaderLine('accept'),
                 true,
             );
 
@@ -138,7 +136,7 @@ final class Outbox extends AbstractBox
 
             // Get content
             $payload = Util::decodeJson(
-                (string)$request->getContent(),
+                (string)$request->getBody(),
             );
 
             // Cast as an ActivityStreams type
@@ -154,7 +152,7 @@ final class Outbox extends AbstractBox
                  )
             ;
 
-            return new Response('', 400);
+            return new Response(400);
         }
 
         // Log
@@ -176,7 +174,7 @@ final class Outbox extends AbstractBox
         //  Create, Update, Delete, Follow,
         //  Add, Remove, Like, Block, Undo
         if (!isset($activity->object)) {
-            throw new Exception(
+            throw new \RuntimeException(
                 "A posted activity must have an 'object' property",
             );
         }
@@ -188,8 +186,8 @@ final class Outbox extends AbstractBox
         );
 
         if (!class_exists($handler)) {
-            throw new Exception(
-                "No handler has been defined for this activity "
+            throw new \RuntimeException(
+                'No handler has been defined for this activity '
                 ."'{$activity->type}'",
             );
         }
@@ -198,8 +196,8 @@ final class Outbox extends AbstractBox
         $handler = new $handler($activity);
 
         if (!($handler instanceof HandlerInterface)) {
-            throw new Exception(
-                "An activity handler must implement "
+            throw new \RuntimeException(
+                'An activity handler must implement '
                 .HandlerInterface::class,
             );
         }

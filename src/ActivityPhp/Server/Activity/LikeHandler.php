@@ -22,7 +22,7 @@ class LikeHandler extends AbstractHandler
     /**
      * @var \ActivityPhp\Type\Core\AbstractActivity
      */
-    private $activity;
+    private AbstractActivity $activity;
 
     /**
      * Constructor
@@ -39,15 +39,19 @@ class LikeHandler extends AbstractHandler
     /**
      * Handle activity
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function handle(): static
     {
-        $this->getResponse()->setStatusCode(201);
-        $this->getResponse()->headers->set(
-            'location',
-            $this->activity->get('id')
+        $response = $this->getResponse();
+        $id       = (string)$this->activity->get('id');
+        $this->setResponse(
+            $response->withStatus(201)
+                     ->withHeader(
+                         'location',
+                         $id,
+                     ),
         );
 
         return $this;

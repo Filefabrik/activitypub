@@ -13,7 +13,7 @@ namespace ActivityPhp\Server\Http;
 
 use ActivityPhp\Server;
 use phpseclib3\Crypt\PublicKeyLoader;
-use Symfony\Component\HttpFoundation\Request;
+use Psr\Http\Message\RequestInterface;
 
 /**
  * HTTP signatures tool
@@ -30,7 +30,10 @@ final class HttpSignature
         (headers="\(request-target\) (?P<headers>[\w\s-]+)",)?
         signature="(?P<signature>[\w+\/]+={0,2})"
     /x';
-
+    /**
+     * @var \ActivityPhp\Server
+     */
+    protected $server;
     /**
      * Allowed keys when splitting signature
      *
@@ -44,11 +47,6 @@ final class HttpSignature
     ];
 
     /**
-     * @var \ActivityPhp\Server
-     */
-    protected $server;
-
-    /**
      * Inject a server instance
      */
     public function __construct(Server $server)
@@ -59,20 +57,20 @@ final class HttpSignature
     /**
      * Verify an incoming message based upon its HTTP signature
      *
-     * @param \Symfony\Component\HttpFoundation\Request $request
      *
+     * @throws \Exception
      * @return bool True if signature has been verified. Otherwise false
      */
-    public function verify(Request $request): bool
+    public function verify(RequestInterface $request): bool
     {
         // Read the Signature header,
-        $signature = $request->headers->get('signature');
+        $signature = $request->getHeaderLine('signature');
 
         if (!$signature) {
             $this->server->logger()
                          ->info(
                              'Signature header not found',
-                             [$request->headers->all()],
+                             [$request->getHeaders()],
                          )
             ;
 
@@ -138,7 +136,7 @@ final class HttpSignature
             $matches['headers'] = 'date';
         }
 
-        return array_filter($matches, function($key) {
+        return array_filter($matches, function ($key) {
             return !is_int($key) && in_array($key, $this->allowedKeys);
         }, ARRAY_FILTER_USE_KEY);
     }
@@ -146,23 +144,26 @@ final class HttpSignature
     /**
      * Get plain text that has been originally signed
      *
-     * @param array                                     $headers HTTP header keys
-     * @param \Symfony\Component\HttpFoundation\Request $request
+     * @param array $headers HTTP header keys
      */
-    private function getPlainText(array $headers, Request $request): string
+    private function getPlainText(array $headers, RequestInterface $request): string
     {
         $strings   = [];
         $strings[] = sprintf(
             '(request-target) %s %s%s',
             strtolower($request->getMethod()),
-            $request->getPathInfo(),
-            $request->getQueryString()
-                ? '?'.$request->getQueryString() : '',
+            $request->getUri()
+                    ->getPath(),
+            $request->getUri()
+                    ->getQuery()
+                ?
+                '?'.$request->getUri()
+                            ->getQuery() : '',
         );
 
         foreach ($headers as $key) {
-            if ($request->headers->has($key)) {
-                $strings[] = "$key: ".$request->headers->get($key);
+            if ($request->hasHeader($key)) {
+                $strings[] = "$key: ".$request->getHeaderLine($key);
             }
         }
 

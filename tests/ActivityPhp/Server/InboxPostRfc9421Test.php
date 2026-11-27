@@ -2,7 +2,6 @@
 
 namespace ActivityPhpTest\Server;
 
-use ActivityPhp\Rfc9421Helper\RequestTransform;
 use ActivityPhp\Server;
 use ActivityPhp\Type;
 use Filefabrik\Rfc9421\Enums\DerivedComponentEnum;
@@ -11,11 +10,10 @@ use Filefabrik\Rfc9421\Enums\SigningEnum;
 use Filefabrik\Rfc9421\RequestSigner;
 use Filefabrik\Rfc9421\SigningComponents;
 use Filefabrik\Rfc9421\SigningConfiguration;
+use GuzzleHttp\Psr7\Request;
 use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 
 /*
  * These scenarios are around receiving a POST on a local INBOX
@@ -111,33 +109,20 @@ class InboxPostRfc9421Test extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000'.$path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload,
-        );
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload,);
 
         $signingConfiguration->setKeyid('http://localhost:8001/accounts/bob#main-key');
-        $request->headers->set('accept', 'application/activity+json');
+        $request = $request->withHeader('accept', 'application/activity+json')
+                           ->withHeader('host', $host)
+                           ->withHeader('date', $date)
+        ;
 
-        $request->headers->set('host', $host);
-        $request->headers->set('date', $date);
-
-        $psrRequest = RequestTransform::transform($request);
-
-        $requestSigner    = new RequestSigner($psrRequest, $signingConfiguration);
+        $requestSigner    = new RequestSigner($request, $signingConfiguration);
         $psrSignedRequest = $requestSigner->sign();
 
         $response = $server->inbox('bob@localhost:8000')
                            ->post($psrSignedRequest)
         ;
-
-        // Assert response type
-        $this->assertInstanceOf(Response::class, $response);
 
         // Assert HTTP status code
         $this->assertEquals(

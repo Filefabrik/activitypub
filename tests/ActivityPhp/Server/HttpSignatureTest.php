@@ -5,9 +5,10 @@ namespace ActivityPhpTest\Server;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\HttpSignature;
 use Exception;
+use GuzzleHttp\Psr7\Request;
 use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\Request;
+use Psr\Log\NullLogger;
 
 /*
  * These scenarios are around verifying an HTTP signature
@@ -18,12 +19,15 @@ final class HttpSignatureTest extends TestCase
 {
     /**
      * Check that a given request is correctly signed
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testValidSignature()
+    public function testValidSignature(): void
     {
         $server = new Server([
             'logger' => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'  => [
                 'enabled' => false,
@@ -54,27 +58,22 @@ final class HttpSignatureTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000'.$path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload,
-        );
 
-        $request->headers->set('accept', 'application/activity+json');
-
-        // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set(
-            'Signature',
-            'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="'.base64_encode(
-                $signature,
-            ).'"',
-        );
-        $request->headers->set('host', $host);
-        $request->headers->set('date', $date);
+        $request = new \GuzzleHttp\Psr7\Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
+            // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
+            ->withHeader(
+                'Signature',
+                'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="'.base64_encode(
+                    $signature,
+                ).'"',
+            )
+            ->withHeader('host', $host)
+            ->withHeader('date', $date)
+        ;
 
         $httpSignature = new HttpSignature($server);
 
@@ -88,12 +87,14 @@ final class HttpSignatureTest extends TestCase
     /**
      * Check that the pattern used splitting signature
      * is working as intended
+     *
+     * @throws \Exception
      */
-    public function testSplittingSignature()
+    public function testSplittingSignature(): void
     {
         $server = new Server([
             'logger' => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'  => [
                 'enabled' => false,
@@ -147,13 +148,16 @@ final class HttpSignatureTest extends TestCase
 
     /**
      * Check that a given request is correctly signed
-     * With a optionnal headers not specified (fallback on date)
+     * With an optional headers not specified (fallback on date)
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testValidSignatureWithFallbackHeaders()
+    public function testValidSignatureWithFallbackHeaders(): void
     {
         $server = new Server([
             'logger' => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'  => [
                 'enabled' => false,
@@ -174,7 +178,7 @@ final class HttpSignatureTest extends TestCase
                 dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
             ),
         )
-                              ->withHash("sha256")
+                              ->withHash('sha256')
         ; // private key
 
         $plaintext = "(request-target) post $path\ndate: $date";
@@ -183,25 +187,20 @@ final class HttpSignatureTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000'.$path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload,
-        );
 
-        $request->headers->set('accept', 'application/activity+json');
-
-        // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set(
-            'Signature',
-            'keyId="http://localhost:8001/accounts/bob#main-key",signature="'.base64_encode($signature).'"',
-        );
-        $request->headers->set('host', $host);
-        $request->headers->set('date', $date);
+        $request = new \GuzzleHttp\Psr7\Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
+            // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
+            ->withHeader(
+                'Signature',
+                'keyId="http://localhost:8001/accounts/bob#main-key",signature="'.base64_encode($signature).'"',
+            )
+            ->withHeader('host', $host)
+            ->withHeader('date', $date)
+        ;
 
         $httpSignature = new HttpSignature($server);
 
@@ -215,12 +214,15 @@ final class HttpSignatureTest extends TestCase
     /**
      * Check that it returns false when signature header is not
      * specified
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testWrongSignatureMissingSignatureHeader()
+    public function testWrongSignatureMissingSignatureHeader(): void
     {
         $server = new Server([
             'logger' => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'  => [
                 'enabled' => false,
@@ -241,7 +243,7 @@ final class HttpSignatureTest extends TestCase
                 dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
             ),
         )
-                              ->withHash("sha256")
+                              ->withHash('sha256')
         ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
@@ -250,22 +252,14 @@ final class HttpSignatureTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000'.$path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload,
-        );
-
-        $request->headers->set('accept', 'application/activity+json');
-
-        // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set('host', $host);
-        $request->headers->set('date', $date);
-
+        $request       = new \GuzzleHttp\Psr7\Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
+            ->withHeader('host', $host)
+            ->withHeader('date', $date)
+        ;
         $httpSignature = new HttpSignature($server);
 
         // Assert verify method returns false
@@ -277,12 +271,15 @@ final class HttpSignatureTest extends TestCase
 
     /**
      * Check that it returns false when keyId is not specified
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testWrongSignatureMissingKeyId()
+    public function testWrongSignatureMissingKeyId(): void
     {
         $server = new Server([
             'logger' => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'  => [
                 'enabled' => false,
@@ -303,7 +300,7 @@ final class HttpSignatureTest extends TestCase
                 dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
             ),
         )
-                              ->withHash("sha256")
+                              ->withHash('sha256')
         ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
@@ -312,25 +309,20 @@ final class HttpSignatureTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000'.$path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload,
-        );
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
 
-        $request->headers->set('accept', 'application/activity+json');
-
-        // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set(
-            'Signature',
-            'headers="(request-target) host date",signature="'.base64_encode($signature).'"',
-        );
-        $request->headers->set('host', $host);
-        $request->headers->set('date', $date);
+            // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
+            ->withHeader(
+                'Signature',
+                'headers="(request-target) host date",signature="'.base64_encode($signature).'"',
+            )
+            ->withHeader('host', $host)
+            ->withHeader('date', $date)
+        ;
 
         $httpSignature = new HttpSignature($server);
 
@@ -343,12 +335,15 @@ final class HttpSignatureTest extends TestCase
 
     /**
      * Check that it returns false when signature is not specified
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testWrongSignatureMissingSignature()
+    public function testWrongSignatureMissingSignature(): void
     {
         $server = new Server([
             'logger' => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'  => [
                 'enabled' => false,
@@ -369,7 +364,7 @@ final class HttpSignatureTest extends TestCase
                 dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
             ),
         )
-                              ->withHash("sha256")
+                              ->withHash('sha256')
         ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
@@ -378,25 +373,20 @@ final class HttpSignatureTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000'.$path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload,
-        );
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
 
-        $request->headers->set('accept', 'application/activity+json');
-
-        // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set(
-            'Signature',
-            'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date"',
-        );
-        $request->headers->set('host', $host);
-        $request->headers->set('date', $date);
+            // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
+            ->withHeader(
+                'Signature',
+                'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date"',
+            )
+            ->withHeader('host', $host)
+            ->withHeader('date', $date)
+        ;
 
         $httpSignature = new HttpSignature($server);
 
@@ -410,13 +400,13 @@ final class HttpSignatureTest extends TestCase
     /**
      * Check that it throws an Exception when actor does not exist
      */
-    public function testWrongSignatureActorDoesNotExist()
+    public function testWrongSignatureActorDoesNotExist(): void
     {
         $this->expectException(Exception::class);
 
         $server = new Server([
             'logger' => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'  => [
                 'enabled' => false,
@@ -437,7 +427,7 @@ final class HttpSignatureTest extends TestCase
                 dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
             ),
         )
-                              ->withHash("sha256")
+                              ->withHash('sha256')
         ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
@@ -446,27 +436,22 @@ final class HttpSignatureTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000'.$path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload,
-        );
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
 
-        $request->headers->set('accept', 'application/activity+json');
-
-        // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set(
-            'Signature',
-            'keyId="http://localhost:8001/accounts/bobb#main-key",headers="(request-target) host date",signature="'.base64_encode(
-                $signature,
-            ).'"',
-        );
-        $request->headers->set('host', $host);
-        $request->headers->set('date', $date);
+            // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
+            ->withHeader(
+                'Signature',
+                'keyId="http://localhost:8001/accounts/bobb#main-key",headers="(request-target) host date",signature="'.base64_encode(
+                    $signature,
+                ).'"',
+            )
+            ->withHeader('host', $host)
+            ->withHeader('date', $date)
+        ;
 
         $httpSignature = new HttpSignature($server);
         $httpSignature->verify($request);
@@ -474,12 +459,15 @@ final class HttpSignatureTest extends TestCase
 
     /**
      * Check that it returns false when signature is not verified
+     *
+     * @throws \Exception
+     * @throws \Exception
      */
-    public function testWrongSignatureNotVerifiedSignature()
+    public function testWrongSignatureNotVerifiedSignature(): void
     {
         $server = new Server([
             'logger' => [
-                'driver' => '\Psr\Log\NullLogger',
+                'driver' => NullLogger::class,
             ],
             'cache'  => [
                 'enabled' => false,
@@ -500,7 +488,7 @@ final class HttpSignatureTest extends TestCase
                 dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
             ),
         )
-                              ->withHash("sha256")
+                              ->withHash('sha256')
         ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
@@ -509,27 +497,24 @@ final class HttpSignatureTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000'.$path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload,
-        );
 
-        $request->headers->set('accept', 'application/activity+json');
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
 
-        // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set(
-            'Signature',
-            'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="'.base64_encode(
-                $signature,
-            ).'"',
-        );
-        $request->headers->set('host', $host);
-        $request->headers->set('date', date('Y-m-d'));
+            // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
+            ->withHeader(
+                'Signature',
+                'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="'.base64_encode(
+                    $signature,
+                ).'"',
+            )
+            ->withHeader('host', $host)
+            // date has wrong format
+            ->withHeader('date', date('Y-m-d'))
+        ;
 
         $httpSignature = new HttpSignature($server);
 

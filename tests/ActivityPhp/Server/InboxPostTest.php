@@ -4,11 +4,10 @@ namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server;
 use ActivityPhp\Type;
+use GuzzleHttp\Psr7\Request;
 use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 
 /*
  * These scenarios are around receiving a POST on a local INBOX
@@ -27,20 +26,20 @@ class InboxPostTest extends TestCase
     {
         $server = new Server([
             'instance' => [
-                'host'  => 'localhost',
-                'port'  => 8000,
-                'debug' => true,
+                'host'      => 'localhost',
+                'port'      => 8000,
+                'debug'     => true,
                 'actorPath' => '/accounts/<handle>',
             ],
-            'logger'    => [
-               'driver' => NullLogger::class
+            'logger'   => [
+                'driver' => NullLogger::class,
             ],
-            'http'    => [
-               'timeout' => 15
+            'http'     => [
+                'timeout' => 15,
             ],
-            'cache' => [
+            'cache'    => [
                 'enabled' => false,
-            ]
+            ],
         ]);
 
         // Create a response to a message for example
@@ -56,16 +55,16 @@ class InboxPostTest extends TestCase
             }',
             true,
             512,
-            JSON_THROW_ON_ERROR
+            JSON_THROW_ON_ERROR,
         );
 
         $payload = json_encode(
             Type::create([
                 'type'   => 'Create',
-                'object' => $object
+                'object' => $object,
             ])
                 ->toArray(),
-            JSON_THROW_ON_ERROR
+            JSON_THROW_ON_ERROR,
         );
 
         /* ------------------------------------------------------------------
@@ -76,11 +75,12 @@ class InboxPostTest extends TestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(
-                file_get_contents(
-                    dirname(__DIR__, 2) . '/WebServer/distant/keys/private.pem'
-                )
-            )->withHash("sha256"); // private key
-
+            file_get_contents(
+                dirname(__DIR__, 2).'/WebServer/distant/keys/private.pem',
+            ),
+        )
+                              ->withHash('sha256')
+        ; // private key
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -88,33 +88,32 @@ class InboxPostTest extends TestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = Request::create(
-            'http://localhost:8000' . $path,
-            'POST',
-            [], // parameters
-            [], // cookies
-            [], // files
-            $_SERVER,
-            $payload
-        );
 
-        $request->headers->set('accept', 'application/activity+json');
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload)
+            ->withHeader(
+                'accept',
+                'application/activity+json',
+            )
 
-        // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
-        $request->headers->set('Signature', 'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="' . base64_encode($signature) . '"');
-        $request->headers->set('host', $host);
-        $request->headers->set('date', $date);
+            // Signature: keyId="<URL>",headers="(request-target) host date",signature="<SIG>"
+            ->withHeader(
+                'Signature',
+                'keyId="http://localhost:8001/accounts/bob#main-key",headers="(request-target) host date",signature="'.base64_encode(
+                    $signature,
+                ).'"',
+            )
+            ->withHeader('host', $host)
+            ->withHeader('date', $date)
+        ;
 
-
-        $response = $server->inbox('bob@localhost:8000')->post($request);
-
-        // Assert response type
-        $this->assertInstanceOf(Response::class, $response);
+        $response = $server->inbox('bob@localhost:8000')
+                           ->post($request)
+        ;
 
         // Assert HTTP status code
         $this->assertEquals(
             201,
-            $response->getStatusCode()
+            $response->getStatusCode(),
         );
     }
 }

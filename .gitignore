@@ -1,10 +1,11 @@
-/build
-
-# Cache related:
-/cache
-.phpunit.result.cache
-
-# Dependencies related:
-/vendor
-composer.lock
-/.docker
+/composer.lock
+/vendor/
+/.docker/
+/.coverage/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/_stuff/
+/.idea
+/build/
+/cache/3600/H/5/h3pA2bXlWHr838IqPvsg
+/cache/
