@@ -1,19 +1,20 @@
 <?php
 
-namespace ActivityPhpTest\Server;
+namespace ActivityPhpTest\Server\Http;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\WebFinger;
 use Exception;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 
 class WebFingerTest extends TestCase
 {
     /**
      * Valid scenarios provider
      */
-    public static function getSuccessScenarios()
+    public static function getSuccessScenarios(): array
     {
         $sample = [
             'subject' => 'acct:bob@localhost:8000',
@@ -44,7 +45,7 @@ class WebFingerTest extends TestCase
     /**
      * Exception scenarios provider
      */
-    public static function getFailingScenarios()
+    public static function getFailingScenarios(): array
     {
         $sample = [
             'subject' => 'acct:bob@localhost:8000',
@@ -79,16 +80,20 @@ class WebFingerTest extends TestCase
 
     /**
      * Check that all response are valid
+     *
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
      */
     #[DataProvider('getSuccessScenarios')]
-    public function testSuccessScenarios($handle, $method, $expected)
+    public function testSuccessScenarios($handle, $method, $expected): void
     {
         $server = new Server([
             'instance'  => [
                 'debug' => true,
             ],
             'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+               'driver' => NullLogger::class
             ],
             'cache' => [
                 'enabled' => false,
@@ -108,7 +113,7 @@ class WebFingerTest extends TestCase
      * Check that all tests are failing
      */
     #[DataProvider('getFailingScenarios')]
-    public function testFailingScenarios($handle, $method, $expected)
+    public function testFailingScenarios($handle, $method, $expected): void
     {
         $this->expectException(Exception::class);
 
@@ -117,7 +122,7 @@ class WebFingerTest extends TestCase
                 'debug' => true,
             ],
             'logger'    => [
-               'driver' => '\Psr\Log\NullLogger'
+               'driver' => NullLogger::class
             ],
             'cache' => [
                 'enabled' => false,
@@ -132,7 +137,7 @@ class WebFingerTest extends TestCase
     /**
      * Scenarios which throw an Exception
      */
-    public static function getFailingInstanceScenarios()
+    public static function getFailingInstanceScenarios(): array
     {
         # data
         return [
@@ -191,7 +196,7 @@ class WebFingerTest extends TestCase
      * Check that all tests are failing
      */
     #[DataProvider('getFailingInstanceScenarios')]
-    public function testFailingInstanceScenarios($data)
+    public function testFailingInstanceScenarios($data): void
     {
         $this->expectException(Exception::class);
 
@@ -202,7 +207,7 @@ class WebFingerTest extends TestCase
      * Get profile id can return null if webfinger is used for an
      * implementation that does not support ActivityPhp
      */
-    public function testEmptyProfileId()
+    public function testEmptyProfileId(): void
     {
         $data = [
             'subject' => 'acct:bob@localhost:8000',

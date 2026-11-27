@@ -1,6 +1,6 @@
 <?php
 
-namespace ActivityPhpTest\Server;
+namespace ActivityPhpTest\Server\Http;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\HttpSignature;
