@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
-use ActivityPhp\Type\Core\Link;
+use ActivityPhp\Type\Core\AbstractLink;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Mention is an implementation of
@@ -23,10 +23,10 @@ use ActivityPhp\Type\Core\Link;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-mention
  */
-class Mention extends Link
+class Mention extends AbstractLink
 {
     /**
      * @var string
      */
-    protected $type = 'Mention';
+    protected  $type = 'Mention';
 }

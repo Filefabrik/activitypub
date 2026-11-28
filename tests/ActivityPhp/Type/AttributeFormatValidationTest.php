@@ -49,15 +49,15 @@ final class AttributeFormatValidationTest extends InternalTestCase
      */
     public static function getValidAttributesScenarios(): array
     {
-         Type::create([
+        $link  = Type::create([
             'type' => 'Link',
             'href' => 'https://example.com/my-href',
         ]);
-         Type::create([
+        $note  = Type::create([
             'type' => 'Note',
             'name' => "It's a note",
         ]);
-         Type::create([
+        $place = Type::create([
             'type'      => 'Place',
             'name'      => 'Over the Arabian Sea, east of Socotra Island Nature Sanctuary',
             'longitude' => 12.34,
@@ -530,15 +530,7 @@ final class AttributeFormatValidationTest extends InternalTestCase
             ],
             # Set icon as Link
             ['icon', Note::class, 'http://example.org/icon'],
-            # Set icon as a string URL
-            [
-                'icon',
-                Note::class,
-                [
-                    'href' => 'http://example.org/icon',
-                    'href' => 'http://example.org/icon2',
-                ],
-            ],
+
             # Set icon as an array of string URL
             [
                 'id',
@@ -1126,6 +1118,20 @@ final class AttributeFormatValidationTest extends InternalTestCase
         ];
     }
 
+    public static function providerDoubleHttp()
+    {
+        return  # Set icon as a string URL
+            [
+                [
+                    'icon',
+                    Note::class,
+                    [
+                        'href' => 'http://example.org/icon',
+                        'href' => 'http://example.org/icon2',
+                    ],
+                ],
+            ];
+    }
     /* -------------------------------------------------------------------
      | Exception scenarios
      * -------------------------------------------------------------------*/
@@ -2395,6 +2401,7 @@ final class AttributeFormatValidationTest extends InternalTestCase
      *
      * @throws Exception
      */
+    #[DataProvider('providerDoubleHttp')]
     #[DataProvider('getValidAttributesScenarios')]
     public function testValidAttributesScenarios($attr, $type, $value): void
     {

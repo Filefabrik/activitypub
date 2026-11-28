@@ -241,6 +241,8 @@ abstract class Dialect
 
     /**
      * Check if there is a dialect that extends a given type
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function extend(AbstractObject $type): void
     {
