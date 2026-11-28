@@ -13,10 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\InReplyToTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\InReplyToValidator is a dedicated
  * validator for inReplyTo attribute.
  */
-final class InReplyToValidator extends AbstractInReplyToValidator
+final class InReplyToValidator implements ValidatorInterface
 {
+    use InReplyToTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }

@@ -24,13 +24,13 @@ class AccuracyValidator implements ValidatorInterface
     /**
      * Validate an ACCURACY attribute value
      *
-     * @param mixed  $value
-     * @param mixed  $container An object
+     * @param mixed $value
+     * @param mixed $container An object
      */
     public function validate($value, $container): bool
     {
         return is_numeric($value)
-            && (float) $value >= 0
-            && (float) $value <= 100.0;
+            && (float)$value >= 0
+            && (float)$value <= 100.0;
     }
 }

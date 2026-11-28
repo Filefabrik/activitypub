@@ -26,8 +26,8 @@ class SubjectValidator implements ValidatorInterface
     /**
      * Validate subject value
      *
-     * @param  string|array|object $value
-     * @param  object              $container
+     * @param string|array|object $value
+     * @param object              $container
      */
     public function validate($value, $container): bool
     {
@@ -35,7 +35,7 @@ class SubjectValidator implements ValidatorInterface
         Util::subclassOf(
             $container,
             Relationship::class,
-            true
+            true,
         );
 
         // URL

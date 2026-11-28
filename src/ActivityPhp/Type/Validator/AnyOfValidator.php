@@ -13,41 +13,20 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Extended\Activity\Question;
-use ActivityPhp\Type\Util;
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\AnyOfTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\AnyOfValidator is a dedicated
  * validator for anyOf attribute.
  */
-class AnyOfValidator extends ValidatorTools
+class AnyOfValidator implements ValidatorInterface
 {
-    /**
-     * Validate an ANYOF attribute value
-     *
-     * @param mixed  $value
-     * @param mixed  $container An object
-     * @todo Choices can contain Indirect references.
-     *      This validation should validate this kind of usage.
-     */
+    use AnyOfTrait;
+
     public function validate($value, $container): bool
     {
-        // Validate that container is a Question type
-        Util::subclassOf($container, Question::class, true);
-
-        // A collection
-        if (! is_array($value)) {
-            return false;
-        }
-
-        if (! count($value)) {
-            return false;
-        }
-
-        return $this->validateObjectCollection(
-            $value,
-            $this->getQuestionAnswerValidator()
-        );
+        return $this->_validate($value, $container);
     }
+
 }

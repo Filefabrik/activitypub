@@ -13,29 +13,35 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\CollectionItemsTrait;
+use ActivityPhp\Type\Validator\Traits\ObjectCollectionTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\TagValidator is a dedicated
  * validator for tag attribute.
  */
-class TagValidator extends ValidatorTools
+class TagValidator implements ValidatorInterface
 {
+
+    use ObjectCollectionTrait;
+    use CollectionItemsTrait;
+
     /**
      * Validate a tag value
      *
-     * @param  array $value
-     * @param  mixed  $container An Object type
+     * @param array $value
+     * @param mixed $container An Object type
      */
     public function validate($value, $container): bool
     {
-        if (! count($value)) {
+        if (!count($value)) {
             return true;
         }
 
         return $this->validateObjectCollection(
             $value,
-            $this->getCollectionItemsValidator()
+            $this->getCollectionItemsValidator(),
         );
     }
 }

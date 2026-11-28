@@ -13,9 +13,23 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\AnyOfTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\OneOfValidator is a dedicated
  * validator for oneOf attribute.
  */
-class OneOfValidator extends AnyOfValidator
-{}
+class OneOfValidator implements ValidatorInterface
+{
+
+    use AnyOfTrait;
+
+    /**
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     */
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
+}

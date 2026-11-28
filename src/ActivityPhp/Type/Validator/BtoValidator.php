@@ -13,26 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\BtoTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\BtoValidator is a dedicated
  * validator for bto attribute.
  */
-class BtoValidator extends ValidatorTools
+final class BtoValidator implements ValidatorInterface
 {
-    /**
-     * Validate a bto value
-     *
-     * @param  string $value
-     * @param  mixed  $container An Object type
-     */
+    use BtoTrait;
+
     public function validate($value, $container): bool
     {
-        return $this->validateListOrObject(
-            $value,
-            $container,
-            $this->getLinkOrUrlObjectValidator()
-        );
+        return $this->_validate($value, $container);
     }
 }

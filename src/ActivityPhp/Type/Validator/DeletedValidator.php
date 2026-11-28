@@ -28,6 +28,8 @@ class DeletedValidator implements ValidatorInterface
      *
      * @param string $value
      * @param mixed  $container A Tombstone type
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {

@@ -72,7 +72,7 @@ abstract class AbstractObjectType extends AbstractObject
 
     /**
      * One or more entities that represent the total population of
-     * entities for which the object can considered to be relevant.
+     * entities for which the object can be considered to be relevant.
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-audience
      *
@@ -205,7 +205,7 @@ abstract class AbstractObjectType extends AbstractObject
     /**
      * An entity that provides a preview of this object.
      *
-     * @see        https://www.w3.org/TR/activitystreams-vocabulary/#dfn-preview
+     * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-preview
      *
      * @var string|Link|AbstractObjectType|null
      */

@@ -13,10 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\IconTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\IconValidator is a dedicated
  * validator for icon attribute.
  */
-final class IconValidator extends AbstractIconValidator
+final class IconValidator implements ValidatorInterface
 {
+    use IconTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }

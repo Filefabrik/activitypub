@@ -25,8 +25,8 @@ class IdValidator implements ValidatorInterface
     /**
      * Validate an ID attribute value
      *
-     * @param mixed  $value
-     * @param mixed  $container An object
+     * @param mixed $value
+     * @param mixed $container An object
      */
     public function validate($value, $container): bool
     {

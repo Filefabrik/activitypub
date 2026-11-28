@@ -16,19 +16,25 @@ namespace ActivityPhp\Type\Validator;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\StringTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\TypeValidator is a dedicated
  * validator for type attribute.
  */
-final class TypeValidator extends ValidatorTools
+final class TypeValidator implements ValidatorInterface
 {
+
+    use StringTrait;
+
     /**
      * Validate a type value
      *
      * @param string $value
      * @param mixed  $container An Object type
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {

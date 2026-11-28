@@ -13,10 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\OriginTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\ResultValidator is a dedicated
  * validator for result attribute.
  */
-final class ResultValidator extends AbstractOriginValidator
+final class ResultValidator implements ValidatorInterface
 {
+    use OriginTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }

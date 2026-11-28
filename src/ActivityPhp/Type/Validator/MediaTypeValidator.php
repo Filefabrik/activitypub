@@ -25,8 +25,8 @@ class MediaTypeValidator implements ValidatorInterface
     /**
      * Validate a mediaType attribute value
      *
-     * @param string  $value
-     * @param mixed   $container
+     * @param string $value
+     * @param mixed  $container
      */
     public function validate($value, $container): bool
     {

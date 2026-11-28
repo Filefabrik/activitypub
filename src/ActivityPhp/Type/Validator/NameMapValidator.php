@@ -13,19 +13,26 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\MapTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\NameMapValidator is a dedicated
  * validator for nameMap attribute.
  */
-class NameMapValidator extends ValidatorTools
+class NameMapValidator implements ValidatorInterface
 {
+
+    use MapTrait;
+
     /**
+     *
      * Validate a nameMap value
      *
-     * @param string  $value
-     * @param mixed   $container
+     * @param string $value
+     * @param mixed  $container
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function validate($value, $container): bool
     {

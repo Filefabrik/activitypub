@@ -29,7 +29,8 @@ class InboxValidator implements ValidatorInterface
      * Validate a inbox attribute value
      *
      * @param string|object $value
-     * @param mixed  $container
+     * @param mixed         $container
+     *
      * @todo Support indirect reference for followers attribute?
      */
     public function validate($value, $container): bool
@@ -55,11 +56,11 @@ class InboxValidator implements ValidatorInterface
     protected function validateObject($collection): bool
     {
         return Util::subclassOf(
-            $collection,
-            OrderedCollection::class
-        ) || Util::subclassOf(
-            $collection,
-            OrderedCollectionPage::class
-        );
+                $collection,
+                OrderedCollection::class,
+            ) || Util::subclassOf(
+                $collection,
+                OrderedCollectionPage::class,
+            );
     }
 }

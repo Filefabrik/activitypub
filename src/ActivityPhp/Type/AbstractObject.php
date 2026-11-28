@@ -177,24 +177,7 @@ abstract class AbstractObject
 
         // native properties
         foreach ($keys as $key) {
-            if ($this->$key instanceof self) {
-                $stack[$key] = $this->$key->toArray();
-            } elseif (!is_array($this->$key)) {
-                $stack[$key] = $this->$key;
-            } elseif (is_array($this->$key)) {
-                if (is_int(key($this->$key))) {
-                    $stack[$key] = array_map(
-                        static function ($value) {
-                            return $value instanceof self
-                                ? $value->toArray()
-                                : $value;
-                        },
-                        $this->$key,
-                    );
-                } else {
-                    $stack[$key] = $this->$key;
-                }
-            }
+            $this->iterateNativeProperties($stack, $key);
         }
 
         // _props
@@ -202,31 +185,13 @@ abstract class AbstractObject
             if (is_null($value)) {
                 continue;
             }
-
-            if ($value instanceof self) {
-                $stack[$key] = $value->toArray();
-            } elseif (!is_array($value)) {
-                $stack[$key] = $value;
-            } elseif (is_array($value)) {
-                if (is_int(key($value))) {
-                    $stack[$key] = array_map(
-                        static function ($value) {
-                            return $value instanceof self
-                                ? $value->toArray()
-                                : $value;
-                        },
-                        $value,
-                    );
-                } else {
-                    $stack[$key] = $value;
-                }
-            }
+            $this->iterateProps($stack, $key, $value);
         }
 
         return $stack;
     }
 
-    private function iterateNativeProperties(array $stack, $key): array
+    private function iterateNativeProperties(array &$stack, $key)
     {
         if ($this->$key instanceof self) {
             $stack[$key] = $this->$key->toArray();
@@ -246,10 +211,9 @@ abstract class AbstractObject
                 $stack[$key] = $this->$key;
             }
         }
-        return $stack;
     }
 
-    private function iterateProps(array $stack, $key, $value)
+    private function iterateProps(array &$stack, $key, $value)
     {
         if ($value instanceof self) {
             $stack[$key] = $value->toArray();
@@ -269,7 +233,6 @@ abstract class AbstractObject
                 $stack[$key] = $value;
             }
         }
-        return $stack;
     }
 
     /**

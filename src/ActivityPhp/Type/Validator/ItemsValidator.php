@@ -13,16 +13,20 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Core\Collection;
-use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
-use ActivityPhp\Type\Core\Link;
-use ActivityPhp\Type\Util;
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\ItemsTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\ItemsValidator is a dedicated
  * validator for items attribute.
  */
-final class ItemsValidator extends AbstractItemsValidator
+final class ItemsValidator implements ValidatorInterface
 {
+
+    use ItemsTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }

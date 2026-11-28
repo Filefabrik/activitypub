@@ -27,7 +27,7 @@ class FormerTypeValidator implements ValidatorInterface
      * Validate a formerType attribute value
      *
      * @param string|object|array $value
-     * @param object  $container
+     * @param object              $container
      */
     public function validate($value, $container): bool
     {

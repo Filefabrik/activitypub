@@ -15,19 +15,25 @@ namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\StringTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\PreferredUsernameValidator is a dedicated
  * validator for preferredUsername attribute.
  */
-class PreferredUsernameValidator extends ValidatorTools
+class PreferredUsernameValidator implements ValidatorInterface
 {
+
+    use StringTrait;
+
     /**
      * Validate preferredUsername value
      *
      * @param string $value
      * @param mixed  $container An Actor
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {
@@ -35,7 +41,7 @@ class PreferredUsernameValidator extends ValidatorTools
         Util::subclassOf($container, AbstractActor::class, true);
 
         return $this->validateString(
-            $value
+            $value,
         );
     }
 }

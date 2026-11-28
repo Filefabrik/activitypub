@@ -28,8 +28,8 @@ class HeightValidator implements ValidatorInterface
     /**
      * Validate height value
      *
-     * @param int    $value
-     * @param mixed  $container An object
+     * @param int   $value
+     * @param mixed $container An object
      */
     public function validate($value, $container): bool
     {

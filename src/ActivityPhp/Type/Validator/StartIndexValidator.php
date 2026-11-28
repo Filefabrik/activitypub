@@ -26,8 +26,8 @@ class StartIndexValidator implements ValidatorInterface
     /**
      * Validate startIndex value
      *
-     * @param int    $value
-     * @param mixed  $container An OrderedCollectionPage
+     * @param int   $value
+     * @param mixed $container An OrderedCollectionPage
      */
     public function validate($value, $container): bool
     {

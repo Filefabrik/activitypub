@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Validator\Support\TraitValidateTime;
+use ActivityPhp\Type\Validator\Traits\TimeTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -22,5 +22,10 @@ use ActivityPhp\Type\ValidatorInterface;
  */
 final class UpdatedValidator implements ValidatorInterface
 {
-    use TraitValidateTime;
+    use TimeTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }

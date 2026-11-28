@@ -13,9 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\FollowersTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\FollowingValidator is a dedicated
  * validator for followers attribute.
  */
-class FollowingValidator extends FollowersValidator
-{}
+final class FollowingValidator implements ValidatorInterface
+{
+    use FollowersTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
+}

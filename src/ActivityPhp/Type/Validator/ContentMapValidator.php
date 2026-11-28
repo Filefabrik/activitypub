@@ -13,19 +13,25 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\MapTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\ContentMapValidator is a dedicated
  * validator for contentMap attribute.
  */
-class ContentMapValidator extends ValidatorTools
+class ContentMapValidator implements ValidatorInterface
 {
+
+    use MapTrait;
+
     /**
      * Validate a contentMap value
      *
-     * @param string  $value
-     * @param mixed   $container
+     * @param string $value
+     * @param mixed  $container
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function validate($value, $container): bool
     {

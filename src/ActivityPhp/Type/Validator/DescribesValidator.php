@@ -29,6 +29,8 @@ final class DescribesValidator implements ValidatorInterface
      *
      * @param object $value
      * @param mixed  $container A Profile type
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {

@@ -26,8 +26,8 @@ class LatitudeValidator implements ValidatorInterface
     /**
      * Validate a latitude attribute value
      *
-     * @param mixed  $value
-     * @param mixed  $container An object
+     * @param mixed $value
+     * @param mixed $container An object
      */
     public function validate($value, $container): bool
     {

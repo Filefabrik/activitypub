@@ -27,7 +27,9 @@ class EndpointsValidator implements ValidatorInterface
      * Validate ENDPOINTS value
      *
      * @param string|array $value
-     * @param mixed  $container
+     * @param mixed        $container
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {
@@ -51,7 +53,6 @@ class EndpointsValidator implements ValidatorInterface
     protected function validateObject(array $item): bool
     {
         foreach ($item as $key => $value) {
-
             switch ($key) {
                 case 'proxyUrl':
                 case 'oauthAuthorizationEndpoint':
@@ -59,7 +60,7 @@ class EndpointsValidator implements ValidatorInterface
                 case 'provideClientKey':
                 case 'signClientKey':
                 case 'sharedInbox':
-                    if (! Util::validateUrl($value)) {
+                    if (!Util::validateUrl($value)) {
                         return false;
                     }
                     break;

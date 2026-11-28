@@ -26,8 +26,8 @@ class TotalItemsValidator implements ValidatorInterface
     /**
      * Validate totalItems value
      *
-     * @param int    $value
-     * @param mixed  $container A Collection
+     * @param int   $value
+     * @param mixed $container A Collection
      */
     public function validate($value, $container): bool
     {

@@ -13,26 +13,34 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\LinkOrNamedObjectTrait;
+use ActivityPhp\Type\Validator\Traits\ListOrObjectTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\AudienceValidator is a dedicated
  * validator for audience attribute.
  */
-class AudienceValidator extends ValidatorTools
+class AudienceValidator implements ValidatorInterface
 {
+
+    use ListOrObjectTrait;
+    use LinkOrNamedObjectTrait;
+
     /**
      * Validate an audience value
      *
-     * @param  string $value
-     * @param  mixed  $container An Object type
+     * @param string $value
+     * @param mixed  $container An Object type
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {
         return $this->validateListOrObject(
             $value,
             $container,
-            $this->getLinkOrNamedObjectValidator()
+            $this->getLinkOrNamedObjectValidator(),
         );
     }
 }

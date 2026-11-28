@@ -1,14 +1,11 @@
-<?php
+<?php declare(strict_types=1);
 
-declare(strict_types=1);
-
-namespace ActivityPhp\Type\Validator;
+namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
-use ActivityPhp\Type\ValidatorInterface;
 
-abstract class AbstractIconValidator implements ValidatorInterface
+trait IconTrait
 {
     /**
      * Validate icon item
@@ -21,7 +18,7 @@ abstract class AbstractIconValidator implements ValidatorInterface
      * @todo Implement size checks
      * @todo Support Image objects and Link objects
      */
-    public function validate($value, $container): bool
+    private function _validate($value, $container): bool
     {
         // Validate that container is a ObjectType
         Util::subclassOf($container, AbstractObjectType::class, true);

@@ -13,10 +13,20 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\ItemsTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\OrderedItemsValidator is a dedicated
  * validator for orderedItems attribute.
  */
-final class OrderedItemsValidator extends AbstractItemsValidator
+final class OrderedItemsValidator implements ValidatorInterface
 {
+
+    use ItemsTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }

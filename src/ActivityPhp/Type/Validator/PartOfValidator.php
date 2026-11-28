@@ -27,16 +27,19 @@ class PartOfValidator implements ValidatorInterface
     /**
      * Validate a partOf value
      *
-     * @param  string|array|object $value
-     * @param  object              $container
+     * @param string|array|object $value
+     * @param object              $container
      */
     public function validate($value, $container): bool
     {
         // Container is CollectionPage or OrderedCollectionPage type
         Util::subclassOf(
-            $container, [
-                CollectionPage::class, OrderedCollectionPage::class
-            ], true
+            $container,
+            [
+                CollectionPage::class,
+                OrderedCollectionPage::class,
+            ],
+            true,
         );
 
         // URL

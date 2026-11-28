@@ -25,8 +25,10 @@ class ContextValidator implements ValidatorInterface
     /**
      * Validate a context attribute value
      *
-     * @param string|array  $value
-     * @param object        $container
+     * @param string|array $value
+     * @param object       $container
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {

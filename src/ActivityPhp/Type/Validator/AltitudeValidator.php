@@ -24,15 +24,11 @@ class AltitudeValidator implements ValidatorInterface
     /**
      * Validate an ALTITUDE attribute value
      *
-     * @param mixed  $value
-     * @param mixed  $container An object
+     * @param mixed $value
+     * @param mixed $container An object
      */
     public function validate($value, $container): bool
     {
-        if (is_float($value) || is_int($value)) {
-            return true;
-        }
-
-        return false;
+        return is_float($value) || is_int($value);
     }
 }

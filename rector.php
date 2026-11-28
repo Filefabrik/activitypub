@@ -12,7 +12,6 @@ use Rector\ValueObject\PhpVersion;
 return static function (RectorConfig $rectorConfig) {
     $rectorConfig
         ->paths([
-
             __DIR__.'/src',
             __DIR__.'/tests',
         ])

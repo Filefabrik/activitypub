@@ -13,26 +13,35 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\CollectionActorsTrait;
+use ActivityPhp\Type\Validator\Traits\ListOrObjectTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\AttributedToValidator is a dedicated
  * validator for attributedTo attribute.
  */
-class AttributedToValidator extends ValidatorTools
+class AttributedToValidator implements ValidatorInterface
 {
+
+    use ListOrObjectTrait;
+    use CollectionActorsTrait;
+
     /**
      * Validate an attributedTo value
      *
-     * @param  string $value
-     * @param  mixed  $container An Object type
+     * @param string $value
+     * @param mixed  $container An Object type
+     *
+     * @return bool
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {
         return $this->validateListOrObject(
             $value,
             $container,
-            $this->getCollectionActorsValidator()
+            $this->getCollectionActorsValidator(),
         );
     }
 }

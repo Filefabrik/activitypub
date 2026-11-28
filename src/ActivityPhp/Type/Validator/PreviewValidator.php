@@ -29,6 +29,9 @@ final class PreviewValidator implements ValidatorInterface
      *
      * @param string|array|object $value
      * @param mixed               $container
+     *
+     * @return bool
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {

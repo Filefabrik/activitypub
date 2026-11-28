@@ -1,24 +1,27 @@
-<?php
+<?php declare(strict_types=1);
 
-declare(strict_types=1);
-
-namespace ActivityPhp\Type\Validator;
+namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
-use ActivityPhp\Type\ValidatorTools;
 
-abstract class AbstractItemsValidator extends ValidatorTools
+trait ItemsTrait
 {
+    use ObjectCollectionTrait;
+    use CollectionItemsTrait;
+
     /**
      * Validate items value
      *
      * @param string $value
      * @param mixed  $container A Collection type
+     *
+     * @return bool
+     * @throws \Exception
      */
-    public function validate($value, $container): bool
+    private function _validate($value, $container): bool
     {
         // Validate that container is a Collection
         Util::subclassOf(

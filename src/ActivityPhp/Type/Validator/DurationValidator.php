@@ -28,6 +28,8 @@ final class DurationValidator implements ValidatorInterface
      *
      * @param string $value
      * @param mixed  $container
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {

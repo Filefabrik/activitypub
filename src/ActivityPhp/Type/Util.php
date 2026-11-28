@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
+use ActivityPhp\Exceptions\ArchitectureException;
 use ActivityPhp\Type;
 use ActivityPhp\Utils\JsonDecode;
 use DateInterval;
@@ -46,9 +47,9 @@ abstract class Util
      *
      * @param array $item
      *
-     * @throws Exception
      * @return array|AbstractObject An ActivityStreams
      * type or given array if type key is not defined.
+     * @throws Exception
      */
     public static function arrayToType(array $item): AbstractObject|array
     {
@@ -166,8 +167,8 @@ abstract class Util
      * @param bool   $strict  If true throws an \Exception,
      *                        otherwise returns false
      *
-     * @throws Exception if a property is not set
      * @return bool
+     * @throws Exception if a property is not set
      */
     public static function hasProperties(
         object $item,
@@ -236,8 +237,8 @@ abstract class Util
      *
      * @param object $item
      *
-     * @throws \Exception
      * @return bool
+     * @throws \Exception
      */
     public static function isLinkOrUrlObject(object $item): bool
     {
@@ -336,8 +337,8 @@ abstract class Util
      * @param array|string $classes
      * @param bool         $strict If true, throws an exception
      *
-     * @throws Exception
      * @return bool
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public static function subclassOf(object $container, array|string $classes, bool $strict = false): bool
     {
@@ -355,7 +356,7 @@ abstract class Util
         }
 
         if ($strict) {
-            throw new Exception(
+            throw new ArchitectureException(
                 sprintf(
                     'Class "%s" MUST be a subclass of "%s"',
                     get_class($container),
@@ -369,11 +370,11 @@ abstract class Util
 
     private static function implementsCheck($container, $class)
     {
-        if(class_exists($class) && $impl = class_implements($class)){
+        if (class_exists($class) && $impl = class_implements($class)) {
             return $impl && in_array($container, $impl);
         }
 
-       return false;
+        return false;
     }
 
     /**

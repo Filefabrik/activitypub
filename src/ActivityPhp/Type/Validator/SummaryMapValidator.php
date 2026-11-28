@@ -13,19 +13,25 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\MapTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\SummaryMapValidator is a dedicated
  * validator for summaryMap attribute.
  */
-class SummaryMapValidator extends ValidatorTools
+class SummaryMapValidator implements ValidatorInterface
 {
+
+    use MapTrait;
+
     /**
      * Validate a summaryMap attribute value
      *
-     * @param string  $value
-     * @param mixed   $container An Object type
+     * @param string $value
+     * @param mixed  $container An Object type
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function validate($value, $container): bool
     {

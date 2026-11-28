@@ -13,10 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\OriginTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\OriginValidator is a dedicated
  * validator for origin attribute.
  */
-final class OriginValidator extends AbstractOriginValidator
+final class OriginValidator implements ValidatorInterface
 {
+    use OriginTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }

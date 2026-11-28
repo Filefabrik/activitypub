@@ -13,9 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\FollowersTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\LikedValidator is a dedicated
  * validator for liked attribute.
  */
-class LikedValidator extends FollowersValidator
-{}
+class LikedValidator implements ValidatorInterface
+{
+    use FollowersTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
+}

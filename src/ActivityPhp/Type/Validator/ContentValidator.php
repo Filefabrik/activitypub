@@ -24,16 +24,12 @@ class ContentValidator implements ValidatorInterface
     /**
      * Validate a content attribute value
      *
-     * @param string|null  $value
-     * @param mixed        $container
+     * @param string|null $value
+     * @param mixed       $container
      */
     public function validate($value, $container): bool
     {
         // Must be a string or null
-        if (null === $value || is_string($value)) {
-            return true;
-        }
-
-        return false;
+        return null === $value || is_string($value);
     }
 }

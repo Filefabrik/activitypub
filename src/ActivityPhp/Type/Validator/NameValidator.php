@@ -26,7 +26,7 @@ class NameValidator implements ValidatorInterface
      * Validate a name attribute value
      *
      * @param string|null $value
-     * @param mixed $container
+     * @param mixed       $container
      */
     public function validate($value, $container): bool
     {

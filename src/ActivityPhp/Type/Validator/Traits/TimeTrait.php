@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace ActivityPhp\Type\Validator\Support;
+namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
 use Exception;
 
-trait TraitValidateTime
+trait TimeTrait
 {
     /**
      * Validate an ENDTIME attribute value
@@ -18,7 +18,7 @@ trait TraitValidateTime
      *
      * @throws Exception
      */
-    public function validate($value, $container): bool
+    private function _validate($value, $container): bool
     {
         // Validate that container has an ObjectType type
         Util::subclassOf($container, AbstractObjectType::class, true);

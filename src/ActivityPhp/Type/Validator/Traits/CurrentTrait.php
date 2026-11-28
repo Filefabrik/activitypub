@@ -1,16 +1,13 @@
-<?php
+<?php declare(strict_types=1);
 
-declare(strict_types=1);
-
-namespace ActivityPhp\Type\Validator;
+namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\Contracts\CollectionInterface;
 use ActivityPhp\Type\Util;
-use ActivityPhp\Type\ValidatorInterface;
 use Exception;
 
-abstract class AbstractCurrentValidator implements ValidatorInterface
+trait CurrentTrait
 {
     /**
      * Validate a current attribute value
@@ -20,7 +17,7 @@ abstract class AbstractCurrentValidator implements ValidatorInterface
      *
      * @throws Exception
      */
-    public function validate($value, $container): bool
+    private function _validate($value, $container): bool
     {
         // Container must be a Collection
         Util::subclassOf($container, [Collection::class, CollectionInterface::class], true);

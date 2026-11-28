@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Core;
 
 use ActivityPhp\Server\Actor;
+use ActivityPhp\Type\Extended\AbstractActor;
 
 /**
  * \ActivityPhp\Type\Core\AbstractActivity implements only common
@@ -38,7 +39,7 @@ abstract class AbstractActivity extends AbstractObjectType
      *
      * @var string| \ActivityPhp\Type\Extended\AbstractActor    | array<Actor>| array<Link>  | Link
      */
-    protected Link|string|array|null|\ActivityPhp\Type\Extended\AbstractActor $actor = null;
+    protected Link|string|array|null|AbstractActor $actor = null;
 
     /**
      * The indirect object, or target, of the activity.

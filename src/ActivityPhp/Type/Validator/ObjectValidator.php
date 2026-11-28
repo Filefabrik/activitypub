@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\AbstractActivityAbstract;
+use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Extended\Object\Relationship;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;

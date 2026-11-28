@@ -1,38 +1,28 @@
-<?php
+<?php declare(strict_types=1);
 
-declare(strict_types=1);
+namespace ActivityPhp\Type\Validator\Traits;
 
-namespace ActivityPhp\Type\Validator;
-
-use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
 use ActivityPhp\Type\Util;
-use ActivityPhp\Type\ValidatorInterface;
 
-abstract class AbstractInReplyToValidator implements ValidatorInterface
+trait OriginTrait
 {
     /**
-     * Validate inReplyTo value
+     * Validate an origin value
      *
      * @param string|array|object $value
      * @param object              $container
      *
      * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
      */
-    public function validate($value, $container): bool
+    private function _validate($value, $container): bool
     {
-        // Container is an ObjectType
+        // Container is an Activity
         Util::subclassOf(
             $container,
-            AbstractObjectType::class,
+            [AbstractActivityAbstract::class],
             true,
         );
-
-        // null
-        if (is_null($value)) {
-            return true;
-        }
 
         // URL
         if (is_string($value)) {

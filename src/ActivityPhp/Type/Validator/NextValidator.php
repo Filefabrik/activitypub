@@ -27,8 +27,8 @@ class NextValidator implements ValidatorInterface
     /**
      * Validate a next value
      *
-     * @param  string|array|object $value
-     * @param  object              $container
+     * @param string|array|object $value
+     * @param object              $container
      */
     public function validate($value, $container): bool
     {
@@ -36,7 +36,7 @@ class NextValidator implements ValidatorInterface
         Util::subclassOf(
             $container,
             [CollectionPage::class, OrderedCollectionPage::class],
-            true
+            true,
         );
 
         // URL

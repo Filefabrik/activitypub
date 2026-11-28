@@ -13,26 +13,34 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\ValidatorTools;
+use ActivityPhp\Type\Validator\Traits\LinkOrUrlObjectTrait;
+use ActivityPhp\Type\Validator\Traits\ListOrObjectTrait;
+use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\BccValidator is a dedicated
  * validator for bcc attribute.
  */
-class BccValidator extends ValidatorTools
+final class BccValidator implements ValidatorInterface
 {
+
+    use ListOrObjectTrait;
+    use LinkOrUrlObjectTrait;
+
     /**
      * Validate a bcc value
      *
-     * @param  string $value
-     * @param  mixed  $container An Object type
+     * @param string $value
+     * @param mixed  $container An Object type
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {
         return $this->validateListOrObject(
             $value,
             $container,
-            $this->getLinkOrUrlObjectValidator()
+            $this->getLinkOrUrlObjectValidator(),
         );
     }
 }

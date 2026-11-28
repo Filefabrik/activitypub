@@ -13,10 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\InReplyToTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\LocationValidator is a dedicated
  * validator for location attribute.
  */
-final class LocationValidator extends AbstractInReplyToValidator
+final class LocationValidator implements ValidatorInterface
 {
+    use InReplyToTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }

@@ -28,8 +28,10 @@ class ActorValidator implements ValidatorInterface
     /**
      * Validate an ACTOR attribute value
      *
-     * @param mixed  $value
-     * @param mixed  $container An object
+     * @param mixed $value
+     * @param mixed $container An object
+     *
+     * @throws \Exception
      */
     public function validate($value, $container): bool
     {
@@ -48,7 +50,7 @@ class ActorValidator implements ValidatorInterface
         }
 
         // Must be an object
-        if (! is_object($value)) {
+        if (!is_object($value)) {
             return false;
         }
 
@@ -57,33 +59,12 @@ class ActorValidator implements ValidatorInterface
     }
 
     /**
-     * Validate an Actor object type
-     *
-     * @param object|array $item
-     */
-    protected function validateObject($item): bool
-    {
-        if (is_array($item)) {
-            $item = Util::arrayToType($item);
-        }
-
-        Util::subclassOf(
-            $item, [
-                AbstractActor::class,
-                Link::class,
-                Collection::class
-            ],
-            true
-        );
-
-        return true;
-    }
-
-    /**
      * Validate a list of object
      * Collection can contain:
      * - Indirect URL
      * - An actor object
+     *
+     * @throws \Exception
      */
     protected function validateObjectCollection(array $collection): bool
     {
@@ -102,5 +83,31 @@ class ActorValidator implements ValidatorInterface
         }
 
         return count($collection) > 0;
+    }
+
+    /**
+     * Validate an Actor object type
+     *
+     * @param object|array $item
+     *
+     * @throws \Exception
+     */
+    protected function validateObject($item): bool
+    {
+        if (is_array($item)) {
+            $item = Util::arrayToType($item);
+        }
+
+        Util::subclassOf(
+            $item,
+            [
+                AbstractActor::class,
+                Link::class,
+                Collection::class,
+            ],
+            true,
+        );
+
+        return true;
     }
 }

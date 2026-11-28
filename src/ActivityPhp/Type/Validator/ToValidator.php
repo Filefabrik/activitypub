@@ -13,9 +13,20 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\BtoTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\ToValidator is a dedicated
  * validator for to attribute.
  */
-class ToValidator extends BtoValidator
-{}
+final class ToValidator implements ValidatorInterface
+{
+
+    use BtoTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
+}

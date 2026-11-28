@@ -26,8 +26,8 @@ class LongitudeValidator implements ValidatorInterface
     /**
      * Validate a longitude value
      *
-     * @param mixed  $value
-     * @param mixed  $container An object
+     * @param mixed $value
+     * @param mixed $container An object
      */
     public function validate($value, $container): bool
     {

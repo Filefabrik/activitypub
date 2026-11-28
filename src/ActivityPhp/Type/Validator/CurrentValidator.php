@@ -13,10 +13,19 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\CurrentTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\CurrentValidator is a dedicated
  * validator for current attribute.
  */
-final class CurrentValidator extends AbstractCurrentValidator
+final class CurrentValidator implements ValidatorInterface
 {
+    use CurrentTrait;
+
+    public function validate($value, $container): bool
+    {
+        return $this->_validate($value, $container);
+    }
 }
