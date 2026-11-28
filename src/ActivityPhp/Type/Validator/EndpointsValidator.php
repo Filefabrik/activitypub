@@ -42,9 +42,7 @@ class EndpointsValidator implements ValidatorInterface
         }
 
         // A map
-        return is_array($value)
-            ? $this->validateObject($value)
-            : false;
+        return is_array($value) && $this->validateObject($value);
     }
 
     /**

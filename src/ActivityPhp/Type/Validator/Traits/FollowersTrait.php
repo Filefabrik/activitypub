@@ -38,7 +38,6 @@ trait FollowersTrait
      *
      * @param object $collection
      *
-     * @return bool
      * @throws \Exception
      */
     protected function validateObject($collection): bool

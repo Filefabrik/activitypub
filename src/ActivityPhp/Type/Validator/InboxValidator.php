@@ -43,9 +43,7 @@ class InboxValidator implements ValidatorInterface
         }
 
         // An OrderedCollection
-        return is_object($value)
-            ? $this->validateObject($value)
-            : false;
+        return is_object($value) && $this->validateObject($value);
     }
 
     /**

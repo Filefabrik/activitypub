@@ -9,10 +9,7 @@ trait ObjectCollectionTrait
     /**
      * Validate a list of Collection
      *
-     * @param array    $collection
      * @param callable $callback A dedicated validator
-     *
-     * @return bool
      */
     private function validateObjectCollection(array $collection, callable $callback): bool
     {

@@ -18,7 +18,6 @@ trait ItemsTrait
      * @param string $value
      * @param mixed  $container A Collection type
      *
-     * @return bool
      * @throws \Exception
      */
     private function _validate($value, $container): bool

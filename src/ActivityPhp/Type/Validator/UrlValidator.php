@@ -40,7 +40,7 @@ final class UrlValidator implements ValidatorInterface
 
         // Must be a valid URL
         if (is_array($value) && is_int(key($value))) {
-            return array_all($value, fn ($item) => $this->validateUrlOrLink($item));
+            return array_all($value, fn ($item): bool => $this->validateUrlOrLink($item));
         }
 
         return $this->validateUrlOrLink($value);
@@ -48,12 +48,8 @@ final class UrlValidator implements ValidatorInterface
 
     /**
      * Validate that a value is a Link or an URL
-     *
-     * @param string|Link|array $value
-     *
-     * @return bool
      */
-    protected function validateUrlOrLink(string|Link|array $value): bool
+    private function validateUrlOrLink(string|Link|array $value): bool
     {
         return Util::validateUrl($value)
             || Util::validateLink($value)

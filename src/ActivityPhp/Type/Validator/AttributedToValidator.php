@@ -33,7 +33,6 @@ class AttributedToValidator implements ValidatorInterface
      * @param string $value
      * @param mixed  $container An Object type
      *
-     * @return bool
      * @throws \Exception
      */
     public function validate($value, $container): bool

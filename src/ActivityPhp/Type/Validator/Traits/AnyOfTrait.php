@@ -16,7 +16,6 @@ trait AnyOfTrait
      * @param mixed $value
      * @param mixed $container An object
      *
-     * @return bool
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @todo Choices can contain Indirect references.
      *       This validation should validate this kind of usage.

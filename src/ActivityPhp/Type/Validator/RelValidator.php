@@ -39,7 +39,7 @@ class RelValidator implements ValidatorInterface
 
         // Must be a valid Rel
         if (is_array($value)) {
-            return array_all($value, fn ($item, $key) => is_int($key) && Util::validateRel($item));
+            return array_all($value, fn ($item, $key): bool => is_int($key) && Util::validateRel($item));
         }
 
         return Util::validateRel($value);

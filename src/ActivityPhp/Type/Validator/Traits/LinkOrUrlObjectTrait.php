@@ -26,12 +26,7 @@ trait LinkOrUrlObjectTrait
             ) {
                 return true;
             }
-
-            if (Util::validateUrl($item)) {
-                return true;
-            }
-
-            return false;
+            return Util::validateUrl($item);
         };
     }
 }
