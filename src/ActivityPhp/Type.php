@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace ActivityPhp;
 
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Dialect;
 use ActivityPhp\Type\TypeResolver;
 use ActivityPhp\Type\Validator;
-use Exception;
 
 /**
  * \ActivityPhp\Type is a Factory for ActivityStreams 2.0 types.
@@ -34,17 +34,18 @@ abstract class Type
     /**
      * Create an activitystream type from a JSON string
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \JsonException
      */
     public static function fromJson(string $json): AbstractObject
     {
-        $data = json_decode($json, true);
+        $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
 
-        if (json_last_error() === JSON_ERROR_NONE && is_array($data)) {
+        if (JSON_ERROR_NONE === json_last_error()) {
             return self::create($data);
         }
 
-        throw new Exception(
+        throw new ValueExceptionActivityPub(
             sprintf(
                 "An error occurred during the JSON decoding.\n '%s'",
                 $json,
@@ -65,7 +66,7 @@ abstract class Type
      * @param string|array<string,mixed> $type
      * @param array<string,mixed>        $attributes
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function create(string|array $type, array $attributes = []): AbstractObject
     {
@@ -73,17 +74,15 @@ abstract class Type
             if ($type['type'] ?? null) {
                 $attributes = $type;
             } else {
-                throw new Exception("Type parameter must have a 'type' key");
+                throw new ValueExceptionActivityPub("Type parameter must have a 'type' key");
             }
         }
         $useType = is_array($type) ? $type['type'] : $type;
         try {
             $class = TypeResolver::getClass($useType);
-        } catch (Exception $exception) {
-            $message = json_encode($attributes, JSON_PRETTY_PRINT);
-            throw new Exception(sprintf("%s\n%s", $exception->getMessage(), $message));
+        } catch (ValueExceptionActivityPub $exception) {
+            throw ValueExceptionActivityPub::jsonMessage($attributes, $exception);
         }
-
         if (is_string($class)) {
             $class = new $class();
         }
@@ -120,7 +119,7 @@ abstract class Type
      * @param string $name  An attribute name to validate.
      * @param string $class A validator class name
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function addValidator(string $name, string $class): void
     {
@@ -134,7 +133,7 @@ abstract class Type
      * @param string $name  A short name.
      * @param string $class Fully qualified class name
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function add(string $name, string $class): void
     {

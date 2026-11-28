@@ -35,10 +35,10 @@ final class EnsureTest
         require_once dirname(__DIR__).'/ActivityPhp/MyCustomOntology.php';
         require_once dirname(__DIR__).'/ActivityPhp/MyCustomType.php';
         require_once dirname(__DIR__).'/ActivityPhp/MyCustomValidator.php';
-        self::startServers();
+        self::startServers($silent);
     }
 
-    private static function startServers(bool $silent = false)
+    private static function startServers(bool $silent = false): void
     {
         if (!str_starts_with(php_uname(), 'Windows')) {
             $webservers = [

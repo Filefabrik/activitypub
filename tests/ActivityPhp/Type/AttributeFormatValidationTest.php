@@ -49,15 +49,15 @@ final class AttributeFormatValidationTest extends InternalTestCase
      */
     public static function getValidAttributesScenarios(): array
     {
-        $link  = Type::create([
+         Type::create([
             'type' => 'Link',
             'href' => 'https://example.com/my-href',
         ]);
-        $note  = Type::create([
+         Type::create([
             'type' => 'Note',
             'name' => "It's a note",
         ]);
-        $place = Type::create([
+         Type::create([
             'type'      => 'Place',
             'name'      => 'Over the Arabian Sea, east of Socotra Island Nature Sanctuary',
             'longitude' => 12.34,
@@ -2434,6 +2434,8 @@ final class AttributeFormatValidationTest extends InternalTestCase
     /**
      * Validator validate() method MUST receive an object as third
      * parameter
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testValidatorValidateContainer(): void
     {
@@ -2445,6 +2447,8 @@ final class AttributeFormatValidationTest extends InternalTestCase
     /**
      * Validator add method MUST receive an object that implements
      * \ActivityPhp\Type\ValidatorInterface interface
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testValidatorAddNotValidCustomValidator(): void
     {

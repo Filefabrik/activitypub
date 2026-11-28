@@ -12,8 +12,8 @@ declare (strict_types=1);
 
 namespace ActivityPhp\Type;
 
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type\Core\ObjectType;
-use Exception;
 
 /**
  * \ActivityPhp\Type\TypeResolver is an abstract class for
@@ -127,12 +127,12 @@ abstract class TypeResolver
      * @param string $name  A short name.
      * @param string $class Fully qualified class name.
      *
-     * @throws \Exception if class does not exist
+     * @throws ValueExceptionActivityPub if class does not exist
      */
     public static function addCustomType(string $name, string $class): void
     {
         if (!class_exists($class)) {
-            throw new Exception(
+            throw new ValueExceptionActivityPub(
                 sprintf(
                     'Class "%s" is not defined',
                     $class,
@@ -148,15 +148,14 @@ abstract class TypeResolver
      *
      * @param string $type
      *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub if a namespace was not found.
      * @return string|ObjectType Related namespace
-     * @throw  \Exception if a namespace was not found.
-     * @throws Exception
      */
     public static function getClass(string $type): ObjectType|string
     {
         $ns = __NAMESPACE__;
 
-        if ($type == 'Object') {
+        if ('Object' === $type) {
             $type .= 'Type';
         }
 
@@ -167,7 +166,7 @@ abstract class TypeResolver
                 $class->type = $type;
 
                 return $class;
-                // Custom classes by facades
+            // Custom classes by facades
             case isset(self::$customTypes[$type]):
                 return self::$customTypes[$type];
             case in_array($type, self::$coreTypes):
@@ -183,8 +182,8 @@ abstract class TypeResolver
                 $ns .= '\Extended\Object';
                 break;
             default:
-                if (TypeConfiguration::get('undefined_properties') == 'strict') {
-                    throw new Exception(
+                if ('strict' === TypeConfiguration::get('undefined_properties')) {
+                    throw new ValueExceptionActivityPub(
                         sprintf("Undefined scope for type '%s'", $type),
                     );
                 }
@@ -218,14 +217,11 @@ abstract class TypeResolver
             return false;
         }
 
-        switch (strtolower($poolname)) {
-            case 'all':
-                return self::exists($item->type);
-            case 'actor':
-                return in_array($item->type, self::$actorTypes);
-        }
-
-        return false;
+        return match (strtolower($poolname)) {
+            'all'   => self::exists($item->type),
+            'actor' => in_array($item->type, self::$actorTypes),
+            default => false,
+        };
     }
 
     /**
@@ -246,6 +242,7 @@ abstract class TypeResolver
                 self::$objectTypes,
                 self::$dialectTypes,
             ),
+            true,
         );
     }
 
@@ -270,7 +267,7 @@ abstract class TypeResolver
     {
         if (self::exists($name)) {
             foreach (self::$dialectTypes as $key => $value) {
-                if ($name == $value) {
+                if ($name === $value) {
                     array_splice(self::$dialectTypes, $key, 1);
 
                     return;

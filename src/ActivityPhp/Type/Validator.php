@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
-use Exception;
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 
 /**
  * \ActivityPhp\Type\Validator is an abstract class for
@@ -38,17 +38,17 @@ abstract class Validator
      * @param mixed  $value
      * @param mixed  $container An object
      *
+     * @throws ValueExceptionActivityPub if $container is not an object
      * @return bool
-     * @throws Exception if $container is not an object
      */
     public static function validate(string $name, mixed $value, mixed $container): bool
     {
         if (!is_object($container)) {
-            throw new Exception('Given container is not an object');
+            throw new ValueExceptionActivityPub('Given container is not an object');
         }
 
         // Perform validation
-        if ((self::$validators[$name] ?? null )&& TypeConfiguration::isStrict()) {
+        if ((self::$validators[$name] ?? null) && TypeConfiguration::isStrict()) {
             return self::$validators[$name]->validate($value, $container);
         }
 
@@ -69,18 +69,18 @@ abstract class Validator
      * Add a new validator in the pool.
      * It checks that it implements Validator\Interface
      *
-     * @param string        $name  An attribute name to validate.
-     * @param string|object $class A validator class name
+     * @param string              $name  An attribute name to validate.
+     * @param string|object|mixed $class A validator class name
      *
-     * @throws \Exception if validator class does not implement
+     * @throws ValueExceptionActivityPub if validator class does not implement
      * \ActivityPhp\Type\Helper\ValidatorInterface
      */
-    public static function add(string $name, $class): void
+    public static function add(string $name, mixed $class): void
     {
         $validator = new $class();
 
         if (!($validator instanceof ValidatorInterface)) {
-            throw new Exception(
+            throw new ValueExceptionActivityPub(
                 sprintf(
                     'Validator "%s" MUST implement "%s" interface',
                     get_class($validator),

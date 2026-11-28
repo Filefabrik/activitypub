@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server\Actor;
 
+use ActivityPhp\Exceptions\ActorExceptionActivityPub;
 use ActivityPhp\Server;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
@@ -20,6 +21,8 @@ use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Utils\JsonDecode;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
+
+;
 
 /**
  * \ActivityPhp\Server\ActorFactory provides a factory for server-side
@@ -60,7 +63,7 @@ abstract class ActorFactory
                 continue;
             }
 
-            throw new Exception(
+            throw new ActorExceptionActivityPub(
                 sprintf('Actor MUST have a "%s" property.', $property),
             );
         }
@@ -111,7 +114,7 @@ abstract class ActorFactory
         );
 
         if (!preg_match("#{$pattern}#", $url, $matches)) {
-            throw new Exception(
+            throw new ActorExceptionActivityPub(
                 sprintf(
                     'Failed to extract username from URL "%s", pattern="%s"',
                     $url,

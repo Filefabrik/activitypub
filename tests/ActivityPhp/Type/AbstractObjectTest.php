@@ -61,6 +61,8 @@ final class AbstractObjectTest extends InternalTestCase
 
     /**
      * Getting a non defined should throw an exception
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testGetEmptyProperty(): void
     {
@@ -72,6 +74,8 @@ final class AbstractObjectTest extends InternalTestCase
 
     /**
      * Setting without argument should throw an exception
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testSetWithNoArgument(): void
     {
@@ -83,6 +87,8 @@ final class AbstractObjectTest extends InternalTestCase
 
     /**
      * Call an undefined method
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testCallUndefinedMethod(): void
     {
@@ -245,6 +251,8 @@ final class AbstractObjectTest extends InternalTestCase
 
     /**
      * Tests has() method throws an Exception with $strict=true
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testHasStrictCheck(): void
     {

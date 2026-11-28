@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type;
 use ActivityPhp\Type\TypeConfiguration as Config;
-use Exception;
 
 /**
  * \ActivityPhp\Type\ObjectAbstract is an abstract class for all
@@ -33,7 +33,11 @@ abstract class AbstractObject
     private array $_props = [];
 
     /**
-     * @throws \Exception
+     * @param string $property
+     * @param bool   $strict
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @return bool
      */
     public function hasNotNull(string $property, bool $strict = true): bool
     {
@@ -43,7 +47,7 @@ abstract class AbstractObject
     /**
      * Checks that property exists
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function has(string $name, bool $strict = false): bool
     {
@@ -66,7 +70,7 @@ abstract class AbstractObject
             ;
             sort($allowed);
 
-            throw new Exception(
+            throw new ValueExceptionActivityPub(
                 sprintf(
                     'Property "%s" is not defined. Type="%s", '.
                     'Class="%s"'.PHP_EOL.'Allowed properties: %s',
@@ -108,7 +112,7 @@ abstract class AbstractObject
      *
      * @param string $name
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return mixed
      */
     public function get(string $name): mixed
@@ -129,12 +133,12 @@ abstract class AbstractObject
      *
      * @param string $property
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return bool if not null returns true
      */
     public function notNull(string $property): bool
     {
-        return !is_null($this->get($property));
+        return null !== $this->get($property);
     }
 
     /**
@@ -163,7 +167,7 @@ abstract class AbstractObject
             array_filter(
                 get_object_vars($this),
                 static function ($value, $key): bool {
-                    return !is_null($value) && $key !== '_props';
+                    return null !== $value && '_props' !== $key;
                 },
                 ARRAY_FILTER_USE_BOTH,
             ),
@@ -222,6 +226,52 @@ abstract class AbstractObject
         return $stack;
     }
 
+    private function iterateNativeProperties(array $stack, $key): array
+    {
+        if ($this->$key instanceof self) {
+            $stack[$key] = $this->$key->toArray();
+        } elseif (!is_array($this->$key)) {
+            $stack[$key] = $this->$key;
+        } elseif (is_array($this->$key)) {
+            if (is_int(key($this->$key))) {
+                $stack[$key] = array_map(
+                    static function ($value) {
+                        return $value instanceof self
+                            ? $value->toArray()
+                            : $value;
+                    },
+                    $this->$key,
+                );
+            } else {
+                $stack[$key] = $this->$key;
+            }
+        }
+        return $stack;
+    }
+
+    private function iterateProps(array $stack, $key, $value)
+    {
+        if ($value instanceof self) {
+            $stack[$key] = $value->toArray();
+        } elseif (!is_array($value)) {
+            $stack[$key] = $value;
+        } elseif (is_array($value)) {
+            if (is_int(key($value))) {
+                $stack[$key] = array_map(
+                    static function ($value) {
+                        return $value instanceof self
+                            ? $value->toArray()
+                            : $value;
+                    },
+                    $value,
+                );
+            } else {
+                $stack[$key] = $value;
+            }
+        }
+        return $stack;
+    }
+
     /**
      * Remove some parameters if not need
      *
@@ -244,7 +294,7 @@ abstract class AbstractObject
     /**
      * Get a copy of current object and return a new instance
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return self A new instance of this object
      */
     public function copy(): self
@@ -261,7 +311,7 @@ abstract class AbstractObject
      * @param string $property
      * @param mixed  $default
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function extend(string $property, mixed $default = null): void
     {
@@ -285,7 +335,8 @@ abstract class AbstractObject
     /**
      * Magical getter method
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return mixed
      */
     public function __get(string $name)
@@ -299,7 +350,8 @@ abstract class AbstractObject
      * @param string $name
      * @param mixed  $value
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function __set(string $name, mixed $value): void
     {
@@ -313,19 +365,19 @@ abstract class AbstractObject
      * @param string $name
      * @param mixed  $value
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return $this
      */
     public function set(string $name, mixed $value): static
     {
-        if ($name !== '@context' && Config::get('undefined_properties') === 'strict') {
+        if ('@context' !== $name && 'strict' === Config::get('undefined_properties')) {
             $this->has($name, true);
         }
 
         // Validate given value
         if (!Validator::validate($name, $value, $this)) {
             $message = "Rejected value. Type='%s', Property='%s', value='%s'";
-            throw new Exception(
+            throw new ValueExceptionActivityPub(
                 sprintf(
                     $message,
                     static::class,
@@ -337,13 +389,13 @@ abstract class AbstractObject
         }
 
         // @context has a special role
-        if ($name === '@context') {
+        if ('@context' === $name) {
             $this->_props[$name] = $value;
             // All modes and property defined
         } elseif ($this->has($name)) {
             $this->_props[$name] = $this->transform($value);
             // Undefined property but we are in 'include' mode
-        } elseif (Config::get('undefined_properties') === 'include') {
+        } elseif ('include' === Config::get('undefined_properties')) {
             $this->_props[$name] = $this->transform($value);
         }
 
@@ -355,7 +407,7 @@ abstract class AbstractObject
      *
      * @param mixed $value
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return mixed
      */
     private function transform(mixed $value): mixed
@@ -374,19 +426,20 @@ abstract class AbstractObject
                     $value,
                 );
                 // Empty array, array that should not be cast as ActivityStreams types
-            } else {
-                return $value;
             }
-        } else {
-            // Scalars
+
             return $value;
         }
+
+        // Scalars
+        return $value;
     }
 
     /**
      * Overloading methods
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return mixed
      */
     public function __call(string $name, ?array $arguments = [])
@@ -404,17 +457,16 @@ abstract class AbstractObject
                 $attr = lcfirst(substr($name, 3));
 
                 return $this->set($attr, $arguments[0]);
-            } else {
-                throw new Exception(
-                    sprintf(
-                        'Expected exactly one argument for method "%s()"',
-                        $name,
-                    ),
-                );
             }
+            throw new ValueExceptionActivityPub(
+                sprintf(
+                    'Expected exactly one argument for method "%s()"',
+                    $name,
+                ),
+            );
         }
 
-        throw new Exception(
+        throw new ValueExceptionActivityPub(
             sprintf(
                 'Method "%s" is not defined',
                 $name,
