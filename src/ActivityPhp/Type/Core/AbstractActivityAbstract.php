@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Type\Definitions\ActivityExtend;
+
 /**
  * \ActivityPhp\Type\Core\Activity is an implementation of one of the
  * Activity Streams Core Types.
@@ -25,11 +27,7 @@ namespace ActivityPhp\Type\Core;
  */
 abstract class AbstractActivityAbstract extends AbstractActivity
 {
-    /**
-     * @var string
-     */
-    protected string $type = 'Activity';
-
+    protected static string $definition = ActivityExtend::class;
     /**
      * Describes the direct object of the activity.
      * For instance, in the activity "John added a movie to his
@@ -40,4 +38,6 @@ abstract class AbstractActivityAbstract extends AbstractActivity
      * @var string |AbstractObjectType|Link |null
      */
     protected Link|string|null|AbstractObjectType $object = null;
+
+
 }

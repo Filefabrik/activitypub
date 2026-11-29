@@ -31,11 +31,14 @@ use function array_key_exists;
  */
 abstract class AbstractObject implements APObjectInterface
 {
+
     /**
      * Keep all properties values that have been set
      *
      */
     private array $_props = [];
+
+
 
     /** @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */

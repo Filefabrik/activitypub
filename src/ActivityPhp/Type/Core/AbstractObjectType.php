@@ -15,6 +15,7 @@ namespace ActivityPhp\Type\Core;
 
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type\AbstractObject;
+use ActivityPhp\Type\Definitions\LoaderTrait;
 use ActivityPhp\Type\Extended\Object\Image;
 
 /**
@@ -28,18 +29,17 @@ use ActivityPhp\Type\Extended\Object\Image;
  */
 abstract class AbstractObjectType extends AbstractObject
 {
+    protected static string $definition = \ActivityPhp\Type\Definitions\ObjectType::class;
+
+    use LoaderTrait;
+
     /**
      * The object's unique global identifier
      *
      * @see https://www.w3.org/TR/activitypub/#obj-id
      *
-     * @var null|string
      */
-    protected null|string $id = null;
-
-    /**
-     * @var string
-     */
+    protected null|string     $id = null;
     abstract protected string $type {
         get;
         /**
@@ -47,7 +47,6 @@ abstract class AbstractObjectType extends AbstractObject
          */
         set => '' !== $value ? $this->type = $value : throw new ValueExceptionActivityPub('Type can not be empty.');
     }
-
     /**
      * A resource attached or related to an object that potentially
      * requires special handling.
@@ -59,7 +58,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|AbstractObjectType|Link|array<AbstractObjectType> |array<Link>  |null
      */
     protected Link|string|array|null|AbstractObjectType $attachment = null;
-
     /**
      * One or more entities to which this object is attributed.
      * The attributed entities might not be Actors. For instance, an
@@ -70,7 +68,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|AbstractObjectType|Link|array<AbstractObjectType>|array<Link>|null
      */
     protected Link|string|array|null|AbstractObjectType $attributedTo = null;
-
     /**
      * One or more entities that represent the total population of
      * entities for which the object can be considered to be relevant.
@@ -80,7 +77,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string |AbstractObjectType|Link|array<AbstractObjectType>|array<Link> |null
      */
     protected Link|string|array|null|AbstractObjectType $audience = null;
-
     /**
      * The content or textual representation of the Object encoded as a
      * JSON string. By default, the value of content is HTML.
@@ -92,10 +88,8 @@ abstract class AbstractObjectType extends AbstractObject
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-content
      *
-     * @var string|null
      */
     protected string|null $content = null;
-
     /**
      * The context within which the object exists or an activity was performed.
      * The notion of "context" used is intentionally vague.
@@ -106,20 +100,16 @@ abstract class AbstractObjectType extends AbstractObject
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-context
      *
-     * @var string|AbstractObjectType|Link|null
      */
     protected Link|string|null|AbstractObjectType $context = null;
-
     /**
      * The content MAY be expressed using multiple language-tagged
      * values.
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-content
      *
-     * @var array|null
      */
     protected array|null $contentMap = null;
-
     /**
      * A simple, human-readable, plain-text name for the object.
      * HTML markup MUST NOT be included.
@@ -129,7 +119,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|null xsd:string
      */
     protected string|null $name = null;
-
     /**
      * The name MAY be expressed using multiple language-tagged values.
      *
@@ -138,7 +127,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var array|null rdf:langString
      */
     protected array|null $nameMap = null;
-
     /**
      * The date and time describing the actual or expected ending time
      * of the object.
@@ -148,17 +136,13 @@ abstract class AbstractObjectType extends AbstractObject
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-endtime
      *
-     * @var string|null
      */
     protected string|null $endTime = null;
-
     /**
      * The entity (e.g. an application) that generated the object.
      *
-     * @var string|null
      */
     protected string|null $generator = null;
-
     /**
      * An entity that describes an icon for this object.
      * The image should have an aspect ratio of one (horizontal)
@@ -170,7 +154,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|Image |Link|array<Image>|array<Link>|null
      */
     protected Link|string|array|null|Image $icon = null;
-
     /**
      * An entity that describes an image for this object.
      * Unlike the icon property, there are no aspect ratio
@@ -181,7 +164,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|Image|Link|array<Image>|array<Link>|null
      */
     protected Link|string|array|null|Image $image = null;
-
     /**
      * One or more entities for which this object is considered a
      * response.
@@ -191,7 +173,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|AbstractObjectType|Link|array<AbstractObjectType>|array<Link>|null
      */
     protected Link|string|array|null|AbstractObjectType $inReplyTo = null;
-
     /**
      * One or more physical or logical locations associated with the
      * object.
@@ -201,16 +182,13 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string |AbstractObjectType   |Link|array<AbstractObjectType>|array<Link>|null
      */
     protected Link|string|array|null|AbstractObjectType $location = null;
-
     /**
      * An entity that provides a preview of this object.
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-preview
      *
-     * @var string|Link|AbstractObjectType|null
      */
     protected string|null|AbstractObjectType|Link $preview = null;
-
     /**
      * The date and time at which the object was published
      *
@@ -219,17 +197,14 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|null xsd:dateTime
      */
     protected ?string $published = null;
-
     /**
      * A Collection containing objects considered to be responses to
      * this object.
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-replies
      *
-     * @var string|Collection|Link|null
      */
     protected Link|string|Collection|null $replies = null;
-
     /**
      * The date and time describing the actual or expected starting time
      * of the object.
@@ -242,17 +217,14 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|null xsd:dateTime
      */
     protected ?string $startTime = null;
-
     /**
      * A natural language summarization of the object encoded as HTML.
      * Multiple language tagged summaries MAY be provided.
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-summary
      *
-     * @var string|AbstractObjectType|Link|null
      */
     protected Link|string|null|AbstractObjectType $summary = null;
-
     /**
      * The content MAY be expressed using multiple language-tagged
      * values.
@@ -262,7 +234,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var array<string>|null
      */
     protected ?array $summaryMap = null;
-
     /**
      * One or more "tags" that have been associated with an objects.
      * A tag can be any kind of Object.
@@ -275,7 +246,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|AbstractObjectType|Link|array<AbstractObjectType>|array<Link>|null
      */
     protected Link|string|array|null|AbstractObjectType $tag = null;
-
     /**
      * The date and time at which the object was updated
      *
@@ -284,14 +254,12 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|null xsd:dateTime
      */
     protected ?string $updated = null;
-
     /**
      * One or more links to representations of the object.
      *
      * @var string|array<string>|Link|array<Link>|null
      */
     protected Link|string|array|null $url = null;
-
     /**
      * An entity considered to be part of the public primary audience
      * of an Object
@@ -301,7 +269,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|AbstractObjectType|Link|array<AbstractObjectType>|array<Link>|null
      */
     protected Link|string|array|null|AbstractObjectType $to = null;
-
     /**
      * An Object that is part of the private primary audience of this
      * Object.
@@ -311,7 +278,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|AbstractObjectType|Link|array<AbstractObjectType>|array<Link>|null
      */
     protected Link|string|array|null|AbstractObjectType $bto = null;
-
     /**
      * An Object that is part of the public secondary audience of this
      * Object.
@@ -321,7 +287,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|AbstractObjectType|Link|array<AbstractObjectType>|array<Link>|null
      */
     protected Link|string|array|null|AbstractObjectType $cc = null;
-
     /**
      * One or more Objects that are part of the private secondary
      * audience of this Object.
@@ -331,7 +296,6 @@ abstract class AbstractObjectType extends AbstractObject
      * @var string|AbstractObjectType|Link|array<AbstractObjectType>|array<Link>|null
      */
     protected Link|string|array|null|AbstractObjectType $bcc = null;
-
     /**
      * The MIME media type of the value of the content property.
      * If not specified, the content property is assumed to contain
@@ -339,10 +303,8 @@ abstract class AbstractObjectType extends AbstractObject
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-mediatype
      *
-     * @var string|null
      */
     protected ?string $mediaType = null;
-
     /**
      * When the object describes a time-bound resource, such as an audio
      * or video, a meeting, etc, the duration property indicates the
@@ -353,10 +315,8 @@ abstract class AbstractObjectType extends AbstractObject
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-duration
      *
-     * @var string|null
      */
     protected string|null $duration = null;
-
     /**
      * Intended to convey some sort of source from which the content
      * markup was derived, as a form of provenance, or to support
@@ -364,7 +324,7 @@ abstract class AbstractObjectType extends AbstractObject
      *
      * @see https://www.w3.org/TR/activitypub/#source-property
      *
-     * @var null|AbstractObjectType
      */
     protected ?AbstractObjectType $source = null;
+
 }

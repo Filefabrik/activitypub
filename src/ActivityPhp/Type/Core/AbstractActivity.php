@@ -29,6 +29,7 @@ use ActivityPhp\Type\Extended\AbstractActor;
  */
 abstract class AbstractActivity extends AbstractObjectType
 {
+    protected static string $definition = \ActivityPhp\Type\Definitions\Activity::class;
     /**
      * Describes one or more entities that either performed or are
      * expected to perform the activity.
@@ -40,7 +41,6 @@ abstract class AbstractActivity extends AbstractObjectType
      * @var string|\ActivityPhp\Type\Extended\AbstractActor|array<Actor>|array<Link>|Link
      */
     protected Link|string|array|null|AbstractActor $actor = null;
-
     /**
      * The indirect object, or target, of the activity.
      * The precise meaning of the target is largely dependent on the
@@ -55,7 +55,6 @@ abstract class AbstractActivity extends AbstractObjectType
      * @var string|AbstractObjectType|array<AbstractObjectType>|Link|array<Link>
      */
     protected Link|string|array|null|AbstractObjectType $target = null;
-
     /**
      * Describes the result of the activity.
      * For instance, if a particular action results in the creation of
@@ -67,7 +66,6 @@ abstract class AbstractActivity extends AbstractObjectType
      * @var string|AbstractObjectType|Link|null
      */
     protected Link|string|null|AbstractObjectType $result = null;
-
     /**
      * An indirect object of the activity from which the
      * activity is directed.
@@ -81,7 +79,6 @@ abstract class AbstractActivity extends AbstractObjectType
      * @var string|AbstractObjectType|Link|null
      */
     protected Link|string|null|AbstractObjectType $origin = null;
-
     /**
      * One or more objects used (or to be used) in the completion of an
      * Activity.
@@ -91,4 +88,6 @@ abstract class AbstractActivity extends AbstractObjectType
      * @var string|AbstractObjectType|Link|null
      */
     protected Link|string|null|AbstractObjectType $instrument = null;
+
+
 }

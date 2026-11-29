@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
+use ActivityPhp\Type\Core\AbstractActivityAbstract;
+use ActivityPhp\Type\Definitions\ActivityExtend;
+
 /**
  * \ActivityPhp\Type\Extended\Activity\Accept is an implementation of
  * one of the Activity Streams Extended Types.
@@ -23,6 +26,12 @@ namespace ActivityPhp\Type\Extended\Activity;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-accept
  */
-final class Accept extends AbstractAccept
+final class Accept extends AbstractActivityAbstract
 {
+    protected static string $definition = ActivityExtend::class;
+    /**
+     * @var string
+     */
+    protected string $type = 'Accept';
+
 }
