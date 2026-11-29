@@ -2,10 +2,10 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\Contracts\CollectionInterface;
 use ActivityPhp\Type\Util;
-use Exception;
 
 trait CurrentTrait
 {
@@ -15,12 +15,13 @@ trait CurrentTrait
      * @param string $value
      * @param mixed  $container
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function _validate(mixed $value, object $container): bool
+    private function _validate(mixed $value, APObjectInterface  $container): bool
     {
         // Container must be a Collection
-        Util::subclassOf($container, [Collection::class, CollectionInterface::class], true);
+        Util::subclassOfStrict($container, [Collection::class, CollectionInterface::class]);
 
         // URL
         if (Util::validateUrl($value)) {

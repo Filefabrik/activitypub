@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Validator\Traits\TimeTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -24,7 +25,10 @@ final class PublishedValidator implements ValidatorInterface
 {
     use TimeTrait;
 
-    public function validate(mixed $value, object $container): bool
+    /**
+     * @throws \Exception
+     */
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         return $this->_validate($value, $container);
     }

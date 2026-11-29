@@ -14,16 +14,16 @@ trait ListOrObjectTrait
     /**
      * Validate an attribute value
      *
-     * @param mixed    $value
-     * @param mixed    $container An object
-     * @param callable $callback  A dedicated validator
+     * @param mixed                          $value
+     * @param \ActivityPhp\APObjectInterface $container An object
+     * @param callable                       $callback  A dedicated validator
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     private function validateListOrObject($value, $container, callable $callback): bool
     {
-        Util::subclassOf($container, AbstractObjectType::class, true);
+        Util::subclassOfStrict($container, AbstractObjectType::class);
 
         // Not supported: Can be a JSON string
         // Must be a value like an URL, a text

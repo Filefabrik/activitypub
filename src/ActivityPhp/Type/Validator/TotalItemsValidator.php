@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -26,15 +27,15 @@ class TotalItemsValidator implements ValidatorInterface
     /**
      * Validate totalItems value
      *
-     * @param int   $value
-     * @param mixed $container A Collection
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         // Container type is Collection
-        Util::subclassOf($container, Collection::class, true);
+        Util::subclassOfStrict($container, Collection::class);
 
-        // Must be a non negative integer
+        // Must be a non-negative integer
         return Util::validateNonNegativeInteger($value);
     }
 }

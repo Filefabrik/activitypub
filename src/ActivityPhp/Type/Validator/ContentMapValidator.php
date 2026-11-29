@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Validator\Traits\MapTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -33,7 +34,7 @@ class ContentMapValidator implements ValidatorInterface
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         return $this->validateMap('content', $value, $container);
     }

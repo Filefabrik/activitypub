@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Extended\Object\Document;
 use ActivityPhp\Type\Extended\Object\Image;
@@ -30,13 +31,15 @@ class HeightValidator implements ValidatorInterface
      *
      * @param int   $value
      * @param mixed $container An object
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         // Validate that container is a Link, an Image or a Document
-        Util::subclassOf($container, [Link::class, Image::class, Document::class], true);
+        Util::subclassOfStrict($container, [Link::class, Image::class, Document::class]);
 
-        // Must be a non negative integer
+        // Must be a non-negative integer
         return Util::validateNonNegativeInteger($value);
     }
 }

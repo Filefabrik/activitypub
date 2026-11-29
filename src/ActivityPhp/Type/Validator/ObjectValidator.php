@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractActivityAbstract;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Extended\Object\Relationship;
@@ -30,14 +31,20 @@ final class ObjectValidator implements ValidatorInterface
      *
      * @param string|array|object $value
      * @param object              $container
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container is an ObjectType or a Link
-        Util::subclassOf(
+        Util::subclassOfStrict(
             $container,
             [AbstractActivityAbstract::class, Relationship::class],
-            true,
+
         );
 
         // URL
@@ -67,10 +74,7 @@ final class ObjectValidator implements ValidatorInterface
                     $item = Util::arrayToType($item);
                 }
 
-                if (
-                    is_object($item)
-                    && Util::subclassOf($item, [AbstractObjectType::class], true)
-                ) {
+                if (is_object($item) && Util::subclassOfStrict($item, [AbstractObjectType::class])) {
                     continue;
                 }
 

@@ -11,9 +11,7 @@ trait StringTrait
     /**
      * Validate that a value is a string
      *
-     * @param string $value
-     *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     private function validateString($value): bool
     {

@@ -13,35 +13,44 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Extended\Object\Profile;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\DescribesValidator is a dedicated
  * validator for describes attribute.
  */
-final class DescribesValidator implements ValidatorInterface
+final class DescribesValidator extends AbstractValidator implements ValidatorInterface
 {
+    /**
+     * @var array|\class-string[]
+     */
+    protected array $expectedClasses = [Profile::class];
+
     /**
      * Validate an DESCRIBES attribute value
      *
-     * @param object $value
-     * @param mixed  $container A Profile type
+     * @param mixed                          $value
+     * @param \ActivityPhp\APObjectInterface $container A Profile type
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @return bool
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Tombstone type
-        Util::subclassOf($container, Profile::class, true);
+        $this->isSubclass($container);
 
         if (is_object($value)) {
             // MUST be an Object
-            return Util::subclassOf($value, AbstractObjectType::class, true);
+            return Util::subclassOfStrict($value, AbstractObjectType::class);
         }
 
         return false;
     }
+
 }

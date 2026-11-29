@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Traits\StringTrait;
@@ -24,7 +25,6 @@ use ActivityPhp\Type\ValidatorInterface;
  */
 class PreferredUsernameValidator implements ValidatorInterface
 {
-
     use StringTrait;
 
     /**
@@ -33,15 +33,14 @@ class PreferredUsernameValidator implements ValidatorInterface
      * @param string $value
      * @param mixed  $container An Actor
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an Actor
-        Util::subclassOf($container, AbstractActor::class, true);
+        Util::subclassOfStrict($container, AbstractActor::class);
 
-        return $this->validateString(
-            $value,
-        );
+        return $this->validateString($value);
     }
 }

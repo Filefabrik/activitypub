@@ -2,6 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractActivityAbstract;
 use ActivityPhp\Type\Util;
 
@@ -10,18 +11,20 @@ trait OriginTrait
     /**
      * Validate an origin value
      *
-     * @param string|array|object $value
-     * @param object              $container
+     * @param mixed                          $value
+     * @param \ActivityPhp\APObjectInterface $container
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @return bool
      */
-    private function _validate(mixed $value, object $container): bool
+    private function _validate(mixed $value, APObjectInterface $container): bool
     {
         // Container is an Activity
-        Util::subclassOf(
+        Util::subclassOfStrict(
             $container,
             [AbstractActivityAbstract::class],
-            true,
+
         );
 
         // URL

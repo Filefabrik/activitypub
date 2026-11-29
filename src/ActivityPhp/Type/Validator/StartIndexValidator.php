@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -28,13 +29,15 @@ class StartIndexValidator implements ValidatorInterface
      *
      * @param int   $value
      * @param mixed $container An OrderedCollectionPage
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         // Container type is OrderedCollectionPage
-        Util::subclassOf($container, OrderedCollectionPage::class, true);
+        Util::subclassOfStrict($container, OrderedCollectionPage::class);
 
-        // Must be a non negative integer
+        // Must be a non-negative integer
         return Util::validateNonNegativeInteger($value);
     }
 }

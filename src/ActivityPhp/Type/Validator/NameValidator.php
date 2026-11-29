@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -28,9 +29,9 @@ class NameValidator implements ValidatorInterface
      * @param string|null $value
      * @param mixed       $container
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
-        if (is_null($value) || $value === '') {
+        if (null === $value || '' === $value) {
             return true;
         }
 

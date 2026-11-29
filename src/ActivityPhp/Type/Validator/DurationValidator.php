@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -26,18 +27,16 @@ final class DurationValidator implements ValidatorInterface
     /**
      * Validate an DURATION attribute value
      *
-     * @param string $value
-     * @param mixed  $container
-     *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container has an ObjectType type
-        Util::subclassOf($container, AbstractObjectType::class, true);
+        Util::subclassOfStrict($container, AbstractObjectType::class);
 
         if (is_string($value)) {
-            // MUST be a XML 8601 Duration formatted string
+            // MUST be an XML 8601 Duration formatted string
             return Util::isDuration($value, true);
         }
 

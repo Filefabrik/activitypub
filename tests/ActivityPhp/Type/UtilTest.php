@@ -2,6 +2,7 @@
 
 namespace ActivityPhpTest\Type;
 
+use ActivityPhp\Exceptions\ArchitectureException;
 use ActivityPhp\Type\Core\ObjectType;
 use ActivityPhp\Type\Util;
 use ActivityPhpTest\Helpers\InternalTestCase;
@@ -30,6 +31,7 @@ final class UtilTest extends InternalTestCase
      */
     public function testIsNotASubclass(): void
     {
+        $this->expectException(ArchitectureException::class);
         $obj = new stdClass();
 
         self::assertFalse(
@@ -40,6 +42,8 @@ final class UtilTest extends InternalTestCase
     /**
      * Pass an object which is not a subclass
      * with strict mode.
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function testIsStrictlyNotASubclass(): void
     {

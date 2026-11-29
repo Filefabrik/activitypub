@@ -13,36 +13,32 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\Object\Tombstone;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\DeletedValidator is a dedicated
  * validator for deleted attribute.
  */
-class DeletedValidator implements ValidatorInterface
+class DeletedValidator extends AbstractValidator implements ValidatorInterface
 {
+    protected array $expectedClasses = [Tombstone::class];
+
     /**
      * Validate a DELETED attribute value
      *
-     * @param string $value
-     * @param mixed  $container A Tombstone type
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Tombstone type
-        Util::subclassOf($container, Tombstone::class, true);
+        $this->isSubclass($container);
 
-        if (is_string($value)) {
-            // MUST be a datetime
-            if (Util::validateDatetime($value)) {
-                return true;
-            }
-        }
-
-        return false;
+        // MUST be a datetime
+        return is_string($value) && Util::validateDatetime($value);
     }
 }

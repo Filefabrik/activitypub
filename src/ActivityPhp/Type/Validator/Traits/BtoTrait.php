@@ -2,6 +2,8 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
+use ActivityPhp\APObjectInterface;
+
 trait BtoTrait
 {
     use ListOrObjectTrait;
@@ -10,12 +12,10 @@ trait BtoTrait
     /**
      * Validate a bto value
      *
-     * @param string $value
-     * @param mixed  $container An Object type
-     *
-
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function _validate(mixed $value, object $container): bool
+    private function _validate(mixed $value, APObjectInterface $container): bool
     {
         return $this->validateListOrObject(
             $value,

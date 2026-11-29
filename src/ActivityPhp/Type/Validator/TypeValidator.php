@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
@@ -31,22 +32,18 @@ final class TypeValidator implements ValidatorInterface
     /**
      * Validate a type value
      *
-     * @param string $value
-     * @param mixed  $container An Object type
-     *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an ObjectType or a Link
-        Util::subclassOf(
+        Util::subclassOfStrict(
             $container,
             [AbstractObjectType::class, Link::class],
-            true,
+
         );
 
-        return $this->validateString(
-            $value,
-        );
+        return $this->validateString($value);
     }
 }

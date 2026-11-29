@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\Object\Place;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -26,13 +27,13 @@ class RadiusValidator implements ValidatorInterface
     /**
      * Validate radius value
      *
-     * @param mixed $value
-     * @param mixed $container A Place
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container must be Place
-        Util::subclassOf($container, Place::class, true);
+        Util::subclassOfStrict($container, Place::class);
 
         // Must be a valid radius
         return Util::validateNonNegativeNumber($value);

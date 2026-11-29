@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -26,15 +27,15 @@ final class SummaryValidator implements ValidatorInterface
     /**
      * Validate a summary attribute value
      *
-     * @param string|null $value
-     * @param mixed       $container
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an ObjectType type
-        Util::subclassOf($container, AbstractObjectType::class, true);
+        Util::subclassOfStrict($container, AbstractObjectType::class);
 
         // Must be a string
-        return is_null($value) || is_string($value);
+        return null === $value || is_string($value);
     }
 }

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -25,12 +26,9 @@ class ContextValidator implements ValidatorInterface
     /**
      * Validate a context attribute value
      *
-     * @param string|array $value
-     * @param object       $container
-     *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // URL
         if (Util::validateUrl($value)) {
@@ -43,8 +41,7 @@ class ContextValidator implements ValidatorInterface
 
         // Link or Object
         if (is_object($value)) {
-            return Util::validateLink($value)
-                || Util::validateObject($value);
+            return Util::validateLink($value) || Util::validateObject($value);
         }
 
         return false;

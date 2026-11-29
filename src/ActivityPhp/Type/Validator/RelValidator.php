@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -26,16 +27,12 @@ class RelValidator implements ValidatorInterface
     /**
      * Validate rel value
      *
-     * @param string|array $value
-     * @param mixed        $container A Link
-     *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Link
-        Util::subclassOf($container, Link::class, true);
+        Util::subclassOfStrict($container, Link::class);
 
         // Must be a valid Rel
         if (is_array($value)) {

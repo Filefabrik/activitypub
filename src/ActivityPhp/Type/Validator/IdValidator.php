@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -28,7 +29,7 @@ class IdValidator implements ValidatorInterface
      * @param mixed $value
      * @param mixed $container An object
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         return Util::validateUrl($value)
             || Util::validateOstatusTag($value);

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Validator\Traits\CurrentTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -25,9 +26,11 @@ final class FirstValidator implements ValidatorInterface
     use CurrentTrait;
 
     /**
-     * @throws \Exception
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         return $this->_validate($value, $container);
     }

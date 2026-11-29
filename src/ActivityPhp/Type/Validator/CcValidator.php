@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Validator\Traits\LinkOrUrlObjectTrait;
 use ActivityPhp\Type\Validator\Traits\ListOrObjectTrait;
 use ActivityPhp\Type\ValidatorInterface;
@@ -30,12 +31,10 @@ class CcValidator implements ValidatorInterface
     /**
      * Validate a cc value
      *
-     * @param string $value
-     * @param mixed  $container An Object type
-     *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         return $this->validateListOrObject(
             $value,

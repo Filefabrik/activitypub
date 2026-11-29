@@ -14,7 +14,7 @@ trait MapTrait
      *
      * @param string $type      An attribute name
      * @param mixed  $map
-     * @param object $container A valid container
+     * @param \ActivityPhp\APObjectInterface$container A valid container
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */

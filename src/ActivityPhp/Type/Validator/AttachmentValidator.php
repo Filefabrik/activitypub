@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Validator\Traits\AttachmentTrait;
 use ActivityPhp\Type\Validator\Traits\ListOrObjectTrait;
 use ActivityPhp\Type\ValidatorInterface;
@@ -30,14 +31,14 @@ class AttachmentValidator implements ValidatorInterface
     /**
      * Validate an attachment value
      *
-     * @param array $value
-     * @param mixed $container An Object type
+     * @param APObjectInterface $container An Object type
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
-        if (is_array($value) && !count($value)) {
+        if (is_array($value) && 0 === count($value)) {
             return true;
         }
 

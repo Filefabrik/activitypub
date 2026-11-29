@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
-use Exception;
 
 /**
  * \ActivityPhp\Type\Validator\UrlValidator is a dedicated
@@ -28,15 +28,14 @@ final class UrlValidator implements ValidatorInterface
     /**
      * Validate url value
      *
-     * @param string|array $value
-     * @param mixed        $container A Link
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an ObjectType
-        Util::subclassOf($container, AbstractObjectType::class, true);
+        Util::subclassOfStrict($container, AbstractObjectType::class);
 
         // Must be a valid URL
         if (is_array($value) && is_int(key($value))) {
@@ -48,6 +47,8 @@ final class UrlValidator implements ValidatorInterface
 
     /**
      * Validate that a value is a Link or an URL
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     private function validateUrlOrLink(string|Link|array $value): bool
     {

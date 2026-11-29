@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\CollectionPage;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
 use ActivityPhp\Type\Util;
@@ -29,17 +30,22 @@ class PartOfValidator implements ValidatorInterface
      *
      * @param string|array|object $value
      * @param object              $container
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         // Container is CollectionPage or OrderedCollectionPage type
-        Util::subclassOf(
+        Util::subclassOfStrict(
             $container,
             [
                 CollectionPage::class,
                 OrderedCollectionPage::class,
             ],
-            true,
+
         );
 
         // URL

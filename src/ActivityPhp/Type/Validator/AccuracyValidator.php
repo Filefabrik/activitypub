@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -25,9 +26,11 @@ class AccuracyValidator implements ValidatorInterface
      * Validate an ACCURACY attribute value
      *
      * @param mixed $value
-     * @param mixed $container An object
+     * @param \ActivityPhp\APObjectInterface$container An object
+     *
+     * @return bool
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         return is_numeric($value)
             && (float)$value >= 0

@@ -24,7 +24,7 @@ trait QuestionAnswerTrait
 
             Util::hasProperties($item, ['type', 'name'], true);
 
-            return $item->type === 'Note'
+            return 'Note' === $item->type
                 && is_scalar($item->name);
         };
     }

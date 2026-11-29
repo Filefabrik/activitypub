@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Extended\AbstractActor;
@@ -28,12 +30,10 @@ class ActorValidator implements ValidatorInterface
     /**
      * Validate an ACTOR attribute value
      *
-     * @param mixed $value
-     * @param mixed $container An object
-     *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Can be an indirect link
         if (is_string($value) && Util::validateUrl($value)) {
@@ -50,7 +50,7 @@ class ActorValidator implements ValidatorInterface
         }
 
         // Must be an object
-        if (!is_object($value)) {
+        if (!$value instanceof AbstractObject) {
             return false;
         }
 
@@ -64,7 +64,9 @@ class ActorValidator implements ValidatorInterface
      * - Indirect URL
      * - An actor object
      *
-     * @throws \Exception
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     protected function validateObjectCollection(array $collection): bool
     {
@@ -86,26 +88,23 @@ class ActorValidator implements ValidatorInterface
     }
 
     /**
+     *
      * Validate an Actor object type
      *
-     * @param object|array $item
-     *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    protected function validateObject($item): bool
+    protected function validateObject(APObjectInterface|array $item): bool
     {
-        if (is_array($item)) {
-            $item = Util::arrayToType($item);
-        }
+        $item = Util::toAbstractObject($item);
 
-        Util::subclassOf(
+        Util::subclassOfStrict(
             $item,
             [
                 AbstractActor::class,
                 Link::class,
                 Collection::class,
             ],
-            true,
         );
 
         return true;

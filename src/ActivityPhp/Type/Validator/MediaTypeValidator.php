@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -28,9 +29,8 @@ class MediaTypeValidator implements ValidatorInterface
      * @param string $value
      * @param mixed  $container
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
-        return is_null($value)
-            || Util::validateMediaType($value);
+        return null === $value || Util::validateMediaType($value);
     }
 }

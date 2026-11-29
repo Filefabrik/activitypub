@@ -28,7 +28,7 @@ trait CollectionActorsTrait
             }
             // id must be filled
             if ($item instanceof AbstractActor) {
-                return !is_null($item->id);
+                return null !== $item->id;
             }
 
             return Util::validateLink($item);

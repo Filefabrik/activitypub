@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Validator\Traits\OriginTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -24,7 +25,11 @@ final class ResultValidator implements ValidatorInterface
 {
     use OriginTrait;
 
-    public function validate(mixed $value, object $container): bool
+    /**
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         return $this->_validate($value, $container);
     }

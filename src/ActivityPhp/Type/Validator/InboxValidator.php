@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
 use ActivityPhp\Type\Extended\AbstractActor;
@@ -31,12 +32,13 @@ class InboxValidator implements ValidatorInterface
      * @param string|object $value
      * @param mixed         $container
      *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @todo Support indirect reference for followers attribute?
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an AbstractActor type
-        Util::subclassOf($container, AbstractActor::class, true);
+        Util::subclassOfStrict($container, AbstractActor::class);
 
         if (is_string($value)) {
             return Util::validateUrl($value);
@@ -50,15 +52,13 @@ class InboxValidator implements ValidatorInterface
      * Validate that it is an OrderedCollection
      *
      * @param object $collection
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     protected function validateObject($collection): bool
     {
-        return Util::subclassOf(
-                $collection,
-                OrderedCollection::class,
-            ) || Util::subclassOf(
-                $collection,
-                OrderedCollectionPage::class,
-            );
+        return Util::subclassOf($collection, OrderedCollection::class) ||
+            Util::subclassOf($collection, OrderedCollectionPage::class);
     }
 }

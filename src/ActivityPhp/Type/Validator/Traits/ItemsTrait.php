@@ -2,6 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
 use ActivityPhp\Type\Core\Link;
@@ -15,18 +16,17 @@ trait ItemsTrait
     /**
      * Validate items value
      *
-     * @param string $value
-     * @param mixed  $container A Collection type
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function _validate(mixed $value, object $container): bool
+    private function _validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Collection
-        Util::subclassOf(
+        Util::subclassOfStrict(
             $container,
             [Collection::class, OrderedCollectionInterface::class],
-            true,
+
         );
 
         // URL type
@@ -44,7 +44,7 @@ trait ItemsTrait
 
         // Link type
         if (is_object($value)) {
-            return Util::subclassOf($value, Link::class, true);
+            return Util::subclassOfStrict($value, Link::class);
         }
 
         // A Collection

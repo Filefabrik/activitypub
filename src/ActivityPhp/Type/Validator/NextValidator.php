@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\CollectionPage;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
 use ActivityPhp\Type\Util;
@@ -29,15 +30,16 @@ class NextValidator implements ValidatorInterface
      *
      * @param string|array|object $value
      * @param object              $container
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container is CollectionPage or OrderedCollectionPage type
-        Util::subclassOf(
-            $container,
-            [CollectionPage::class, OrderedCollectionPage::class],
-            true,
-        );
+        Util::subclassOfStrict($container, [CollectionPage::class, OrderedCollectionPage::class]);
 
         // URL
         if (is_string($value)) {
@@ -50,8 +52,7 @@ class NextValidator implements ValidatorInterface
 
         // Link or Collection
         if (is_object($value)) {
-            return Util::validateLink($value)
-                || Util::validateCollectionPage($value);
+            return Util::validateLink($value) || Util::validateCollectionPage($value);
         }
 
         return false;

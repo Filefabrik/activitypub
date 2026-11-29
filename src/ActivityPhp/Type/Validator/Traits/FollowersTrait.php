@@ -2,6 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Extended\AbstractActor;
@@ -12,25 +13,21 @@ trait FollowersTrait
     /**
      * Validate a FOLLOWERS attribute value
      *
-     * @param string|object $value
-     * @param object        $container
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @todo Support indirect reference for followers attribute?
      */
-    private function _validate(mixed $value, object $container): bool
+    private function _validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an AbstractActor type
-        Util::subclassOf($container, AbstractActor::class, true);
+        Util::subclassOfStrict($container, AbstractActor::class);
 
         if (is_string($value)) {
             return Util::validateUrl($value);
         }
 
         // A collection
-        return is_object($value)
-            ? $this->validateObject($value)
-            : false;
+        return is_object($value) && $this->validateObject($value);
     }
 
     /**
@@ -38,16 +35,11 @@ trait FollowersTrait
      *
      * @param object $collection
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     protected function validateObject($collection): bool
     {
-        return Util::subclassOf(
-                $collection,
-                OrderedCollection::class,
-            ) || Util::subclassOf(
-                $collection,
-                Collection::class,
-            );
+        return Util::subclassOf($collection, [Collection::class, OrderedCollection::class]) ;
+
     }
 }

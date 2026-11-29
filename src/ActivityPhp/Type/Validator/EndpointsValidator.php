@@ -13,8 +13,10 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -22,7 +24,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * validator for endpoints attribute.
  * todo with logger
  */
-class EndpointsValidator implements ValidatorInterface
+class EndpointsValidator extends AbstractValidator implements ValidatorInterface
 {
     /**
      * @var array|string[]
@@ -35,19 +37,26 @@ class EndpointsValidator implements ValidatorInterface
         'signClientKey',
         'sharedInbox',
     ];
+    /**
+     * @var \class-string[]
+     */
+    protected array $expectedClasses = [AbstractActor::class];
 
     /**
      * Validate ENDPOINTS value
      *
-     * @param string|array $value
-     * @param mixed        $container
+     * @param mixed  $value
+     * @param \ActivityPhp\APObjectInterface$container
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @return bool
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
+        // expect string|array
+
         // Validate that container is an AbstractActor type
-        Util::subclassOf($container, AbstractActor::class, true);
+        $this->isSubclass($container);
 
         // A link to a JSON-LD document
         if (is_string($value) && Util::validateUrl($value)) {

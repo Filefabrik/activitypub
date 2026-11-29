@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\Object\Place;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -28,11 +29,13 @@ class LongitudeValidator implements ValidatorInterface
      *
      * @param mixed $value
      * @param mixed $container An object
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         // Validate that container is a Place
-        Util::subclassOf($container, Place::class, true);
+        Util::subclassOfStrict($container, Place::class);
 
         return Util::between($value, -180, 180);
     }

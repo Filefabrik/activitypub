@@ -2,6 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
 
@@ -10,24 +11,17 @@ trait InReplyToTrait
     /**
      * Validate inReplyTo value
      *
-     * @param string|array|object $value
-     * @param object              $container
      *
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function _validate(mixed $value, object $container): bool
+    private function _validate(mixed $value, APObjectInterface $container): bool
     {
         // Container is an ObjectType
-        Util::subclassOf(
-            $container,
-            AbstractObjectType::class,
-            true,
-        );
+        Util::subclassOfStrict($container, AbstractObjectType::class);
 
         // null
-        if (is_null($value)) {
+        if (null === $value) {
             return true;
         }
 

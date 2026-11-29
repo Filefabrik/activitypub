@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\Object\Tombstone;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -26,13 +27,13 @@ class FormerTypeValidator implements ValidatorInterface
     /**
      * Validate a formerType attribute value
      *
-     * @param string|object|array $value
-     * @param object              $container
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
-        // Validate that container has an Tombstone type
-        Util::subclassOf($container, Tombstone::class, true);
+        // Validate that container has a Tombstone type
+        Util::subclassOfStrict($container, Tombstone::class);
 
         if (is_array($value)) {
             $value = Util::arrayToType($value);

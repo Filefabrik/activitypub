@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -26,16 +27,19 @@ final class RepliesValidator implements ValidatorInterface
     /**
      * Validate replies value
      *
-     * @param string|array|object $value
-     * @param object              $container
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, object $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container is an ObjectType
-        Util::subclassOf(
+        Util::subclassOfStrict(
             $container,
             AbstractObjectType::class,
-            true,
+
         );
 
         // URL
@@ -49,8 +53,7 @@ final class RepliesValidator implements ValidatorInterface
 
         // Link or Collection
         if (is_object($value)) {
-            return Util::validateLink($value)
-                || Util::validateCollection($value);
+            return Util::validateLink($value) || Util::validateCollection($value);
         }
 
         return false;

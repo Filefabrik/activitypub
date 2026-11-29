@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Validator\Traits\FollowersTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -24,7 +25,10 @@ class LikedValidator implements ValidatorInterface
 {
     use FollowersTrait;
 
-    public function validate(mixed $value, object $container): bool
+    /**
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     */
+    public function validate(mixed $value, APObjectInterface  $container): bool
     {
         return $this->_validate($value, $container);
     }
