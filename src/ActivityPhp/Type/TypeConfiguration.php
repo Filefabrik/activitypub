@@ -16,8 +16,8 @@ namespace ActivityPhp\Type;
 use Exception;
 
 /**
- * \ActivityPhp\Type\TypeConfiguration is an abstract class for
- * types configuration.
+ * \ActivityPhp\Type\TypeConfiguration is an abstract class for types configuration.
+ * todo make Factory or something to handle different architectures
  */
 abstract class TypeConfiguration
 {
@@ -53,27 +53,6 @@ abstract class TypeConfiguration
         }
     }
 
-    public static function setStrict(): void
-    {
-        try {
-            self::set('undefined_properties', 'strict');
-        } catch (Exception $e) {
-        }
-    }
-
-    public static function setInclude(): void
-    {
-        try {
-            self::set('undefined_properties', 'strict');
-        } catch (Exception $e) {
-        }
-    }
-
-    public static function isStrict(): bool
-    {
-        return self::get('undefined_properties') === 'strict';
-    }
-
     /**
      * Set a custom configuration.
      *
@@ -95,6 +74,27 @@ abstract class TypeConfiguration
         }
 
         self::$configs[$name] = $value;
+    }
+
+    public static function setStrict(): void
+    {
+        try {
+            self::set('undefined_properties', 'strict');
+        } catch (Exception $e) {
+        }
+    }
+
+    public static function setInclude(): void
+    {
+        try {
+            self::set('undefined_properties', 'strict');
+        } catch (Exception $e) {
+        }
+    }
+
+    public static function isStrict(): bool
+    {
+        return self::get('undefined_properties') === 'strict';
     }
 
     /**

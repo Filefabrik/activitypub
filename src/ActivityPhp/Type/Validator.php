@@ -16,8 +16,8 @@ namespace ActivityPhp\Type;
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 
 /**
- * \ActivityPhp\Type\Validator is an abstract class for
- * attribute validation.
+ * \ActivityPhp\Type\Validator is an abstract class for attribute validation.
+ * Todo Make a Pool to have more then one Validator per Request to handle different ActivityPub implementations/Frameworks
  */
 abstract class Validator
 {
@@ -38,8 +38,8 @@ abstract class Validator
      * @param mixed  $value
      * @param mixed  $container An object
      *
-     * @throws ValueExceptionActivityPub if $container is not an object
      * @return bool
+     * @throws ValueExceptionActivityPub if $container is not an object
      */
     public static function validate(string $name, mixed $value, mixed $container): bool
     {

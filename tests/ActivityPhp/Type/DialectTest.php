@@ -222,6 +222,8 @@ class DialectTest extends InternalTestCase
     /**
      * Should throw an Exception when using a dialect that has
      * been defined and loaded, then unloaded
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testAddLoadUnloadDialect(): void
     {
@@ -247,6 +249,8 @@ class DialectTest extends InternalTestCase
     /**
      * Should throw an Exception when using a dialect that has
      * been defined and loaded, then unloaded with *
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testAddLoadUnloadAllDialects(): void
     {
@@ -292,6 +296,8 @@ class DialectTest extends InternalTestCase
     /**
      * Should throw an Exception when using a define dialect that has
      * not been loaded
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testUsingNotLoadedDialect(): void
     {
@@ -329,6 +335,8 @@ class DialectTest extends InternalTestCase
     /**
      * Throw an Exception when trying to use a type that has been
      * unloaded
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function testUsingAnUnloadedType(): void
     {

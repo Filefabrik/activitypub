@@ -18,11 +18,13 @@ use ActivityPhp\Type\Core\ObjectType;
 /**
  * \ActivityPhp\Type\TypeResolver is an abstract class for
  * resolving class names called by their short names (AS types).
+ * todo make Factory or something to handle different architectures
  */
 abstract class TypeResolver
 {
     /**
      * A list of core types
+     * Todo make Enums or something
      *
      * @var string[]
      */
@@ -148,8 +150,8 @@ abstract class TypeResolver
      *
      * @param string $type
      *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub if a namespace was not found.
      * @return string|ObjectType Related namespace
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub if a namespace was not found.
      */
     public static function getClass(string $type): ObjectType|string
     {

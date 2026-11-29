@@ -24,6 +24,18 @@ use ActivityPhp\Type\ValidatorInterface;
 class EndpointsValidator implements ValidatorInterface
 {
     /**
+     * @var array|string[]
+     */
+    private static array $endpoints = [
+        'proxyUrl',
+        'oauthAuthorizationEndpoint',
+        'oauthTokenEndpoint',
+        'provideClientKey',
+        'signClientKey',
+        'sharedInbox',
+    ];
+
+    /**
      * Validate ENDPOINTS value
      *
      * @param string|array $value
@@ -37,7 +49,7 @@ class EndpointsValidator implements ValidatorInterface
         Util::subclassOf($container, AbstractActor::class, true);
 
         // A link to a JSON-LD document
-        if (Util::validateUrl($value)) {
+        if (is_string($value) && Util::validateUrl($value)) {
             return true;
         }
 
@@ -47,31 +59,31 @@ class EndpointsValidator implements ValidatorInterface
 
     /**
      * Validate endpoints mapping
+     *
+     * @param array<string,string> $item
+     *
+     * @return bool
      */
     protected function validateObject(array $item): bool
     {
-        foreach ($item as $key => $value) {
-            switch ($key) {
-                case 'proxyUrl':
-                case 'oauthAuthorizationEndpoint':
-                case 'oauthTokenEndpoint':
-                case 'provideClientKey':
-                case 'signClientKey':
-                case 'sharedInbox':
-                    if (!Util::validateUrl($value)) {
-                        return false;
-                    }
-                    break;
-                // All other keys are not allowed
-                default:
-                    return false;
-            }
+        // keys are valid, value are valid
+        return array_all($item, fn ($value, $key) => false !== $this->validateEndpointItem($key, $value));
+    }
 
-            if (is_numeric($key)) {
-                return false;
-            }
+    /**
+     *
+     * @param mixed $key
+     * @param mixed $value
+     *
+     * @return bool
+     */
+    private function validateEndpointItem(mixed $key, mixed $value): bool
+    {
+        if (is_string($key) && is_string($value) && in_array($key, self::$endpoints, true)) {
+            return Util::validateUrl($value);
         }
 
-        return true;
+        // not found not allowed
+        return false;
     }
 }

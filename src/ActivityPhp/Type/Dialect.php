@@ -18,6 +18,7 @@ use Exception;
 /**
  * \ActivityPhp\Type\Dialect is an abstract class for
  * dialects management.
+ * todo make Factory or something to handle different architectures
  */
 abstract class Dialect
 {
@@ -115,7 +116,7 @@ abstract class Dialect
     {
         self::$loaded = array_filter(
             self::$loaded,
-            static function($value) use ($dialect): bool {
+            static function ($value) use ($dialect): bool {
                 return $value !== $dialect
                     && $dialect !== '*';
             },

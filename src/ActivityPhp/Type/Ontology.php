@@ -18,6 +18,7 @@ use Exception;
 /**
  * \ActivityPhp\Type\Ontology is an abstract class for
  * Ontology management.
+ * todo make Factory or something to handle different architectures
  *
  * @since 0.4.0
  */
@@ -73,7 +74,7 @@ abstract class Ontology
     {
         self::$loaded = array_filter(
             self::$loaded,
-            static function($value) use ($name): bool {
+            static function ($value) use ($name): bool {
                 return $value !== $name
                     && $name !== '*';
             },
