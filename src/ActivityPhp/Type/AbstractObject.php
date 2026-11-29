@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type;
 use ActivityPhp\Type\TypeConfiguration as Config;
@@ -23,7 +24,7 @@ use ActivityPhp\Type\TypeConfiguration as Config;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#model
  */
-abstract class AbstractObject
+abstract class AbstractObject implements APObjectInterface
 {
     /**
      * Keep all properties values that have been set

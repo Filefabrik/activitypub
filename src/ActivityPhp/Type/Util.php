@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Exceptions\ArchitectureException;
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type;
 use ActivityPhp\Utils\JsonDecode;
 use DateInterval;
@@ -47,11 +49,10 @@ abstract class Util
      *
      * @param array $item
      *
-     * @throws Exception
-     * @return array|AbstractObject An ActivityStreams
-     * type or given array if type key is not defined.
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @return array|APObjectInterface An ActivityStreams     * type or given array if type key is not defined.
      */
-    public static function arrayToType(array $item): AbstractObject|array
+    public static function arrayToType(array $item): APObjectInterface|array
     {
         // Maybe an array representing an AS object
         // It must have a type key
@@ -63,9 +64,34 @@ abstract class Util
     }
 
     /**
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    public static function toAbstractObject(array|APObjectInterface $item): APObjectInterface
+    {
+        if ($item instanceof APObjectInterface) {
+            return $item;
+        }
+
+        return self::arrayToTypeStrict($item);
+    }
+
+    /**
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    public static function arrayToTypeStrict(array $item): APObjectInterface
+    {
+        // Maybe an array representing an AS object
+        // It must have a type key
+        if (isset($item['type'])) {
+            return Type::create($item['type'], $item);
+        }
+        // todo show array datas
+        throw new ValueExceptionActivityPub('Can not Crate Type from Array');
+    }
+
+    /**
      * Validate an OStatus tag string
      *
-     * @param mixed $value
      */
     public static function validateOstatusTag(mixed $value): bool
     {
@@ -149,8 +175,7 @@ abstract class Util
      *
      * @param object $item
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function validateObject($item): bool
     {
@@ -167,7 +192,7 @@ abstract class Util
      * @param bool   $strict  If true throws an \Exception,
      *                        otherwise returns false
      *
-     * @throws Exception if a property is not set
+     * @throws ValueExceptionActivityPub if a property is not set
      * @return bool
      */
     public static function hasProperties(
@@ -181,7 +206,7 @@ abstract class Util
                 && !property_exists($item, $property)
             ) {
                 if ($strict) {
-                    throw new Exception(
+                    throw new ValueExceptionActivityPub(
                         sprintf(
                             'Attribute "%s" MUST be set for item: %s',
                             $property,
@@ -198,7 +223,7 @@ abstract class Util
                 && !array_key_exists($property, $item)
             ) {
                 if ($strict) {
-                    throw new Exception(
+                    throw new ValueExceptionActivityPub(
                         sprintf(
                             'Attribute "%s" MUST be set for item: %s',
                             $property,
@@ -217,14 +242,15 @@ abstract class Util
     /**
      * Decode a JSON string
      *
-     * @throws \Exception if JSON decoding process has failed
+     * @throws ValueExceptionActivityPub if JSON decoding process has failed
+     * @throws \JsonException
      */
     public static function decodeJson(string $value): array
     {
         $json = JsonDecode::toArray($value);
 
         if (JSON_ERROR_NONE !== json_last_error()) {
-            throw new \RuntimeException(
+            throw new ValueExceptionActivityPub(
                 'JSON decoding failed for string: '.$value,
             );
         }
@@ -260,8 +286,7 @@ abstract class Util
      *
      * @param array|object $item
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function validateLink($item): bool
     {
@@ -311,13 +336,7 @@ abstract class Util
      */
     public static function validateDatetime($value): bool
     {
-        if (
-            !is_string($value)
-            || !preg_match(
-                self::$dateTimePattern,
-                $value,
-            )
-        ) {
+        if (!is_string($value) || !preg_match(self::$dateTimePattern, $value)) {
             return false;
         }
 
@@ -325,9 +344,63 @@ abstract class Util
             new DateTime($value);
 
             return true;
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
+    }
+
+    /**
+     * Throws if something evil
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
+     */
+    public static function subclassOfStrict(APObjectInterface $container, array|string $classes): true
+    {
+        $classes = (array)$classes;
+
+        if (self::isSubclassOf($container, $classes)) {
+            return true;
+        }
+
+        throw new ArchitectureException(
+            sprintf(
+                'Class "%s" MUST be a subclass of "%s"',
+                get_class($container),
+                implode(', ', $classes),
+            ),
+        );
+    }
+
+    /**
+     * Only bool
+     *
+     * @param class-string[] $classes
+     *
+     */
+    private static function isSubclassOf(APObjectInterface $container, array $classes): bool
+    {
+        return array_any($classes, fn ($class) => self::isSameClass($container, $class)
+            || self::isSubClass($container, $class)
+            || self::isClassImplements($container, $class));
+    }
+
+    private static function isSameClass(APObjectInterface $container, string $class): bool
+    {
+        return get_class($container) === $class;
+    }
+
+    private static function isSubClass(APObjectInterface $container, string $class): bool
+    {
+        return is_subclass_of($container, $class);
+    }
+
+    private static function isClassImplements(APObjectInterface $container, string $class): bool
+    {
+        if (class_exists($class) && ($impl = class_implements($class))) {
+            return in_array($container, $impl, true);
+        }
+
+        return false;
     }
 
     /**
@@ -340,18 +413,26 @@ abstract class Util
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @return bool
      */
-    public static function subclassOf(object $container, array|string $classes, bool $strict = false): bool
-    {
-        $classes = (array)$classes;
-
-        $check = array_any($classes, fn ($class) => self::isSameClass($container, $class)
-            || self::isSubClass($container, $class)
-            || self::isClassImplements($container, $class));
-
-        if ($check) {
-            return true;
+    public static function subclassOf(
+        object $container,
+        array|string $classes,
+        bool $strict = false,
+    ): bool {
+        if (!$container instanceof APObjectInterface) {
+            throw new ArchitectureException(
+                sprintf(
+                    'Container "%s" MUST be a subclass of "APObjectInterface"',
+                    get_class($container)
+                    ,
+                ),
+            );
         }
 
+        $classes = (array)$classes;
+
+        if (self::isSubclassOf($container, $classes)) {
+            return true;
+        }
         if ($strict) {
             throw new ArchitectureException(
                 sprintf(
@@ -365,33 +446,11 @@ abstract class Util
         return false;
     }
 
-    private static function isSameClass(object $container, string $class): bool
-    {
-        return get_class($container) === $class;
-    }
-
-    private static function isSubClass(object $container, string $class): bool
-    {
-        return is_subclass_of($container, $class);
-    }
-
-    private static function isClassImplements(object $container, string $class): bool
-    {
-        if (class_exists($class) && ($impl = class_implements($class))) {
-            return in_array($container, $impl, true);
-        }
-
-        return false;
-    }
-
     /**
      * Checks that a numeric value is part of a range.
      * If a minimal value is null, value has to be inferior to max value
      * If a maximum value is null, value has to be superior to min value
      *
-     * @param int|float      $value
-     * @param int|float|null $min
-     * @param int|float|null $max
      */
     public static function between($value, $min, $max): bool
     {
@@ -399,17 +458,13 @@ abstract class Util
             return false;
         }
 
-        switch (true) {
-            case is_null($min) && is_null($max):
-                return false;
-            case is_null($min):
-                return $value <= $max;
-            case is_null($max):
-                return $value >= $min;
-            default:
-                return $value >= $min
-                    && $value <= $max;
-        }
+        return match (true) {
+            null === $min && null === $max => false,
+            null === $min                  => $value <= $max,
+            null === $max                  => $value >= $min,
+            default                        => $value >= $min
+                && $value <= $max,
+        };
     }
 
     /**
@@ -418,7 +473,7 @@ abstract class Util
      * @param string $duration
      * @param bool   $strict If true, throws an exception
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function isDuration($duration, bool $strict = false): bool
     {
@@ -428,7 +483,7 @@ abstract class Util
             return true;
         } catch (\Exception $e) {
             if ($strict) {
-                throw new Exception(
+                throw new ValueExceptionActivityPub(
                     sprintf(
                         'Duration "%s" MUST respect xsd:duration',
                         $duration,
@@ -463,25 +518,18 @@ abstract class Util
     /**
      * Validate an object type with type attribute
      *
-     * @param object $item
      * @param string $type An expected type
      */
-    public static function isType($item, string $type): bool
+    public static function isType(mixed $item, string $type): bool
     {
         // Validate that container is a certain type
         if (!is_object($item)) {
             return false;
         }
 
-        if (
-            property_exists($item, 'type')
+        return property_exists($item, 'type')
             && is_string($item->type)
-            && $item->type === $type
-        ) {
-            return true;
-        }
-
-        return false;
+            && $item->type === $type;
     }
 
     /**
@@ -525,8 +573,7 @@ abstract class Util
     /**
      * Validate a CollectionPage type
      *
-     *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function validateCollectionPage(mixed $item): bool
     {
@@ -547,9 +594,8 @@ abstract class Util
     /**
      * Validate a Collection type
      *
-     * @param mixed $item
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function validateCollection(mixed $item): bool
     {

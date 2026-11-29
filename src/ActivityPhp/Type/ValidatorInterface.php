@@ -13,11 +13,13 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
+use ActivityPhp\APObjectInterface;
+
 /**
  * \ActivityPhp\Type\ValidatorInterface specifies methods that must be
  * implemented for attribute (property) validation.
  */
 interface ValidatorInterface
 {
-    public function validate(mixed $value, object $container): bool;
+    public function validate(mixed $value, APObjectInterface $container): bool;
 }
