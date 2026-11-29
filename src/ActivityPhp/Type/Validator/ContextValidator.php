@@ -21,7 +21,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\ContextValidator is a dedicated
  * validator for context attribute.
  */
-class ContextValidator implements ValidatorInterface
+final class ContextValidator implements ValidatorInterface
 {
     /**
      * Validate a context attribute value

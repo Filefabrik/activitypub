@@ -22,9 +22,8 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\AudienceValidator is a dedicated
  * validator for audience attribute.
  */
-class AudienceValidator implements ValidatorInterface
+final class AudienceValidator implements ValidatorInterface
 {
-
     use ListOrObjectTrait;
     use LinkOrNamedObjectTrait;
 

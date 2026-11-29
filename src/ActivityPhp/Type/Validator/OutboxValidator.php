@@ -13,10 +13,14 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\InboxTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\OutboxValidator is a dedicated
  * validator for outbox attribute.
  */
-class OutboxValidator extends InboxValidator
+final class OutboxValidator implements ValidatorInterface
 {
+    use InboxTrait;
 }

@@ -23,7 +23,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\LatitudeValidator is a dedicated
  * validator for latitude attribute.
  */
-class LatitudeValidator implements ValidatorInterface
+final class LatitudeValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>

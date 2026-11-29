@@ -22,7 +22,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\TotalItemsValidator is a dedicated
  * validator for totalItems attribute.
  */
-class TotalItemsValidator implements ValidatorInterface
+final class TotalItemsValidator implements ValidatorInterface
 {
     /**
      * Validate totalItems value

@@ -22,9 +22,8 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\AttributedToValidator is a dedicated
  * validator for attributedTo attribute.
  */
-class AttributedToValidator implements ValidatorInterface
+final class AttributedToValidator implements ValidatorInterface
 {
-
     use ListOrObjectTrait;
     use CollectionActorsTrait;
 

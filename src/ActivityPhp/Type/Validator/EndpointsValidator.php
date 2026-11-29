@@ -24,7 +24,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * validator for endpoints attribute.
  * todo with logger
  */
-class EndpointsValidator implements ValidatorInterface
+final class EndpointsValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>
@@ -46,11 +46,8 @@ class EndpointsValidator implements ValidatorInterface
     /**
      * Validate ENDPOINTS value
      *
-     * @param mixed                          $value
-     * @param \ActivityPhp\APObjectInterface $container
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
-     * @return bool
      */
     public function validate(mixed $value, APObjectInterface $container): bool
     {
@@ -73,7 +70,6 @@ class EndpointsValidator implements ValidatorInterface
      *
      * @param array<string,string> $item
      *
-     * @return bool
      */
     protected function validateObject(array $item): bool
     {
@@ -81,13 +77,6 @@ class EndpointsValidator implements ValidatorInterface
         return array_all($item, fn ($value, $key) => false !== $this->validateEndpointItem($key, $value));
     }
 
-    /**
-     *
-     * @param mixed $key
-     * @param mixed $value
-     *
-     * @return bool
-     */
     private function validateEndpointItem(mixed $key, mixed $value): bool
     {
         // todo log wrong allowed

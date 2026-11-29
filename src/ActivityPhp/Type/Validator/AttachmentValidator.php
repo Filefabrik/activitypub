@@ -22,9 +22,8 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\AttachmentValidator is a dedicated
  * validator for attachment attribute.
  */
-class AttachmentValidator implements ValidatorInterface
+final class AttachmentValidator implements ValidatorInterface
 {
-
     use ListOrObjectTrait;
     use AttachmentTrait;
 

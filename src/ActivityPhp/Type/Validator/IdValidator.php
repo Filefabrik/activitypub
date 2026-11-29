@@ -21,7 +21,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\IdValidator is a dedicated
  * validator for id attribute.
  */
-class IdValidator implements ValidatorInterface
+final class IdValidator implements ValidatorInterface
 {
     /**
      * Validate an ID attribute value

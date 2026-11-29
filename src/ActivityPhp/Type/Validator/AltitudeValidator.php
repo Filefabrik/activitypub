@@ -20,7 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\AltitudeValidator is a dedicated
  * validator for altitude attribute.
  */
-class AltitudeValidator implements ValidatorInterface
+final class AltitudeValidator implements ValidatorInterface
 {
     /**
      * Validate an ALTITUDE attribute value

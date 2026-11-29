@@ -20,7 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\ActorValidator is a dedicated
  * validator for actor attribute.
  */
-class ActorValidator implements ValidatorInterface
+final class ActorValidator implements ValidatorInterface
 {
     use ActorTrait;
 }

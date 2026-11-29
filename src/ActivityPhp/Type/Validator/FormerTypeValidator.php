@@ -23,7 +23,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\FormerTypeValidator is a dedicated
  * validator for formerType attribute.
  */
-class FormerTypeValidator implements ValidatorInterface
+final class FormerTypeValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>

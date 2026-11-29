@@ -20,8 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\RelationshipValidator is a dedicated
  * validator for relationship attribute.
  */
-class RelationshipValidator implements ValidatorInterface
+final class RelationshipValidator implements ValidatorInterface
 {
     use SubjectTrait;
 }
-

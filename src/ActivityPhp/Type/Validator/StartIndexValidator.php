@@ -22,12 +22,12 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\StartIndexValidator is a dedicated
  * validator for startIndex attribute.
  */
-class StartIndexValidator implements ValidatorInterface
+final class StartIndexValidator implements ValidatorInterface
 {
     /**
      * Validate startIndex value
      *
-     * @param int   $value
+     * @param int $value
      * @param mixed $container An OrderedCollectionPage
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException

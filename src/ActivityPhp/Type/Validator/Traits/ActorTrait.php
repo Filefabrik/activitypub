@@ -54,12 +54,10 @@ trait ActorTrait
     protected function validateObjectCollection(array $collection): bool
     {
         foreach ($collection as $item) {
-            if (is_array($item) && $this->validateObject($item)) {
+            if ((is_array($item) || $item instanceof APObjectInterface) && $this->validateObject($item)) {
                 continue;
             }
-            if (is_object($item) && $this->validateObject($item)) {
-                continue;
-            }
+            
             if (is_string($item) && Util::validateUrl($item)) {
                 continue;
             }
@@ -74,8 +72,11 @@ trait ActorTrait
      *
      * Validate an Actor object type
      *
+     * @param \ActivityPhp\APObjectInterface|array<APObjectInterface> $item
+     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @return bool
      */
     protected function validateObject(APObjectInterface|array $item): bool
     {

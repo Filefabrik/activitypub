@@ -20,7 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\PrevValidator is a dedicated
  * validator for prev attribute.
  */
-class PrevValidator implements ValidatorInterface
+final class PrevValidator implements ValidatorInterface
 {
     use NextTrait;
 }

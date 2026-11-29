@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator\Traits;
 
@@ -13,7 +15,7 @@ trait CurrentTrait
      * Validate a current attribute value
      *
      * @param string $value
-     * @param mixed  $container
+     * @param mixed $container
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub

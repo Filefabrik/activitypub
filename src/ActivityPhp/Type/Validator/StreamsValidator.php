@@ -22,7 +22,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\StreamsValidator is a dedicated
  * validator for streams attribute.
  */
-class StreamsValidator implements ValidatorInterface
+final class StreamsValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>

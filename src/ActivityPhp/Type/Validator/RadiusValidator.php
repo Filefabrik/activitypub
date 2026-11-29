@@ -23,7 +23,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\RadiusValidator is a dedicated
  * validator for radius attribute.
  */
-class RadiusValidator implements ValidatorInterface
+final class RadiusValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>

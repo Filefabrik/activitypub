@@ -20,7 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\AccuracyValidator is a dedicated
  * validator for accuracy attribute.
  */
-class AccuracyValidator implements ValidatorInterface
+final class AccuracyValidator implements ValidatorInterface
 {
     /**
      * Validate an ACCURACY attribute value

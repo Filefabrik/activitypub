@@ -23,7 +23,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\RelValidator is a dedicated
  * validator for rel attribute.
  */
-class RelValidator implements ValidatorInterface
+final class RelValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>

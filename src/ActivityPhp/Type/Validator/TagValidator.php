@@ -22,9 +22,8 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\TagValidator is a dedicated
  * validator for tag attribute.
  */
-class TagValidator implements ValidatorInterface
+final class TagValidator implements ValidatorInterface
 {
-
     use ObjectCollectionTrait;
     use CollectionItemsTrait;
 

@@ -20,7 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\NextValidator is a dedicated
  * validator for next attribute.
  */
-class NextValidator implements ValidatorInterface
+final class NextValidator implements ValidatorInterface
 {
     use NextTrait;
 }

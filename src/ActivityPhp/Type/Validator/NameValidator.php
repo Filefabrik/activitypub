@@ -21,13 +21,13 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\NameValidator is a dedicated
  * validator for name attribute.
  */
-class NameValidator implements ValidatorInterface
+final class NameValidator implements ValidatorInterface
 {
     /**
      * Validate a name attribute value
      *
      * @param string|null $value
-     * @param mixed       $container
+     * @param mixed $container
      */
     public function validate(mixed $value, APObjectInterface $container): bool
     {

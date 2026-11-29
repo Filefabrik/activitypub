@@ -24,12 +24,12 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\PartOfValidator is a dedicated
  * validator for partOf attribute.
  */
-class PartOfValidator implements ValidatorInterface
+final class PartOfValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>
      */
-    public static array $expectedClasses = [CollectionPage::class, OrderedCollectionPage::class,];
+    public static array $expectedClasses = [CollectionPage::class, OrderedCollectionPage::class];
 
     /**
      * Validate a partOf value

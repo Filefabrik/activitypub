@@ -20,7 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\ContentValidator is a dedicated
  * validator for content attribute.
  */
-class ContentValidator implements ValidatorInterface
+final class ContentValidator implements ValidatorInterface
 {
     /**
      * Validate a content attribute value

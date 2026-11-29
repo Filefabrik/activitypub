@@ -20,7 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\SubjectValidator is a dedicated
  * validator for subject attribute.
  */
-class SubjectValidator implements ValidatorInterface
+final class SubjectValidator implements ValidatorInterface
 {
     use SubjectTrait;
 }

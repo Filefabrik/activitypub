@@ -23,7 +23,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\HreflangValidator is a dedicated
  * validator for hreflang attribute.
  */
-class HreflangValidator implements ValidatorInterface
+final class HreflangValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>

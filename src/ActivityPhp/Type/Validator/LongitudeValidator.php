@@ -23,7 +23,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\LongitudeValidator is a dedicated
  * validator for longitude attribute.
  */
-class LongitudeValidator implements ValidatorInterface
+final class LongitudeValidator implements ValidatorInterface
 {
     /**
      * @var array<int,class-string<APObjectInterface>>

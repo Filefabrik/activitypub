@@ -22,7 +22,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\UnitsValidator is a dedicated
  * validator for units attribute.
  */
-class UnitsValidator implements ValidatorInterface
+final class UnitsValidator implements ValidatorInterface
 {
     /**
      * Validate units value

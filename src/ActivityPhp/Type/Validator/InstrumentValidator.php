@@ -20,7 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\InstrumentValidator is a dedicated
  * validator for instrument attribute.
  */
-class InstrumentValidator implements ValidatorInterface
+final class InstrumentValidator implements ValidatorInterface
 {
     use ActorTrait;
 }

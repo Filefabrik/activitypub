@@ -22,7 +22,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\AnyOfValidator is a dedicated
  * validator for anyOf attribute.
  */
-class AnyOfValidator implements ValidatorInterface
+final class AnyOfValidator implements ValidatorInterface
 {
     use AnyOfTrait;
 

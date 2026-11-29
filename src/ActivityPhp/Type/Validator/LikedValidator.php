@@ -22,7 +22,7 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\LikedValidator is a dedicated
  * validator for liked attribute.
  */
-class LikedValidator implements ValidatorInterface
+final class LikedValidator implements ValidatorInterface
 {
     use FollowersTrait;
 
