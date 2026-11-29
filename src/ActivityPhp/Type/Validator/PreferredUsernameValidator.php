@@ -15,7 +15,7 @@ namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\AbstractActor;
-use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\Validator\Traits\StringTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -23,9 +23,14 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\PreferredUsernameValidator is a dedicated
  * validator for preferredUsername attribute.
  */
-class PreferredUsernameValidator implements ValidatorInterface
+final class PreferredUsernameValidator implements ValidatorInterface
 {
     use StringTrait;
+
+    /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [AbstractActor::class];
 
     /**
      * Validate preferredUsername value
@@ -39,7 +44,7 @@ class PreferredUsernameValidator implements ValidatorInterface
     public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an Actor
-        Util::subclassOfStrict($container, AbstractActor::class);
+        AbstractValidator::isSubclass(self::class, $container);
 
         return $this->validateString($value);
     }

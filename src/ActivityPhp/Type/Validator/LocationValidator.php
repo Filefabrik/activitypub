@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Validator\Traits\InReplyToTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -26,10 +27,15 @@ final class LocationValidator implements ValidatorInterface
     use InReplyToTrait;
 
     /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [AbstractObjectType::class];
+
+    /**
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         return $this->_validate($value, $container);
     }

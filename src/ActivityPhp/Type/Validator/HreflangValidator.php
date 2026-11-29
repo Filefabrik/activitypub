@@ -16,6 +16,7 @@ namespace ActivityPhp\Type\Validator;
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -25,14 +26,19 @@ use ActivityPhp\Type\ValidatorInterface;
 class HreflangValidator implements ValidatorInterface
 {
     /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [Link::class];
+
+    /**
      * Validate href value
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Link
-        Util::subclassOfStrict($container, Link::class);
+        AbstractValidator::isSubclass(self::class, $container);
 
         // Must be a valid URL
         return Util::validateBcp47($value);

@@ -17,6 +17,7 @@ use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -25,6 +26,11 @@ use ActivityPhp\Type\ValidatorInterface;
  */
 final class UrlValidator implements ValidatorInterface
 {
+    /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [AbstractObjectType::class];
+
     /**
      * Validate url value
      *
@@ -35,7 +41,7 @@ final class UrlValidator implements ValidatorInterface
     public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an ObjectType
-        Util::subclassOfStrict($container, AbstractObjectType::class);
+        AbstractValidator::isSubclass(self::class, $container);
 
         // Must be a valid URL
         if (is_array($value) && is_int(key($value))) {

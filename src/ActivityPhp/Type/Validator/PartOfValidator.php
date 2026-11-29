@@ -17,6 +17,7 @@ use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\CollectionPage;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -26,27 +27,20 @@ use ActivityPhp\Type\ValidatorInterface;
 class PartOfValidator implements ValidatorInterface
 {
     /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [CollectionPage::class, OrderedCollectionPage::class,];
+
+    /**
      * Validate a partOf value
      *
-     * @param string|array|object $value
-     * @param object              $container
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container is CollectionPage or OrderedCollectionPage type
-        Util::subclassOfStrict(
-            $container,
-            [
-                CollectionPage::class,
-                OrderedCollectionPage::class,
-            ],
-
-        );
+        AbstractValidator::isSubclass(self::class, $container);
 
         // URL
         if (is_string($value)) {
@@ -59,8 +53,7 @@ class PartOfValidator implements ValidatorInterface
 
         // Link or Collection
         if (is_object($value)) {
-            return Util::validateLink($value)
-                || Util::validateCollection($value);
+            return Util::validateLink($value) || Util::validateCollection($value);
         }
 
         return false;

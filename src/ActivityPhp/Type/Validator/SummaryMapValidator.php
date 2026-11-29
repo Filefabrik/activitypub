@@ -21,17 +21,16 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\SummaryMapValidator is a dedicated
  * validator for summaryMap attribute.
  */
-class SummaryMapValidator implements ValidatorInterface
+final class SummaryMapValidator implements ValidatorInterface
 {
-
     use MapTrait;
 
     /**
      * Validate a summaryMap attribute value
-
+     *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         return $this->validateMap('summary', $value, $container);
     }

@@ -30,7 +30,7 @@ class UnitsValidator implements ValidatorInterface
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container must be Place
         Util::subclassOfStrict($container, Place::class);

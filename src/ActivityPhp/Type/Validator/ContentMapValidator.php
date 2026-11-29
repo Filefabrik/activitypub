@@ -21,20 +21,16 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\ContentMapValidator is a dedicated
  * validator for contentMap attribute.
  */
-class ContentMapValidator implements ValidatorInterface
+final class ContentMapValidator implements ValidatorInterface
 {
-
     use MapTrait;
 
     /**
      * Validate a contentMap value
      *
-     * @param string $value
-     * @param mixed  $container
-     *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         return $this->validateMap('content', $value, $container);
     }

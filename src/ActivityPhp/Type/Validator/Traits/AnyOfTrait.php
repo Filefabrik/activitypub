@@ -3,6 +3,7 @@
 namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 
 trait AnyOfTrait
 {
@@ -12,18 +13,14 @@ trait AnyOfTrait
     /**
      * Validate an ANYOF attribute value
      *
-     * @param mixed $value
-     * @param mixed $container An object
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
-     * @return bool
      * @todo Choices can contain Indirect references.
      *       This validation should validate this kind of usage.
      */
     private function _validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Question type
-        $this->isSubclass($container);
+        AbstractValidator::isSubclass(self::class, $container);
 
         // A collection
         if (!is_array($value)) {

@@ -16,14 +16,20 @@ namespace ActivityPhp\Type\Validator;
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\Activity\Question;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\ClosedValidator is a dedicated
  * validator for closed attribute.
  */
-class ClosedValidator implements ValidatorInterface
+final class ClosedValidator implements ValidatorInterface
 {
+    /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [Question::class];
+
     /**
      * Validate an CLOSED attribute value
      *
@@ -34,7 +40,7 @@ class ClosedValidator implements ValidatorInterface
     public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Question type
-        Util::subclassOfStrict($container, Question::class);
+        AbstractValidator::isSubclass(self::class, $container);
 
         // Can be a boolean
         if (is_bool($value)) {
@@ -42,13 +48,12 @@ class ClosedValidator implements ValidatorInterface
         }
 
         if (is_string($value)) {
-            // Can be a datetime
-            if (Util::validateDatetime($value)) {
-                return true;
-            }
-
-            // Can be an URL
-            if (Util::validateUrl($value)) {
+            if (
+                // Can be a datetime
+                Util::validateDatetime($value) ||
+                // Can be an URL
+                Util::validateUrl($value)
+            ) {
                 return true;
             }
         }
@@ -58,7 +63,7 @@ class ClosedValidator implements ValidatorInterface
         }
 
         // An Object or a Link
-        if (is_object($value)) {
+        if ($value instanceof APObjectInterface) {
             return Util::validateLink($value) || Util::validateObject($value);
         }
 

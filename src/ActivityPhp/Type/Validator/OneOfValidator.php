@@ -15,7 +15,6 @@ namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\Activity\Question;
-use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\Validator\Traits\AnyOfTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -23,11 +22,14 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\OneOfValidator is a dedicated
  * validator for oneOf attribute.
  */
-class OneOfValidator extends AbstractValidator implements ValidatorInterface
+final class OneOfValidator implements ValidatorInterface
 {
     use AnyOfTrait;
 
-    protected array $expectedClasses = [Question::class];
+    /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [Question::class];
 
     /**
      * @throws \ActivityPhp\Exceptions\ArchitectureException

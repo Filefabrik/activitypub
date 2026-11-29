@@ -32,7 +32,7 @@ class StartIndexValidator implements ValidatorInterface
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container type is OrderedCollectionPage
         Util::subclassOfStrict($container, OrderedCollectionPage::class);

@@ -25,11 +25,8 @@ final class UpdatedValidator implements ValidatorInterface
 {
     use TimeTrait;
 
-    /**
-     * @throws \Exception
-     */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
-        return $this->_validate($value, $container);
+        return $this->_validate($value);
     }
 }

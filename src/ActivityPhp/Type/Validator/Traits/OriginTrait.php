@@ -38,8 +38,7 @@ trait OriginTrait
 
         // Link or Object
         if (is_object($value)) {
-            return Util::validateLink($value)
-                || Util::isObjectType($value);
+            return Util::validateLink($value) || Util::isObjectType($value);
         }
 
         return false;

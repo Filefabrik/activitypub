@@ -3,8 +3,8 @@
 namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\APObjectInterface;
-use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 
 trait InReplyToTrait
 {
@@ -17,8 +17,7 @@ trait InReplyToTrait
      */
     private function _validate(mixed $value, APObjectInterface $container): bool
     {
-        // Container is an ObjectType
-        Util::subclassOfStrict($container, AbstractObjectType::class);
+        AbstractValidator::isSubclass(static::class, $container);
 
         // null
         if (null === $value) {
@@ -36,8 +35,7 @@ trait InReplyToTrait
 
         // Link or Object
         if (is_object($value)) {
-            return Util::validateLink($value)
-                || Util::isObjectType($value);
+            return Util::validateLink($value) || Util::isObjectType($value);
         }
 
         return false;

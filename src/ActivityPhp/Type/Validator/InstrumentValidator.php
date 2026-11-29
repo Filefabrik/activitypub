@@ -13,10 +13,14 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\ActorTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\InstrumentValidator is a dedicated
  * validator for instrument attribute.
  */
-class InstrumentValidator extends ActorValidator
+class InstrumentValidator implements ValidatorInterface
 {
+    use ActorTrait;
 }

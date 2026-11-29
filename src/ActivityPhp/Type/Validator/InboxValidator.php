@@ -18,6 +18,7 @@ use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
 use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -26,6 +27,11 @@ use ActivityPhp\Type\ValidatorInterface;
  */
 class InboxValidator implements ValidatorInterface
 {
+    /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [AbstractActor::class];
+
     /**
      * Validate a inbox attribute value
      *
@@ -38,7 +44,7 @@ class InboxValidator implements ValidatorInterface
     public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an AbstractActor type
-        Util::subclassOfStrict($container, AbstractActor::class);
+        AbstractValidator::isSubclass(self::class, $container);
 
         if (is_string($value)) {
             return Util::validateUrl($value);

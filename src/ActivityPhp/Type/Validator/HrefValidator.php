@@ -17,6 +17,7 @@ use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -26,21 +27,19 @@ use ActivityPhp\Type\ValidatorInterface;
 final class HrefValidator implements ValidatorInterface
 {
     /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [Link::class, AbstractObjectType::class];
+
+    /**
      * Validate href value
-     *
-     * @param string $value
-     * @param mixed  $container An object
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Link or an Object
-        Util::subclassOfStrict(
-            $container,
-            [Link::class, AbstractObjectType::class],
-
-        );
+        AbstractValidator::isSubclass(self::class, $container);
 
         // Must be a valid URL or a valid magnet link
         return Util::validateUrl($value) || Util::validateMagnet($value);

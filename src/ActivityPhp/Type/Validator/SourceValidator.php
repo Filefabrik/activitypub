@@ -16,6 +16,7 @@ namespace ActivityPhp\Type\Validator;
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -25,6 +26,11 @@ use ActivityPhp\Type\ValidatorInterface;
 final class SourceValidator implements ValidatorInterface
 {
     /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [AbstractObjectType::class];
+
+    /**
      * Validate source value
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
@@ -33,11 +39,7 @@ final class SourceValidator implements ValidatorInterface
     public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container is an ObjectType
-        Util::subclassOfStrict(
-            $container,
-            AbstractObjectType::class,
-
-        );
+        AbstractValidator::isSubclass(self::class, $container);
 
         if (is_array($value)) {
             $value = (object)$value;

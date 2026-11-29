@@ -13,10 +13,14 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\ActorTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\TargetValidator is a dedicated
  * validator for target attribute.
  */
-class TargetValidator extends ActorValidator
+final class TargetValidator implements ValidatorInterface
 {
+    use ActorTrait;
 }

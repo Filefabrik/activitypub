@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Validator\Traits\IconTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -24,6 +25,11 @@ use ActivityPhp\Type\ValidatorInterface;
 final class ImageValidator implements ValidatorInterface
 {
     use IconTrait;
+
+    /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [AbstractObjectType::class];
 
     /**
      * @throws \ActivityPhp\Exceptions\ArchitectureException

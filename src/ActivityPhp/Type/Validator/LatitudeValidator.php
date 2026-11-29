@@ -16,6 +16,7 @@ namespace ActivityPhp\Type\Validator;
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Extended\Object\Place;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -25,17 +26,19 @@ use ActivityPhp\Type\ValidatorInterface;
 class LatitudeValidator implements ValidatorInterface
 {
     /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [Place::class];
+
+    /**
      * Validate a latitude attribute value
-     *
-     * @param mixed $value
-     * @param mixed $container An object
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Place
-        Util::subclassOfStrict($container, Place::class);
+        AbstractValidator::isSubclass(self::class, $container);
 
         return Util::between($value, -90, 90);
     }

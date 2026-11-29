@@ -14,8 +14,11 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\Validator\Traits\TimeTrait;
 use ActivityPhp\Type\ValidatorInterface;
+use Exception;
 
 /**
  * \ActivityPhp\Type\Validator\EndTimeValidator is a dedicated
@@ -26,10 +29,17 @@ final class EndTimeValidator implements ValidatorInterface
     use TimeTrait;
 
     /**
-     * @throws \Exception
+     * @var array<int,class-string<APObjectInterface>>
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public static array $expectedClasses = [AbstractObjectType::class];
+
+    /**
+     * @throws Exception
+     */
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
-        return $this->_validate($value, $container);
+        AbstractValidator::isSubclass(self::class, $container);
+
+        return $this->_validate($value);
     }
 }

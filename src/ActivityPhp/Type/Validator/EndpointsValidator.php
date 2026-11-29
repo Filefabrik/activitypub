@@ -24,8 +24,13 @@ use ActivityPhp\Type\ValidatorInterface;
  * validator for endpoints attribute.
  * todo with logger
  */
-class EndpointsValidator extends AbstractValidator implements ValidatorInterface
+class EndpointsValidator implements ValidatorInterface
 {
+    /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [AbstractActor::class];
+
     /**
      * @var array|string[]
      */
@@ -37,26 +42,22 @@ class EndpointsValidator extends AbstractValidator implements ValidatorInterface
         'signClientKey',
         'sharedInbox',
     ];
-    /**
-     * @var \class-string[]
-     */
-    protected array $expectedClasses = [AbstractActor::class];
 
     /**
      * Validate ENDPOINTS value
      *
-     * @param mixed  $value
-     * @param \ActivityPhp\APObjectInterface$container
+     * @param mixed                          $value
+     * @param \ActivityPhp\APObjectInterface $container
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @return bool
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // expect string|array
 
         // Validate that container is an AbstractActor type
-        $this->isSubclass($container);
+        AbstractValidator::isSubclass(self::class, $container);
 
         // A link to a JSON-LD document
         if (is_string($value) && Util::validateUrl($value)) {

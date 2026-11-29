@@ -23,9 +23,12 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\DeletedValidator is a dedicated
  * validator for deleted attribute.
  */
-class DeletedValidator extends AbstractValidator implements ValidatorInterface
+final class DeletedValidator implements ValidatorInterface
 {
-    protected array $expectedClasses = [Tombstone::class];
+    /**
+     * @var array<int,class-string<APObjectInterface>>
+     */
+    public static array $expectedClasses = [Tombstone::class];
 
     /**
      * Validate a DELETED attribute value
@@ -36,7 +39,7 @@ class DeletedValidator extends AbstractValidator implements ValidatorInterface
     public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Tombstone type
-        $this->isSubclass($container);
+        AbstractValidator::isSubclass(self::class, $container);
 
         // MUST be a datetime
         return is_string($value) && Util::validateDatetime($value);

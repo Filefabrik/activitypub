@@ -7,8 +7,8 @@ use PhpCsFixer\Runner\Parallel\ParallelConfigFactory;
 require_once __DIR__.'/vendor/autoload.php';
 
 $finder = PhpCsFixer\Finder::create()
-                           ->in(__DIR__.'/src/Rfc9421')
-                           ->in(__DIR__.'/tests/Rfc9421')
+                           ->in(__DIR__.'/src/ActivityPhp')
+                           ->in(__DIR__.'/tests/ActivityPhp')
 ;
 
 $config = new PhpCsFixer\Config();

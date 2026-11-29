@@ -13,10 +13,14 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\NextTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\PrevValidator is a dedicated
  * validator for prev attribute.
  */
-class PrevValidator extends NextValidator
+class PrevValidator implements ValidatorInterface
 {
+    use NextTrait;
 }

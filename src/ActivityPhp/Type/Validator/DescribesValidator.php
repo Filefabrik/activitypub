@@ -24,12 +24,13 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\DescribesValidator is a dedicated
  * validator for describes attribute.
  */
-final class DescribesValidator extends AbstractValidator implements ValidatorInterface
+final class DescribesValidator implements ValidatorInterface
 {
+
     /**
-     * @var array|\class-string[]
+     * @var array<int,class-string<APObjectInterface>>
      */
-    protected array $expectedClasses = [Profile::class];
+    public static array $expectedClasses = [Profile::class];
 
     /**
      * Validate an DESCRIBES attribute value
@@ -43,7 +44,7 @@ final class DescribesValidator extends AbstractValidator implements ValidatorInt
     public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Tombstone type
-        $this->isSubclass($container);
+        AbstractValidator::isSubclass(self::class, $container);
 
         if (is_object($value)) {
             // MUST be an Object

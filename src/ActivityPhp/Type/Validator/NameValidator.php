@@ -29,7 +29,7 @@ class NameValidator implements ValidatorInterface
      * @param string|null $value
      * @param mixed       $container
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         if (null === $value || '' === $value) {
             return true;

@@ -22,9 +22,8 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\CcValidator is a dedicated
  * validator for cc attribute.
  */
-class CcValidator implements ValidatorInterface
+final class CcValidator implements ValidatorInterface
 {
-
     use ListOrObjectTrait;
     use LinkOrUrlObjectTrait;
 

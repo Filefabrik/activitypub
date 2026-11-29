@@ -25,13 +25,9 @@ class IdValidator implements ValidatorInterface
 {
     /**
      * Validate an ID attribute value
-     *
-     * @param mixed $value
-     * @param mixed $container An object
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
-        return Util::validateUrl($value)
-            || Util::validateOstatusTag($value);
+        return Util::validateUrl($value) || Util::validateOstatusTag($value);
     }
 }

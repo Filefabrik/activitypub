@@ -21,10 +21,12 @@ abstract class AbstractValidator
     }
 
     /**
+     * @param class-string $class
+     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function isSubclass(APObjectInterface $container): void
+    public static function isSubclass(string $class, APObjectInterface $container): void
     {
-        Util::subclassOfStrict($container, $this->expectedClasses);
+        Util::subclassOfStrict($container, $class::$expectedClasses);
     }
 }

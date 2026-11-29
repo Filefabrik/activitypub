@@ -30,7 +30,7 @@ class TotalItemsValidator implements ValidatorInterface
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         // Container type is Collection
         Util::subclassOfStrict($container, Collection::class);

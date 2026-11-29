@@ -6,6 +6,7 @@ namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Util;
+use Closure;
 
 trait ListOrObjectTrait
 {
@@ -14,14 +15,10 @@ trait ListOrObjectTrait
     /**
      * Validate an attribute value
      *
-     * @param mixed                          $value
-     * @param \ActivityPhp\APObjectInterface $container An object
-     * @param callable                       $callback  A dedicated validator
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function validateListOrObject($value, $container, callable $callback): bool
+    private function validateListOrObject($value, \ActivityPhp\APObjectInterface $container, Closure $callback): bool
     {
         Util::subclassOfStrict($container, AbstractObjectType::class);
 

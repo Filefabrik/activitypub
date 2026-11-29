@@ -5,11 +5,12 @@ namespace ActivityPhp\Type\Validator\Traits;
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\OrderedCollection;
-use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 
 trait FollowersTrait
 {
+
     /**
      * Validate a FOLLOWERS attribute value
      *
@@ -20,7 +21,7 @@ trait FollowersTrait
     private function _validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is an AbstractActor type
-        Util::subclassOfStrict($container, AbstractActor::class);
+        AbstractValidator::isSubclass(self::class, $container);
 
         if (is_string($value)) {
             return Util::validateUrl($value);
@@ -39,7 +40,6 @@ trait FollowersTrait
      */
     protected function validateObject($collection): bool
     {
-        return Util::subclassOf($collection, [Collection::class, OrderedCollection::class]) ;
-
+        return Util::subclassOf($collection, [Collection::class, OrderedCollection::class]);
     }
 }

@@ -13,10 +13,15 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
+use ActivityPhp\Type\Validator\Traits\SubjectTrait;
+use ActivityPhp\Type\ValidatorInterface;
+
 /**
  * \ActivityPhp\Type\Validator\RelationshipValidator is a dedicated
  * validator for relationship attribute.
  */
-class RelationshipValidator extends SubjectValidator
+class RelationshipValidator implements ValidatorInterface
 {
+    use SubjectTrait;
 }
+

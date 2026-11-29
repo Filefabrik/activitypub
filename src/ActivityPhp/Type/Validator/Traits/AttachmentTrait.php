@@ -29,6 +29,7 @@ trait AttachmentTrait
 
                 return $item instanceof AbstractObjectType;
             }
+
             return Util::validateUrl($item);
         };
     }

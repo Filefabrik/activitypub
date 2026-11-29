@@ -13,9 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\APObjectInterface;
-use ActivityPhp\Type\Extended\Object\Relationship;
-use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Traits\SubjectTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -24,37 +22,5 @@ use ActivityPhp\Type\ValidatorInterface;
  */
 class SubjectValidator implements ValidatorInterface
 {
-    /**
-     * Validate subject value
-     *
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @throws \ActivityPhp\Exceptions\ArchitectureException
-     */
-    public function validate(mixed $value, APObjectInterface  $container): bool
-    {
-        // Container is a Relationship
-        Util::subclassOfStrict(
-            $container,
-            Relationship::class,
-        );
-
-        // URL
-        if (is_string($value)) {
-            return Util::validateUrl($value);
-        }
-
-        if (is_array($value)) {
-            $value = Util::arrayToType($value);
-        }
-
-        // Link or ObjectType
-        if (is_object($value)) {
-            return Util::validateLink($value)
-                || Util::isObjectType($value);
-        }
-
-        return false;
-    }
+    use SubjectTrait;
 }

@@ -34,7 +34,7 @@ class TagValidator implements ValidatorInterface
      * @param array $value
      * @param mixed $container An Object type
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         if (!count($value)) {
             return true;

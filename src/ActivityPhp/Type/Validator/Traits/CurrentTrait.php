@@ -18,7 +18,7 @@ trait CurrentTrait
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function _validate(mixed $value, APObjectInterface  $container): bool
+    private function _validate(mixed $value, APObjectInterface $container): bool
     {
         // Container must be a Collection
         Util::subclassOfStrict($container, [Collection::class, CollectionInterface::class]);

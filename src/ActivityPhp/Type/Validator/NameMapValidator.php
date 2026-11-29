@@ -21,21 +21,16 @@ use ActivityPhp\Type\ValidatorInterface;
  * \ActivityPhp\Type\Validator\NameMapValidator is a dedicated
  * validator for nameMap attribute.
  */
-class NameMapValidator implements ValidatorInterface
+final class NameMapValidator implements ValidatorInterface
 {
-
     use MapTrait;
 
     /**
-     *
      * Validate a nameMap value
-     *
-     * @param string $value
-     * @param mixed  $container
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, APObjectInterface  $container): bool
+    public function validate(mixed $value, APObjectInterface $container): bool
     {
         return $this->validateMap('name', $value, $container);
     }

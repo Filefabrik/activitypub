@@ -64,6 +64,8 @@ abstract class Util
     }
 
     /**
+     * Make an APObjectInterface if need
+     *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function toAbstractObject(array|APObjectInterface $item): APObjectInterface
