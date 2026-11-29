@@ -33,7 +33,7 @@ class InboxValidator implements ValidatorInterface
      *
      * @todo Support indirect reference for followers attribute?
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is an AbstractActor type
         Util::subclassOf($container, AbstractActor::class, true);

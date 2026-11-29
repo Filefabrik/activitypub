@@ -20,7 +20,7 @@ trait ItemsTrait
      *
      * @throws \Exception
      */
-    private function _validate($value, $container): bool
+    private function _validate(mixed $value, object $container): bool
     {
         // Validate that container is a Collection
         Util::subclassOf(

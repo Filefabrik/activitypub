@@ -20,7 +20,7 @@ trait AnyOfTrait
      * @todo Choices can contain Indirect references.
      *       This validation should validate this kind of usage.
      */
-    private function _validate($value, $container): bool
+    private function _validate(mixed $value, object $container): bool
     {
         // Validate that container is a Question type
         Util::subclassOf($container, Question::class, true);

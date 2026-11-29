@@ -32,7 +32,7 @@ final class PreviewValidator implements ValidatorInterface
      *
      * @throws \Exception
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Container is an ObjectType or a Link
         Util::subclassOf(

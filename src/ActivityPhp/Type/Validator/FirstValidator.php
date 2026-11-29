@@ -24,7 +24,10 @@ final class FirstValidator implements ValidatorInterface
 {
     use CurrentTrait;
 
-    public function validate($value, $container): bool
+    /**
+     * @throws \Exception
+     */
+    public function validate(mixed $value, object $container): bool
     {
         return $this->_validate($value, $container);
     }

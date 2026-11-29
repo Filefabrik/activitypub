@@ -35,7 +35,7 @@ class AttachmentValidator implements ValidatorInterface
      *
      * @throws \Exception
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         if (is_array($value) && !count($value)) {
             return true;

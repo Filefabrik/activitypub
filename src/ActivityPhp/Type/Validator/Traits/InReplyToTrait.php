@@ -17,7 +17,7 @@ trait InReplyToTrait
      * @throws \Exception
      * @throws \Exception
      */
-    private function _validate($value, $container): bool
+    private function _validate(mixed $value, object $container): bool
     {
         // Container is an ObjectType
         Util::subclassOf(

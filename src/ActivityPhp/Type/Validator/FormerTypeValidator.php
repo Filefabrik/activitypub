@@ -29,7 +29,7 @@ class FormerTypeValidator implements ValidatorInterface
      * @param string|object|array $value
      * @param object              $container
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container has an Tombstone type
         Util::subclassOf($container, Tombstone::class, true);

@@ -29,7 +29,7 @@ class TotalItemsValidator implements ValidatorInterface
      * @param int   $value
      * @param mixed $container A Collection
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Container type is Collection
         Util::subclassOf($container, Collection::class, true);

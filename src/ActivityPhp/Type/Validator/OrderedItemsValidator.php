@@ -25,7 +25,7 @@ final class OrderedItemsValidator implements ValidatorInterface
 
     use ItemsTrait;
 
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         return $this->_validate($value, $container);
     }

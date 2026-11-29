@@ -29,7 +29,7 @@ class HreflangValidator implements ValidatorInterface
      * @param string $value
      * @param mixed  $container An object
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is a Link
         Util::subclassOf($container, Link::class, true);

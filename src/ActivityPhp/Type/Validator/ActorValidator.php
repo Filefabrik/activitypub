@@ -33,7 +33,7 @@ class ActorValidator implements ValidatorInterface
      *
      * @throws \Exception
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Can be an indirect link
         if (is_string($value) && Util::validateUrl($value)) {

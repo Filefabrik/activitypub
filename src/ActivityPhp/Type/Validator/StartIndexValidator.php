@@ -29,7 +29,7 @@ class StartIndexValidator implements ValidatorInterface
      * @param int   $value
      * @param mixed $container An OrderedCollectionPage
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Container type is OrderedCollectionPage
         Util::subclassOf($container, OrderedCollectionPage::class, true);

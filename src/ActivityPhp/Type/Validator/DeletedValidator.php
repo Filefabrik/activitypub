@@ -31,7 +31,7 @@ class DeletedValidator implements ValidatorInterface
      *
      * @throws \Exception
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is a Tombstone type
         Util::subclassOf($container, Tombstone::class, true);

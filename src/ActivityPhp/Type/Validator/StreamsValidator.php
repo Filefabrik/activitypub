@@ -29,7 +29,7 @@ class StreamsValidator implements ValidatorInterface
      * @param array  $value
      * @param object $container An object
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is an Actor
         Util::subclassOf($container, AbstractActor::class, true);

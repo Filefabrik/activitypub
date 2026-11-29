@@ -29,7 +29,7 @@ class UnitsValidator implements ValidatorInterface
      * @param string $value
      * @param mixed  $container A Place
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Container must be Place
         Util::subclassOf($container, Place::class, true);

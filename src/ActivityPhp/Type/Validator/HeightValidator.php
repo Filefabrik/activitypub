@@ -31,7 +31,7 @@ class HeightValidator implements ValidatorInterface
      * @param int   $value
      * @param mixed $container An object
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is a Link, an Image or a Document
         Util::subclassOf($container, [Link::class, Image::class, Document::class], true);

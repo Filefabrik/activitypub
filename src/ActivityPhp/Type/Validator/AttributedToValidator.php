@@ -35,7 +35,7 @@ class AttributedToValidator implements ValidatorInterface
      *
      * @throws \Exception
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         return $this->validateListOrObject(
             $value,

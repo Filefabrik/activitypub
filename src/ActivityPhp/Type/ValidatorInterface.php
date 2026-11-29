@@ -19,5 +19,5 @@ namespace ActivityPhp\Type;
  */
 interface ValidatorInterface
 {
-    public function validate($value, $container): bool;
+    public function validate(mixed $value, object $container): bool;
 }

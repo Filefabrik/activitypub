@@ -27,7 +27,7 @@ class ContentValidator implements ValidatorInterface
      * @param string|null $value
      * @param mixed       $container
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Must be a string or null
         return null === $value || is_string($value);

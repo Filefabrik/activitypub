@@ -18,7 +18,7 @@ trait FollowersTrait
      * @throws \Exception
      * @todo Support indirect reference for followers attribute?
      */
-    private function _validate($value, $container): bool
+    private function _validate(mixed $value, object $container): bool
     {
         // Validate that container is an AbstractActor type
         Util::subclassOf($container, AbstractActor::class, true);

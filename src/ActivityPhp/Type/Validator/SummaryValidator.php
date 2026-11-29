@@ -29,7 +29,7 @@ final class SummaryValidator implements ValidatorInterface
      * @param string|null $value
      * @param mixed       $container
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is an ObjectType type
         Util::subclassOf($container, AbstractObjectType::class, true);

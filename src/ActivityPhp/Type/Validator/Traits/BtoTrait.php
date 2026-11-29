@@ -15,7 +15,7 @@ trait BtoTrait
      *
 
      */
-    private function _validate($value, $container): bool
+    private function _validate(mixed $value, object $container): bool
     {
         return $this->validateListOrObject(
             $value,

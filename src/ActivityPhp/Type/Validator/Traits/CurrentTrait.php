@@ -17,7 +17,7 @@ trait CurrentTrait
      *
      * @throws Exception
      */
-    private function _validate($value, $container): bool
+    private function _validate(mixed $value, object $container): bool
     {
         // Container must be a Collection
         Util::subclassOf($container, [Collection::class, CollectionInterface::class], true);

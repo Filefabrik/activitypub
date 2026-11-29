@@ -18,7 +18,7 @@ trait IconTrait
      * @todo Implement size checks
      * @todo Support Image objects and Link objects
      */
-    private function _validate($value, $container): bool
+    private function _validate(mixed $value, object $container): bool
     {
         // Validate that container is a ObjectType
         Util::subclassOf($container, AbstractObjectType::class, true);

@@ -29,7 +29,7 @@ final class SourceValidator implements ValidatorInterface
      * @param array|object $value
      * @param object       $container
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Container is an ObjectType
         Util::subclassOf(

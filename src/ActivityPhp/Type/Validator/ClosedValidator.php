@@ -31,7 +31,7 @@ class ClosedValidator implements ValidatorInterface
      *
      * @throws \Exception
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is a Question type
         Util::subclassOf($container, Question::class, true);

@@ -28,7 +28,7 @@ class MediaTypeValidator implements ValidatorInterface
      * @param string $value
      * @param mixed  $container
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         return is_null($value)
             || Util::validateMediaType($value);

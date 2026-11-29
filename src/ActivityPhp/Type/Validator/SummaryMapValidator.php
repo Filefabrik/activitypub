@@ -33,7 +33,7 @@ class SummaryMapValidator implements ValidatorInterface
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         return $this->validateMap('summary', $value, $container);
     }

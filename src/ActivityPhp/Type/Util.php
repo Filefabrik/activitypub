@@ -47,9 +47,9 @@ abstract class Util
      *
      * @param array $item
      *
+     * @throws Exception
      * @return array|AbstractObject An ActivityStreams
      * type or given array if type key is not defined.
-     * @throws Exception
      */
     public static function arrayToType(array $item): AbstractObject|array
     {
@@ -167,8 +167,8 @@ abstract class Util
      * @param bool   $strict  If true throws an \Exception,
      *                        otherwise returns false
      *
-     * @return bool
      * @throws Exception if a property is not set
+     * @return bool
      */
     public static function hasProperties(
         object $item,
@@ -237,8 +237,8 @@ abstract class Util
      *
      * @param object $item
      *
-     * @return bool
      * @throws \Exception
+     * @return bool
      */
     public static function isLinkOrUrlObject(object $item): bool
     {
@@ -337,21 +337,18 @@ abstract class Util
      * @param array|string $classes
      * @param bool         $strict If true, throws an exception
      *
-     * @return bool
      * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @return bool
      */
     public static function subclassOf(object $container, array|string $classes, bool $strict = false): bool
     {
-        if (!is_array($classes)) {
-            $classes = [$classes];
-        }
+        $classes = (array)$classes;
 
-        if (
-            array_any($classes, fn ($class) => get_class($container) === $class
-                || is_subclass_of($container, $class)
-                || self::implementsCheck($container, $class))
+        $check = array_any($classes, fn ($class) => self::isSameClass($container, $class)
+            || self::isSubClass($container, $class)
+            || self::isClassImplements($container, $class));
 
-        ) {
+        if ($check) {
             return true;
         }
 
@@ -368,10 +365,20 @@ abstract class Util
         return false;
     }
 
-    private static function implementsCheck($container, $class)
+    private static function isSameClass(object $container, string $class): bool
     {
-        if (class_exists($class) && $impl = class_implements($class)) {
-            return $impl && in_array($container, $impl);
+        return get_class($container) === $class;
+    }
+
+    private static function isSubClass(object $container, string $class): bool
+    {
+        return is_subclass_of($container, $class);
+    }
+
+    private static function isClassImplements(object $container, string $class): bool
+    {
+        if (class_exists($class) && ($impl = class_implements($class))) {
+            return in_array($container, $impl, true);
         }
 
         return false;

@@ -29,7 +29,7 @@ final class GeneratorValidator implements ValidatorInterface
      * @param string|object|array $value
      * @param object              $container
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container has an ObjectType type
         Util::subclassOf($container, AbstractObjectType::class, true);

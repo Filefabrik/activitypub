@@ -32,7 +32,7 @@ class RelValidator implements ValidatorInterface
      * @throws \Exception
      * @throws \Exception
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is a Link
         Util::subclassOf($container, Link::class, true);

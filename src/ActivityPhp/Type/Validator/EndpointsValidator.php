@@ -20,6 +20,7 @@ use ActivityPhp\Type\ValidatorInterface;
 /**
  * \ActivityPhp\Type\Validator\EndpointsValidator is a dedicated
  * validator for endpoints attribute.
+ * todo with logger
  */
 class EndpointsValidator implements ValidatorInterface
 {
@@ -43,7 +44,7 @@ class EndpointsValidator implements ValidatorInterface
      *
      * @throws \Exception
      */
-    public function validate($value, $container): bool
+    public function validate(mixed $value, object $container): bool
     {
         // Validate that container is an AbstractActor type
         Util::subclassOf($container, AbstractActor::class, true);
@@ -79,6 +80,7 @@ class EndpointsValidator implements ValidatorInterface
      */
     private function validateEndpointItem(mixed $key, mixed $value): bool
     {
+        // todo log wrong allowed
         if (is_string($key) && is_string($value) && in_array($key, self::$endpoints, true)) {
             return Util::validateUrl($value);
         }
