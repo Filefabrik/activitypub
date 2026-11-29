@@ -23,20 +23,13 @@ use Psr\Cache\InvalidArgumentException;
  */
 abstract class CacheHelper // implements CacheInterface
 {
-    /**
-     * @var null|CacheItemPoolInterface
-     */
     protected static ?CacheItemPoolInterface $pool;
 
-    /**
-     * @var null|CacheConfiguration
-     */
     protected static ?CacheConfiguration $config;
 
     /**
      * Inject a cache pool
      *
-     * @param CacheConfiguration $config
      *
      * @throws Exception
      */
@@ -49,7 +42,6 @@ abstract class CacheHelper // implements CacheInterface
     /**
      * Set a cache item
      *
-     * @param string $key
      * @param mixed  $value
      *
      * @throws \Psr\Cache\InvalidArgumentException
@@ -57,7 +49,7 @@ abstract class CacheHelper // implements CacheInterface
      */
     public static function set(string $key, $value)
     {
-        if (null !== self::$pool) {
+        if (self::$pool instanceof \Psr\Cache\CacheItemPoolInterface) {
             $item = self::$pool->getItem(
                 self::key($key),
             );
@@ -71,10 +63,6 @@ abstract class CacheHelper // implements CacheInterface
 
     /**
      * Normalize hash keys
-     *
-     * @param string $value
-     *
-     * @return string
      */
     private static function key(string $value): string
     {
@@ -84,14 +72,12 @@ abstract class CacheHelper // implements CacheInterface
     /**
      * Get a cache item content
      *
-     * @param string $key
      *
      * @throws \Psr\Cache\InvalidArgumentException
-     * @return mixed
      */
     public static function get(string $key): mixed
     {
-        if (null !== self::$pool) {
+        if (self::$pool instanceof \Psr\Cache\CacheItemPoolInterface) {
             return self::$pool->getItem(
                 self::key($key),
             )
@@ -103,10 +89,8 @@ abstract class CacheHelper // implements CacheInterface
     /**
      * Check that a cache item exists
      *
-     * @param string $key
      *
      * @throws InvalidArgumentException
-     * @return bool
      */
     public static function has(string $key): bool
     {

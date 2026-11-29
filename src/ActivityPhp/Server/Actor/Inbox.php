@@ -34,12 +34,10 @@ class Inbox extends AbstractBox
      * Todo, with old signing must also configurable
      *
      *
-     * @param \Psr\Http\Message\RequestInterface $request
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Exception
-     * @return \GuzzleHttp\Psr7\Response
      */
     public function post(RequestInterface $request): Response
     {
@@ -100,11 +98,9 @@ class Inbox extends AbstractBox
     }
 
     /**
-     * @param \Psr\Http\Message\RequestInterface $request
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Response
      */
     private function verifySignature(RequestInterface $request): Response
     {

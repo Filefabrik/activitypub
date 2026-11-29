@@ -11,8 +11,8 @@ final class ValueExceptionActivityPub extends AbstractActivityPubException
     {
         try {
             $message = json_encode($attributes, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
-        } catch (JsonException $e) {
-            return new self(sprintf("Decoding Error: %s\n%s", $exception->getMessage(), $e->getMessage()));
+        } catch (JsonException $jsonException) {
+            return new self(sprintf("Decoding Error: %s\n%s", $exception->getMessage(), $jsonException->getMessage()));
         }
 
         return new self(sprintf("%s\n%s", $exception->getMessage(), $message));

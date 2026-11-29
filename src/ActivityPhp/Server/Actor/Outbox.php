@@ -38,11 +38,10 @@ final class Outbox extends AbstractBox
      * @throws \Exception
      * @throws \Exception
      * @throws \Exception
-     * @return void|\ActivityPhp\Type\Core\OrderedCollection
      */
-    public function get()
+    public function get(): ?\ActivityPhp\Type\Core\OrderedCollection
     {
-        if (null !== $this->orderedCollection) {
+        if ($this->orderedCollection instanceof \ActivityPhp\Type\Core\OrderedCollection) {
             return $this->orderedCollection;
         }
 
@@ -64,7 +63,7 @@ final class Outbox extends AbstractBox
                          )
             ;
 
-            return;
+            return null;
         }
 
         $this->orderedCollection = Type::create(
@@ -165,7 +164,7 @@ final class Outbox extends AbstractBox
 
         if (!class_exists($handler)) {
             throw new \RuntimeException(
-                sprintf('No handler has been defined for this activity \'%s\'', $activity->type),
+                sprintf("No handler has been defined for this activity '%s'", $activity->type),
             );
         }
 

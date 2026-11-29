@@ -46,7 +46,6 @@ final class HttpConfiguration extends AbstractConfiguration
     /**
      * Dispatch configuration parameters
      *
-     * @param array $params
      */
     public function __construct(array $params = [])
     {
@@ -71,23 +70,23 @@ final class HttpConfiguration extends AbstractConfiguration
         $host   = Server::server()
                         ->config('instance.host')
         ;
-        $port   = Server::server()
-                        ->config('instance.port')
+        $port   = (int)Server::server()
+                             ->config('instance.port')
         ;
 
-        if ($port == 443 && $scheme == 'https') {
-            $port = null;
+        if (443 === $port && 'https' === $scheme) {
+            $port = 0;
         }
 
-        if ($port == 80 && $scheme == 'http') {
-            $port = null;
+        if (80 === $port && 'http' === $scheme) {
+            $port = 0;
         }
 
         $url = sprintf(
             '%s://%s%s',
             $scheme,
             $host,
-            is_null($port) ? '' : ":{$port}",
+            0 === $port ? '' : ":{$port}",
         );
 
         return sprintf(

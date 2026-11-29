@@ -20,20 +20,11 @@ use Exception;
 class LikeHandler extends AbstractHandler
 {
     /**
-     * @var \ActivityPhp\Type\Core\AbstractActivity
-     */
-    private AbstractActivity $activity;
-
-    /**
      * Constructor
-     *
-     * @param \ActivityPhp\Type\Core\AbstractActivity $activity
      */
-    public function __construct(AbstractActivity $activity)
+    public function __construct(private readonly AbstractActivity $activity)
     {
         parent::__construct();
-
-        $this->activity = $activity;
     }
 
     /**

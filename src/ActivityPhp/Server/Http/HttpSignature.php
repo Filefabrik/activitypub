@@ -39,7 +39,7 @@ final class HttpSignature
      *
      * @var array
      */
-    private $allowedKeys = [
+    private array $allowedKeys = [
         'keyId',
         'algorithm', // optional
         'headers',   // optional

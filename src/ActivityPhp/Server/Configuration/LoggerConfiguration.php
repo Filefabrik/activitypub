@@ -40,6 +40,8 @@ final class LoggerConfiguration extends AbstractConfiguration
      * Dispatch configuration parameters
      *
      * @param array $params
+     *
+     * @throws \Exception
      */
     public function __construct(array $params = [])
     {
@@ -49,13 +51,13 @@ final class LoggerConfiguration extends AbstractConfiguration
     /**
      * Create logger instance
      *
-     * @return LoggerInterface
      * @throws Exception
+     * @return LoggerInterface
      */
     public function createLogger(): LoggerInterface
     {
         if (!class_exists($this->driver)) {
-            throw new Exception(
+            throw new \RuntimeException(
                 "Logger driver does not exist. Given='{$this->driver}'",
             );
         }

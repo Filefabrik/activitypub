@@ -11,37 +11,28 @@
 
 namespace ActivityPhp\Server\Activity;
 
-use ActivityPhp\Type\Core\AbstractActivity;
+use Exception;
 
 /**
  * A Creation activity handler
  */
-class CreateHandler extends AbstractHandler
+final class CreateHandler extends AbstractHandler
 {
     /**
-     * @var \ActivityPhp\Type\Core\AbstractActivity
-     */
-    private $activity;
-
-    /**
      * Constructor
-     *
-     * @param \ActivityPhp\Type\Core\AbstractActivity $activity
      */
-    public function __construct(AbstractActivity $activity)
+    public function __construct(private readonly \ActivityPhp\Type\Core\AbstractActivity $activity)
     {
         parent::__construct();
-
-        $this->activity = $activity;
     }
 
     /**
      * Handle activity
      *
-     * @throws \Exception
+     * @throws Exception
      * @return $this
      */
-    public function handle(): static
+    public function handle(): self
     {
         $res = $this->getResponse()
                     ->withStatus(201)

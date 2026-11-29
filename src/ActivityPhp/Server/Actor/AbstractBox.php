@@ -109,7 +109,6 @@ abstract class AbstractBox
      *
      * @throws \Exception
      * @throws \Exception
-     * @return string
      * @todo Handle non local actors
      */
     protected function actorUrl(): string
