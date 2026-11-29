@@ -37,7 +37,7 @@ abstract class AbstractActivityAbstract extends AbstractActivity
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-object-term
      *
-     * @var string | AbstractObjectType| Link | null
+     * @var string |AbstractObjectType|Link |null
      */
     protected Link|string|null|AbstractObjectType $object = null;
 }

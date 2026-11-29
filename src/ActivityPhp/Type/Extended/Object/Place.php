@@ -90,7 +90,7 @@ final class Place extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-units
      *
-     * "cm" | " feet" | " inches" | " km" | " m" | " miles" | xsd:anyURI
+     * "cm" |" feet" |" inches" |" km" |" m" |" miles" |xsd:anyURI
      *
      * @var string
      */

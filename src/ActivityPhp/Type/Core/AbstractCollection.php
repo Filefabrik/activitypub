@@ -52,7 +52,7 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-items
      *
-     * @var Link| array<Link>| array<ObjectType>
+     * @var Link|array<Link>|array<ObjectType>
      */
     protected Link|array $items = [];
 
@@ -62,7 +62,7 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-items
      *
-     * @var Link| array<Link>| array<ObjectType>
+     * @var Link|array<Link>|array<ObjectType>
      */
     protected Link|array $orderedItems = [];
 

@@ -148,8 +148,8 @@ abstract class Dialect
         }
 
         /* ---------------------------------------------------------
-         | Push definition into definitions
-         | --------------------------------------------------------- */
+         |Push definition into definitions
+         |--------------------------------------------------------- */
         // Extend Types properties
         foreach ($definition as $types => $properties) {
             $xpt = explode('|', $types);

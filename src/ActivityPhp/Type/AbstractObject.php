@@ -25,6 +25,7 @@ use function array_key_exists;
  * \ActivityPhp\Type\ObjectAbstract is an abstract class for all
  * Activity Streams Core Types.
  * todo make _props as a separate class to prevent from overhead
+ * todo this class should be the driver behind the deeper abstracted. The deeper classes only contains class vars they are used as structural
  *
  * @see https://www.w3.org/TR/activitystreams-core/#model
  */
@@ -301,6 +302,7 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Standard setter method
      * - Perform content validation if a validator exists
+     * todo: Notice, nothing will be set into the abstracted vars, all is set into the _props!!!!
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return $this

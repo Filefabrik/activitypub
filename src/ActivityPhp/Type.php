@@ -84,6 +84,7 @@ abstract class Type
         } catch (ValueExceptionActivityPub $exception) {
             throw ValueExceptionActivityPub::jsonMessage($attributes, $exception);
         }
+        // constructs the class without arguments because in the types are no __constructors
         if (is_string($class)) {
             $class = new $class();
         }

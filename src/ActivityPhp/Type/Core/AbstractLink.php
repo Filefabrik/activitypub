@@ -84,7 +84,7 @@ abstract class AbstractLink extends AbstractObject
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-preview
      *
-     * @var string|Object|Link| null
+     * @var string|Object|Link|null
      */
     protected $preview;
 

@@ -16,7 +16,7 @@ trait TraitCollectionPage
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-partof
      *
-     * @var string| Link| Collection| null
+     * @var string|Link|Collection|null
      */
     protected Link|string|Collection|null $partOf = null;
     /**
@@ -24,7 +24,7 @@ trait TraitCollectionPage
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-next
      *
-     * @var string| Link| CollectionPage| null
+     * @var string|Link|CollectionPage|null
      */
     protected Link|string|CollectionPage|null $next = null;
 
@@ -33,7 +33,7 @@ trait TraitCollectionPage
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-prev
      *
-     * @var string| Link| CollectionPage| null
+     * @var string|Link|CollectionPage|null
      */
     protected Link|string|CollectionPage|null $prev = null;
 }

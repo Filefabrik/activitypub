@@ -37,7 +37,7 @@ abstract class AbstractActivity extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-actor
      *
-     * @var string| \ActivityPhp\Type\Extended\AbstractActor    | array<Actor>| array<Link>  | Link
+     * @var string|\ActivityPhp\Type\Extended\AbstractActor|array<Actor>|array<Link>|Link
      */
     protected Link|string|array|null|AbstractActor $actor = null;
 
@@ -52,7 +52,7 @@ abstract class AbstractActivity extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-target
      *
-     * @var string| AbstractObjectType| array<AbstractObjectType>| Link| array<Link>
+     * @var string|AbstractObjectType|array<AbstractObjectType>|Link|array<Link>
      */
     protected Link|string|array|null|AbstractObjectType $target = null;
 
@@ -64,7 +64,7 @@ abstract class AbstractActivity extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-result
      *
-     * @var string| AbstractObjectType| Link| null
+     * @var string|AbstractObjectType|Link|null
      */
     protected Link|string|null|AbstractObjectType $result = null;
 
@@ -78,7 +78,7 @@ abstract class AbstractActivity extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-origin
      *
-     * @var string| AbstractObjectType| Link| null
+     * @var string|AbstractObjectType|Link|null
      */
     protected Link|string|null|AbstractObjectType $origin = null;
 
@@ -88,7 +88,7 @@ abstract class AbstractActivity extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-instrument
      *
-     * @var string| AbstractObjectType| Link| null
+     * @var string|AbstractObjectType|Link|null
      */
     protected Link|string|null|AbstractObjectType $instrument = null;
 }

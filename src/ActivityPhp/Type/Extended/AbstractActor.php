@@ -29,7 +29,7 @@ abstract class AbstractActor extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitypub/#inbox
      *
-     * @var null|OrderedCollection| OrderedCollectionPage
+     * @var null|OrderedCollection|OrderedCollectionPage
      */
     protected null|OrderedCollection|OrderedCollectionPage $inbox = null;
 
@@ -49,7 +49,7 @@ abstract class AbstractActor extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitypub/#following
      *
-     * @var null|OrderedCollection| OrderedCollectionPage
+     * @var null|OrderedCollection|OrderedCollectionPage
      */
     protected null|OrderedCollection|OrderedCollectionPage $following = null;
 
