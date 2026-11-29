@@ -19,6 +19,7 @@ use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
+use RuntimeException;
 
 /**
  * A server-oriented actor object
@@ -67,7 +68,7 @@ final class Actor
         }
 
         if (null === $url) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 'Invalid Actor handle: '.print_r($handle, true),
             );
         }

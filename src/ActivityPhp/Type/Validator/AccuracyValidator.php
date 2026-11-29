@@ -22,6 +22,7 @@ use ActivityPhp\Type\ValidatorInterface;
  */
 final class AccuracyValidator implements ValidatorInterface
 {
+
     /**
      * Validate an ACCURACY attribute value
      */
@@ -31,4 +32,5 @@ final class AccuracyValidator implements ValidatorInterface
             && (float)$value >= 0
             && (float)$value <= 100.0;
     }
+
 }

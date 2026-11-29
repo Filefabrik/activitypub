@@ -11,6 +11,7 @@
 
 namespace ActivityPhp\Server\Activity;
 
+use ActivityPhp\Type\Core\AbstractActivity;
 use Exception;
 
 /**
@@ -21,7 +22,7 @@ final class CreateHandler extends AbstractHandler
     /**
      * Constructor
      */
-    public function __construct(private readonly \ActivityPhp\Type\Core\AbstractActivity $activity)
+    public function __construct(private readonly AbstractActivity $activity)
     {
         parent::__construct();
     }

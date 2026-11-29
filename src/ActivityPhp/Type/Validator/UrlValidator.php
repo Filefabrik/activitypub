@@ -34,7 +34,6 @@ final class UrlValidator implements ValidatorInterface
     /**
      * Validate url value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */

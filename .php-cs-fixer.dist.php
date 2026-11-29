@@ -41,7 +41,7 @@ return $config
         ],
         'final_class'                                      => true,
         'phpdoc_add_missing_param_annotation'              => ['only_untyped' => true],
-        'phpdoc_align'                                     => ['align' => 'left'],
+        'phpdoc_align'                                     => ['align' => 'vertical'],
         'phpdoc_no_empty_return'                           => true,
         'phpdoc_order'                                     => true,
         'phpdoc_scalar'                                    => true,

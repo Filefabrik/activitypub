@@ -80,8 +80,6 @@ final class Server
     /**
      * Get a configuration handler
      *
-     *
-     *
      * @throws Exception
      */
     public function config(string $parameter): mixed

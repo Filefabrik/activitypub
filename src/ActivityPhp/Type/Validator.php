@@ -38,8 +38,8 @@ abstract class Validator
      * @param mixed  $value
      * @param mixed  $container An object
      *
-     * @return bool
      * @throws ValueExceptionActivityPub if $container is not an object
+     * @return bool
      */
     public static function validate(string $name, mixed $value, mixed $container): bool
     {

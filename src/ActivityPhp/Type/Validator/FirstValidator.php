@@ -25,9 +25,7 @@ final class FirstValidator implements ValidatorInterface
 {
     use CurrentTrait;
 
-    /**
-     *
-     * @throws \ActivityPhp\Exceptions\ArchitectureException
+    /** @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function validate(mixed $value, APObjectInterface $container): bool

@@ -29,9 +29,7 @@ final class ObjectValidator implements ValidatorInterface
     /**
      * Validate an object value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ArchitectureException

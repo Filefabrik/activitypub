@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp;
 
+use RuntimeException;
+
 /**
  * \ActivityPhp\Version handles current version of this package
  */
@@ -48,14 +50,14 @@ abstract class Version
     {
         // Must be readable
         if (!is_readable($filename)) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 "FILE_ERROR Filename '{$filename}' is not readable",
             );
         }
 
         // Must be a file
         if (!is_file($filename)) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 "FILE_ERROR Filename '{$filename}' must be a file",
             );
         }

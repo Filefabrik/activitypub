@@ -33,8 +33,6 @@ class Inbox extends AbstractBox
      * Post a message to current actor
      * Todo, with old signing must also configurable
      *
-     *
-     *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Exception
@@ -97,9 +95,7 @@ class Inbox extends AbstractBox
         return (string)$request->getBody();
     }
 
-    /**
-     *
-     * @throws \GuzzleHttp\Exception\GuzzleException
+    /** @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
      */
     private function verifySignature(RequestInterface $request): Response

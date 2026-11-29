@@ -21,6 +21,7 @@ use ActivityPhp\Utils\JsonDecode;
 use DateInterval;
 use DateTime;
 use Exception;
+use JsonException;
 
 /**
  * \ActivityPhp\Type\Util is an abstract class for
@@ -46,8 +47,6 @@ abstract class Util
 
     /**
      * Transform an array into an ActivityStreams type
-     *
-     * @param array $item
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return array|APObjectInterface An ActivityStreams     * type or given array if type key is not defined.
@@ -117,50 +116,39 @@ abstract class Util
     }
 
     /**
-     * Validate a non negative integer.
+     * Validate a none-negative integer.
      *
-     * @param int $value
+     * @param mixed $value expect int
+     *
      */
-    public static function validateNonNegativeInteger($value): bool
+    public static function validateNonNegativeInteger(mixed $value): bool
     {
-        return is_int($value)
-            && $value >= 0;
+        return is_int($value) && $value >= 0;
     }
 
     /**
-     * Validate a non negative number.
+     * Validate a non-negative number.
      *
-     * @param int|float $value
+     * @param mixed $value expect int|float
      */
-    public static function validateNonNegativeNumber($value): bool
+    public static function validateNonNegativeNumber(mixed $value): bool
     {
-        return is_numeric($value)
-            && $value >= 0;
+        return is_numeric($value) && $value >= 0;
     }
 
     /**
      * Validate units format.
      *
-     * @param string $value
+     * @param mixed $value expect string
      */
-    public static function validateUnits($value): bool
+    public static function validateUnits(mixed $value): bool
     {
-        if (is_string($value)) {
-            if (
-                in_array($value, self::$units)
-                || self::validateUrl($value)
-            ) {
-                return true;
-            }
-        }
-
-        return false;
+        return is_string($value) && ((in_array($value, self::$units) || self::validateUrl($value)));
     }
 
     /**
      * Validate an URL
      *
-     * @param mixed $value
      */
     public static function validateUrl($value): bool
     {
@@ -175,11 +163,11 @@ abstract class Util
     /**
      * Validate an Object type
      *
-     * @param object $item
+     * @param object $item expect object
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public static function validateObject($item): bool
+    public static function validateObject(object $item): bool
     {
         return self::hasProperties($item, ['type'])
             && is_string($item->type)
@@ -189,63 +177,87 @@ abstract class Util
     /**
      * Checks that all properties exist for a stdClass
      *
-     * @param object $item
-     * @param array  $properties
-     * @param bool   $strict  If true throws an \Exception,
-     *                        otherwise returns false
+     * @param object|array<string> $item
+     * @param bool                 $strict If true throws an \Exception,
+     *                                     otherwise returns false
      *
      * @throws ValueExceptionActivityPub if a property is not set
-     * @return bool
      */
     public static function hasProperties(
-        object $item,
+        object|array $item,
         array $properties,
         bool $strict = false,
     ): bool {
-        foreach ($properties as $property) {
-            if (
-                is_object($item)
-                && !property_exists($item, $property)
-            ) {
-                if ($strict) {
-                    throw new ValueExceptionActivityPub(
-                        sprintf(
-                            'Attribute "%s" MUST be set for item: %s',
-                            $property,
-                            print_r($item, true),
-                        ),
-                    );
-                }
+        /// object prob
+        return array_all($properties, fn ($property) => self::propertyInArrayOrObject($item, $property, $strict));
+    }
 
-                return false;
-            }
-
-            if (
-                is_array($item)
-                && !array_key_exists($property, $item)
-            ) {
-                if ($strict) {
-                    throw new ValueExceptionActivityPub(
-                        sprintf(
-                            'Attribute "%s" MUST be set for item: %s',
-                            $property,
-                            print_r($item, true),
-                        ),
-                    );
-                }
-
-                return false;
-            }
+    /**
+     * @param object|array<string> $item
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    private static function propertyInArrayOrObject(array|object $item, string $property, bool $strict): bool
+    {
+        if (is_object($item)) {
+            $flag = self::isObjectProperty($item, $property, $strict);
+        } else {
+            $flag = self::isArrayProperty($item, $property, $strict);
         }
 
-        return true;
+        return $flag;
+    }
+
+    /**
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    private static function isObjectProperty(object $item, string $property, bool $strict): bool
+    {
+        if (property_exists($item, $property)) {
+            return true;
+        }
+
+        if ($strict) {
+            throw new ValueExceptionActivityPub(
+                sprintf(
+                    'Attribute "%s" MUST be set for item: %s',
+                    $property,
+                    print_r($item, true),
+                ),
+            );
+        }
+
+        return false;
+    }
+
+    /**
+     * @param string[] $item
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    private static function isArrayProperty(array $item, string $property, bool $strict = false): bool
+    {
+        if (array_key_exists($property, $item)) {
+            return true;
+        }
+        if ($strict) {
+            throw new ValueExceptionActivityPub(
+                sprintf(
+                    'Attribute "%s" MUST be set for item: %s',
+                    $property,
+                    print_r($item, true),
+                ),
+            );
+        }
+
+        return false;
     }
 
     /**
      * Decode a JSON string
      *
      * @throws ValueExceptionActivityPub if JSON decoding process has failed
-     * @throws \JsonException
+     * @throws JsonException
      */
     public static function decodeJson(string $value): array
     {
@@ -263,10 +275,7 @@ abstract class Util
     /**
      * Validate a reference with a Link or an Object with an URL
      *
-     * @param object $item
-     *
-     * @throws \Exception
-     * @return bool
+     * @throws Exception
      */
     public static function isLinkOrUrlObject(object $item): bool
     {
@@ -316,8 +325,6 @@ abstract class Util
 
     /**
      * Validate a magnet link
-     *
-     * @param mixed $value
      *
      * @see  https://en.wikipedia.org/wiki/Magnet_URI_scheme
      *
@@ -408,12 +415,9 @@ abstract class Util
     /**
      * Check that container class is a subclass of a given class
      *
-     * @param object       $container
-     * @param array|string $classes
-     * @param bool         $strict If true, throws an exception
+     * @param bool $strict If true, throws an exception
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
-     * @return bool
      */
     public static function subclassOf(
         object $container,
@@ -424,8 +428,7 @@ abstract class Util
             throw new ArchitectureException(
                 sprintf(
                     'Container "%s" MUST be a subclass of "APObjectInterface"',
-                    get_class($container)
-                    ,
+                    get_class($container),
                 ),
             );
         }
@@ -483,7 +486,7 @@ abstract class Util
             new DateInterval($duration);
 
             return true;
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             if ($strict) {
                 throw new ValueExceptionActivityPub(
                     sprintf(
@@ -595,7 +598,6 @@ abstract class Util
 
     /**
      * Validate a Collection type
-     *
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */

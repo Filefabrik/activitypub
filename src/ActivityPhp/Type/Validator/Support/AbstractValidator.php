@@ -10,15 +10,6 @@ use ActivityPhp\Type\Util;
  */
 abstract class AbstractValidator
 {
-    /**
-     * Define expected Classes or interfaces directly in validator
-     *
-     * @var class-string[]
-     */
-    abstract protected array $expectedClasses {
-        get;
-        set;
-    }
 
     /**
      * @param class-string $class

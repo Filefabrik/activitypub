@@ -33,8 +33,6 @@ final class RepliesValidator implements ValidatorInterface
     /**
      * Validate replies value
      *
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ArchitectureException

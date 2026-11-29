@@ -22,8 +22,6 @@ use ActivityPhp\Utils\JsonDecode;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
 
-;
-
 /**
  * \ActivityPhp\Server\ActorFactory provides a factory for server-side
  * actor.
@@ -34,7 +32,6 @@ abstract class ActorFactory
 
     /**
      * Create an actor from its profile url
-     *
      *
      * @throws Exception|GuzzleException|\Psr\Cache\InvalidArgumentException if actor does not exist
      */
@@ -74,7 +71,6 @@ abstract class ActorFactory
     /**
      * Check the Request url handles against the own host
      *
-     *
      * @throws Exception
      */
     public static function isLocalRequest(string $url): bool
@@ -85,7 +81,6 @@ abstract class ActorFactory
 
     /**
      * Create an actor type from a profile id
-     *
      *
      * @throws Exception
      */

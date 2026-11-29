@@ -7,15 +7,17 @@ use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 
 trait ItemsTrait
 {
     use ObjectCollectionTrait;
     use CollectionItemsTrait;
 
+    public static array $expectedClasses = [Collection::class, OrderedCollectionInterface::class];
+
     /**
      * Validate items value
-     *
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
@@ -23,11 +25,7 @@ trait ItemsTrait
     private function _validate(mixed $value, APObjectInterface $container): bool
     {
         // Validate that container is a Collection
-        Util::subclassOfStrict(
-            $container,
-            [Collection::class, OrderedCollectionInterface::class],
-
-        );
+        AbstractValidator::isSubclass(self::class, $container);
 
         // URL type
         if (is_string($value)) {
@@ -36,7 +34,7 @@ trait ItemsTrait
 
         if (is_array($value)) {
             // Empty array
-            if (!count($value)) {
+            if (0 === count($value)) {
                 return true;
             }
             $value = Util::arrayToType($value);

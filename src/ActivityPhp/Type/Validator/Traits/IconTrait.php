@@ -12,7 +12,6 @@ trait IconTrait
      * Validate icon item
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @todo Support Image objects and Link objects
      * @todo Implement size checks

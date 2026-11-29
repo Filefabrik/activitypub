@@ -27,7 +27,7 @@ final class MediaTypeValidator implements ValidatorInterface
      * Validate a mediaType attribute value
      *
      * @param string $value
-     * @param mixed $container
+     * @param mixed  $container
      */
     public function validate(mixed $value, APObjectInterface $container): bool
     {

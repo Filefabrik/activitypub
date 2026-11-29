@@ -36,7 +36,7 @@ final class PreferredUsernameValidator implements ValidatorInterface
      * Validate preferredUsername value
      *
      * @param string $value
-     * @param mixed $container An Actor
+     * @param mixed  $container An Actor
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub

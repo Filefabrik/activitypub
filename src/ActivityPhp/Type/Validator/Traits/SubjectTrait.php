@@ -17,8 +17,6 @@ trait SubjectTrait
     /**
      * Validate subject value
      *
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */

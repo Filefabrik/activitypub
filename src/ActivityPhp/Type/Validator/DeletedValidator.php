@@ -33,7 +33,6 @@ final class DeletedValidator implements ValidatorInterface
     /**
      * Validate a DELETED attribute value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function validate(mixed $value, APObjectInterface $container): bool

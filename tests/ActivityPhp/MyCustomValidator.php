@@ -2,6 +2,7 @@
 
 namespace ActivityPhpTest;
 
+use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\ValidatorInterface;
 
 final class MyCustomValidator implements ValidatorInterface
@@ -9,10 +10,8 @@ final class MyCustomValidator implements ValidatorInterface
     /**
      * Validate a custom attribute value
      *
-     * @param mixed $value
-     * @param mixed $container An object
      */
-    public function validate($value, $container): bool
+    public function validate($value, APObjectInterface $container): bool
     {
         return 'Bad value' !== $value;
     }

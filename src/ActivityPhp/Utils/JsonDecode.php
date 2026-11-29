@@ -11,7 +11,7 @@ final class JsonDecode
      *
      * @throws \JsonException
      */
-    public static function toArray($json):array
+    public static function toArray($json): array
     {
         return json_decode($json, true, 512, JSON_THROW_ON_ERROR);
     }

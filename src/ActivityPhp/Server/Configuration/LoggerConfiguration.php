@@ -15,6 +15,7 @@ namespace ActivityPhp\Server\Configuration;
 use Exception;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
+use RuntimeException;
 
 /**
  * Logger configuration stack
@@ -57,7 +58,7 @@ final class LoggerConfiguration extends AbstractConfiguration
     public function createLogger(): LoggerInterface
     {
         if (!class_exists($this->driver)) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 "Logger driver does not exist. Given='{$this->driver}'",
             );
         }

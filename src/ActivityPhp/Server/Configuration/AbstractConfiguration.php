@@ -33,9 +33,6 @@ abstract class AbstractConfiguration
     /**
      * Set configuration values by array
      *
-     * @param array $settings
-     *
-     * @return void
      * @throws Exception
      */
     public function setArray(array $settings): void
@@ -45,24 +42,22 @@ abstract class AbstractConfiguration
                 throw new Exception(
                     'Configuration key must be a string',
                 );
-            } elseif (!isset($this->$key) && !property_exists($this, $key)) {
+            }
+            if (!isset($this->$key) && !property_exists($this, $key)) {
                 throw new Exception(
                     sprintf("Configuration parameter '%s' does not exist", $key),
                 );
-            } else {
-                // @todo Should be validated
-                $this->$key = $value;
             }
+            // @todo Should be validated
+            $this->$key = $value;
         }
     }
 
     /**
      * Get a config value
      *
-     * @param string $key
-     *
-     * @return mixed A configuration value
      * @throws Exception
+     * @return mixed A configuration value
      */
     public function get(string $key): mixed
     {

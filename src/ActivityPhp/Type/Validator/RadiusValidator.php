@@ -33,7 +33,6 @@ final class RadiusValidator implements ValidatorInterface
     /**
      * Validate radius value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function validate(mixed $value, APObjectInterface $container): bool

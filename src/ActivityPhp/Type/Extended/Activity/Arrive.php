@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\IntransitiveActivity;
-
 /**
  * \ActivityPhp\Type\Extended\Activity\Arrive is an implementation of
  * one of the Activity Streams Extended Types.

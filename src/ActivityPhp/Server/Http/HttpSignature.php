@@ -57,7 +57,6 @@ final class HttpSignature
     /**
      * Verify an incoming message based upon its HTTP signature
      *
-     *
      * @throws \Exception
      * @return bool True if signature has been verified. Otherwise false
      */

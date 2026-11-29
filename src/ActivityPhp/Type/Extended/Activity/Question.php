@@ -13,6 +13,10 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Link;
+use DateTime;
+
 /**
  * \ActivityPhp\Type\Extended\Activity\Question is an implementation of
  * one of the Activity Streams Extended Types.
@@ -63,5 +67,5 @@ final class Question extends AbstractIntransitiveActivity
      *
      * @var  \ActivityPhp\Type\Core\AbstractObjectType    | \ActivityPhp\Type\Core\Link| \DateTime | bool  | null
      */
-    protected \ActivityPhp\Type\Core\AbstractObjectType|\ActivityPhp\Type\Core\Link|bool|null|\DateTime $closed = null;
+    protected AbstractObjectType|Link|bool|null|DateTime $closed = null;
 }

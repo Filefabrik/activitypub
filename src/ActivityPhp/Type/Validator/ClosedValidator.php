@@ -33,7 +33,6 @@ final class ClosedValidator implements ValidatorInterface
     /**
      * Validate an CLOSED attribute value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */

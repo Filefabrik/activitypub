@@ -34,7 +34,7 @@ abstract class Type
     /**
      * Create an activitystream type from a JSON string
      *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \JsonException
      */
     public static function fromJson(string $json): AbstractObject
@@ -71,7 +71,8 @@ abstract class Type
     public static function create(string|array $type, array $attributes = []): AbstractObject
     {
         if (is_array($type)) {
-            if ($type['type'] ?? null) {
+            // todo check value
+            if (array_key_exists('type', $type) && '' !== $type['type']) {
                 $attributes = $type;
             } else {
                 throw new ValueExceptionActivityPub("Type parameter must have a 'type' key");

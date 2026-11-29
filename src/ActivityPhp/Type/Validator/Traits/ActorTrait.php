@@ -57,7 +57,7 @@ trait ActorTrait
             if ((is_array($item) || $item instanceof APObjectInterface) && $this->validateObject($item)) {
                 continue;
             }
-            
+
             if (is_string($item) && Util::validateUrl($item)) {
                 continue;
             }
@@ -68,9 +68,7 @@ trait ActorTrait
         return count($collection) > 0;
     }
 
-    /**
-     *
-     * Validate an Actor object type
+    /** Validate an Actor object type
      *
      * @param \ActivityPhp\APObjectInterface|array<APObjectInterface> $item
      *

@@ -27,7 +27,6 @@ final class UnitsValidator implements ValidatorInterface
     /**
      * Validate units value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function validate(mixed $value, APObjectInterface $container): bool

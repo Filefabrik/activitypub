@@ -10,6 +10,7 @@ declare(strict_types=1);
  * For the full copyright and license information, please see
  * <https://github.com/landrok/activitypub/blob/master/LICENSE>.
  */
+
 namespace ActivityPhp\Server\Activity;
 
 use GuzzleHttp\Psr7\Response;

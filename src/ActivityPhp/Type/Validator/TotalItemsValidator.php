@@ -27,7 +27,6 @@ final class TotalItemsValidator implements ValidatorInterface
     /**
      * Validate totalItems value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function validate(mixed $value, APObjectInterface $container): bool

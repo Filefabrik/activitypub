@@ -30,7 +30,6 @@ abstract class CacheHelper // implements CacheInterface
     /**
      * Inject a cache pool
      *
-     *
      * @throws Exception
      */
     public static function setPool(CacheConfiguration $config): void
@@ -42,14 +41,14 @@ abstract class CacheHelper // implements CacheInterface
     /**
      * Set a cache item
      *
-     * @param mixed  $value
+     * @param mixed $value
      *
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Psr\Cache\InvalidArgumentException
      */
     public static function set(string $key, $value)
     {
-        if (self::$pool instanceof \Psr\Cache\CacheItemPoolInterface) {
+        if (self::$pool instanceof CacheItemPoolInterface) {
             $item = self::$pool->getItem(
                 self::key($key),
             );
@@ -72,12 +71,11 @@ abstract class CacheHelper // implements CacheInterface
     /**
      * Get a cache item content
      *
-     *
      * @throws \Psr\Cache\InvalidArgumentException
      */
     public static function get(string $key): mixed
     {
-        if (self::$pool instanceof \Psr\Cache\CacheItemPoolInterface) {
+        if (self::$pool instanceof CacheItemPoolInterface) {
             return self::$pool->getItem(
                 self::key($key),
             )
@@ -88,7 +86,6 @@ abstract class CacheHelper // implements CacheInterface
 
     /**
      * Check that a cache item exists
-     *
      *
      * @throws InvalidArgumentException
      */

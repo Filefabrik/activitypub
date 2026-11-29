@@ -8,9 +8,6 @@ use ActivityPhp\Type\Core\Contracts\CollectionInterface;
 
 abstract class AbstractCollection extends AbstractObjectType implements CollectionInterface
 {
-    /**
-     * @var string
-     */
     protected string $type = 'Collection';
 
     /**
@@ -21,7 +18,6 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-totalitems
      *
-     * @var int|null
      */
     protected int|null $totalItems = null;
 
@@ -31,7 +27,6 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-current
      *
-     * @var string | Link  | CollectionPage | null
      */
     protected Link|string|CollectionPage|null $current = null;
 
@@ -40,7 +35,6 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-last
      *
-     * @var string| Link| CollectionPage| null
      */
     protected Link|string|CollectionPage|null $first = null;
 
@@ -49,7 +43,6 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-last
      *
-     * @var string| Link| CollectionPage| null
      */
     protected Link|string|CollectionPage|null $last = null;
 
@@ -59,7 +52,7 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-items
      *
-     * @var  Link| array<Link>| array<ObjectType>
+     * @var Link| array<Link>| array<ObjectType>
      */
     protected Link|array $items = [];
 
@@ -69,7 +62,7 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-items
      *
-     * @var  Link| array<Link>| array<ObjectType>
+     * @var Link| array<Link>| array<ObjectType>
      */
     protected Link|array $orderedItems = [];
 

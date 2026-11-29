@@ -29,20 +29,35 @@ abstract class Peertube extends OntologyBase
      * @var array
      */
     protected static $definitions = [
-        'Group'  => ['support'],
-        'Video'  => [
-            'uuid', 'category', 'language', 'views', 'sensitive',
-            'waitTranscoding', 'state', 'commentsEnabled', 'support',
-            'subtitleLanguage', 'likes', 'dislikes', 'shares',
-            'comments', 'licence',
-            'downloadEnabled', 'originallyPublishedAt',
-            'url', 'isLiveBroadcast', 'liveSaveReplay', 'permanentLive',
-            'latencyMode'
+        'Group'        => ['support'],
+        'Video'        => [
+            'uuid',
+            'category',
+            'language',
+            'views',
+            'sensitive',
+            'waitTranscoding',
+            'state',
+            'commentsEnabled',
+            'support',
+            'subtitleLanguage',
+            'likes',
+            'dislikes',
+            'shares',
+            'comments',
+            'licence',
+            'downloadEnabled',
+            'originallyPublishedAt',
+            'url',
+            'isLiveBroadcast',
+            'liveSaveReplay',
+            'permanentLive',
+            'latencyMode',
         ],
-        'Image'   => ['width', 'height'],
-        'Link'    => ['fps', 'mimeType', 'size', 'tag' ],
-        'Hashtag' => ['type'],
-        'Infohash' => ['name'],
+        'Image'        => ['width', 'height'],
+        'Link'         => ['fps', 'mimeType', 'size', 'tag'],
+        'Hashtag'      => ['type'],
+        'Infohash'     => ['name'],
         'Person|Group' => ['uuid', 'publicKey', 'playlists', 'icons'],
     ];
 }

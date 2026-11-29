@@ -11,7 +11,6 @@ trait InReplyToTrait
     /**
      * Validate inReplyTo value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */

@@ -15,7 +15,7 @@ trait CurrentTrait
      * Validate a current attribute value
      *
      * @param string $value
-     * @param mixed $container
+     * @param mixed  $container
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub

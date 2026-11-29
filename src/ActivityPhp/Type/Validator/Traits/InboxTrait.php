@@ -22,7 +22,7 @@ trait InboxTrait
      * Validate a inbox attribute value
      *
      * @param string|object $value
-     * @param mixed $container
+     * @param mixed         $container
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @todo Support indirect reference for followers attribute?

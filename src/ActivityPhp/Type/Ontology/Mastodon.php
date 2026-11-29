@@ -29,27 +29,27 @@ abstract class Mastodon extends OntologyBase
      * @var array
      */
     protected static $definitions = [
-        'Document' => [
+        'Document'      => [
             'blurhash',
             'width',
             'height',
             'focalPoint',
         ],
-        'Emoji' => [
+        'Emoji'         => [
             'name',
             'updated',
             'icon',
         ],
-        'Hashtag' => [
-            'href'
+        'Hashtag'       => [
+            'href',
         ],
-        'Note' => [
+        'Note'          => [
             'atomUri',
             'inReplyToAtomUri',
             'sensitive',
             'conversation',
         ],
-        'Person' => [
+        'Person'        => [
             'devices',
             'discoverable',
             'featured',
@@ -59,7 +59,7 @@ abstract class Mastodon extends OntologyBase
             'memorial',
             'alsoKnownAs',
         ],
-        'Question' => [
+        'Question'      => [
             'sensitive',
             'atomUri',
             'inReplyToAtomUri',
@@ -67,9 +67,9 @@ abstract class Mastodon extends OntologyBase
             'votersCount',
         ],
         'PropertyValue' => [
-            'value'
+            'value',
         ],
-        'Service' => [
+        'Service'       => [
             'devices',
             'discoverable',
             'featured',
@@ -79,6 +79,6 @@ abstract class Mastodon extends OntologyBase
             'manuallyApprovesFollowers',
             'memorial',
             'private_key',
-        ]
+        ],
     ];
 }

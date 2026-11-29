@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\Util;
+use Closure;
 
 trait CollectionItemsTrait
 {
     /**
      * Validate that a list of items is valid
      */
-    private function getCollectionItemsValidator(): callable
+    private function getCollectionItemsValidator(): Closure
     {
         return static function ($item): bool {
             if (is_string($item)) {

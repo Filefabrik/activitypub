@@ -17,10 +17,14 @@ use ActivityPhp\APObjectInterface;
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type;
 use ActivityPhp\Type\TypeConfiguration as Config;
+use JsonException;
+
+use function array_key_exists;
 
 /**
  * \ActivityPhp\Type\ObjectAbstract is an abstract class for all
  * Activity Streams Core Types.
+ * todo make _props as a separate class to prevent from overhead
  *
  * @see https://www.w3.org/TR/activitystreams-core/#model
  */
@@ -29,16 +33,10 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Keep all properties values that have been set
      *
-     * @var array
      */
     private array $_props = [];
 
-    /**
-     * @param string $property
-     * @param bool   $strict
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return bool
+    /** @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function hasNotNull(string $property, bool $strict = true): bool
     {
@@ -53,6 +51,7 @@ abstract class AbstractObject implements APObjectInterface
     public function has(string $name, bool $strict = false): bool
     {
         if (property_exists($this, $name)) {
+            // todo check when "has" called that it is correctly
             if (!array_key_exists($name, $this->_props)) {
                 $this->_props[$name] = $this->$name;
             }
@@ -60,7 +59,7 @@ abstract class AbstractObject implements APObjectInterface
             return true;
         }
 
-        if (\array_key_exists($name, $this->_props)) {
+        if (array_key_exists($name, $this->_props)) {
             return true;
         }
 
@@ -89,7 +88,6 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Get a list of all properties names
      *
-     * @return array
      */
     public function getProperties(): array
     {
@@ -111,10 +109,7 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Standard getter method
      *
-     * @param string $name
-     *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return mixed
      */
     public function get(string $name): mixed
     {
@@ -132,8 +127,6 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Simply object Property not null
      *
-     * @param string $property
-     *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return bool if not null returns true
      */
@@ -147,14 +140,11 @@ abstract class AbstractObject implements APObjectInterface
      *
      * @param int|null $options PHP JSON options
      *
-     * @return string
+     * @throws JsonException
      */
     public function toJson(?int $options = null): string
     {
-        return json_encode(
-            $this->toArray(),
-            intval($options),
-        );
+        return json_encode($this->toArray(), JSON_THROW_ON_ERROR | (int)$options);
     }
 
     /**
@@ -183,7 +173,7 @@ abstract class AbstractObject implements APObjectInterface
 
         // _props
         foreach ($this->_props as $key => $value) {
-            if (is_null($value)) {
+            if (null === $value) {
                 continue;
             }
             $this->iterateProps($stack, $key, $value);
@@ -192,7 +182,7 @@ abstract class AbstractObject implements APObjectInterface
         return $stack;
     }
 
-    private function iterateNativeProperties(array &$stack, $key)
+    private function iterateNativeProperties(array &$stack, $key): void
     {
         if ($this->$key instanceof self) {
             $stack[$key] = $this->$key->toArray();
@@ -214,34 +204,29 @@ abstract class AbstractObject implements APObjectInterface
         }
     }
 
-    private function iterateProps(array &$stack, $key, $value)
+    private function iterateProps(array &$stack, $key, $value): void
     {
         if ($value instanceof self) {
             $stack[$key] = $value->toArray();
         } elseif (!is_array($value)) {
             $stack[$key] = $value;
-        } elseif (is_array($value)) {
-            if (is_int(key($value))) {
-                $stack[$key] = array_map(
-                    static function ($value) {
-                        return $value instanceof self
-                            ? $value->toArray()
-                            : $value;
-                    },
-                    $value,
-                );
-            } else {
-                $stack[$key] = $value;
-            }
+        } elseif (is_int(key($value))) {
+            $stack[$key] = array_map(
+                static function ($value) {
+                    return $value instanceof self
+                        ? $value->toArray()
+                        : $value;
+                },
+                $value,
+            );
+        } else {
+            $stack[$key] = $value;
         }
     }
 
     /**
      * Remove some parameters if not need
      *
-     * @param ...$without
-     *
-     * @return array
      * @since 0.9.1 filefabrik
      */
     public function toArrayWithout(...$without): array
@@ -272,9 +257,6 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Extend current type properties
      *
-     * @param string $property
-     * @param mixed  $default
-     *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function extend(string $property, mixed $default = null): void
@@ -283,7 +265,7 @@ abstract class AbstractObject implements APObjectInterface
             return;
         }
 
-        if (!\array_key_exists($property, $this->_props)) {
+        if (!array_key_exists($property, $this->_props)) {
             $this->_props[$property] = $default;
         }
     }
@@ -293,15 +275,13 @@ abstract class AbstractObject implements APObjectInterface
      */
     public function __isset(string $name): bool
     {
-        return property_exists($this, $name) || \array_key_exists($name, $this->_props);
+        return property_exists($this, $name) || array_key_exists($name, $this->_props);
     }
 
     /**
      * Magical getter method
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return mixed
      */
     public function __get(string $name)
     {
@@ -311,10 +291,6 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Magical setter method
      *
-     * @param string $name
-     * @param mixed  $value
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public function __set(string $name, mixed $value): void
@@ -325,9 +301,6 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Standard setter method
      * - Perform content validation if a validator exists
-     *
-     * @param string $name
-     * @param mixed  $value
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return $this
@@ -369,10 +342,7 @@ abstract class AbstractObject implements APObjectInterface
     /**
      * Affect a value to a property or an extended property
      *
-     * @param mixed $value
-     *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return mixed
      */
     private function transform(mixed $value): mixed
     {
@@ -380,7 +350,9 @@ abstract class AbstractObject implements APObjectInterface
         if (is_array($value)) {
             if (isset($value['type'])) {
                 return Type::create($value);
-            } elseif (is_int(key($value))) {
+            }
+
+            if (is_int(key($value))) {
                 return array_map(
                     static function ($value) {
                         return is_array($value) && isset($value['type'])
@@ -403,10 +375,8 @@ abstract class AbstractObject implements APObjectInterface
      * Overloading methods
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return mixed
      */
-    public function __call(string $name, ?array $arguments = [])
+    public function __call(string $name, ?array $arguments = null)
     {
         // Getters
         if (str_starts_with($name, 'get')) {
@@ -417,7 +387,7 @@ abstract class AbstractObject implements APObjectInterface
 
         // Setters
         if (str_starts_with($name, 'set')) {
-            if (count($arguments) === 1) {
+            if (null !== $arguments && 1 === count($arguments)) {
                 $attr = lcfirst(substr($name, 3));
 
                 return $this->set($attr, $arguments[0]);

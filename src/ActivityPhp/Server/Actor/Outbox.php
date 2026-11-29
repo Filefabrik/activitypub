@@ -18,60 +18,18 @@ use ActivityPhp\Server\Helper;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Core\AbstractActivity;
+use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Util;
 use Exception;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;
+use RuntimeException;
 
 /**
  * A server-side outbox
  */
 final class Outbox extends AbstractBox
 {
-
-
-    /**
-     * Fetch an outbox
-     *
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     */
-    public function get(): ?\ActivityPhp\Type\Core\OrderedCollection
-    {
-        if ($this->orderedCollection instanceof \ActivityPhp\Type\Core\OrderedCollection) {
-            return $this->orderedCollection;
-        }
-
-        $this->serverLogger()
-             ->info(
-                 $this->actor->webfinger()
-                             ->getHandle().':'.__METHOD__,
-             )
-        ;
-
-        $url = $this->actor->get('outbox');
-
-        if ('' === $url) {
-            $this->server->logger()
-                         ->warning(
-                             $this->actor->webfinger()
-                                         ->getHandle()
-                             .': Outbox is not defined',
-                         )
-            ;
-
-            return null;
-        }
-
-        $this->orderedCollection = Type::create(
-            Helper::fetch($url),
-        );
-
-        return $this->orderedCollection;
-    }
 
     /**
      * Get items from an outbox
@@ -97,7 +55,6 @@ final class Outbox extends AbstractBox
 
     /**
      * Post a message to the world
-     *
      *
      * @throws \Exception
      */
@@ -154,7 +111,7 @@ final class Outbox extends AbstractBox
         //  Create, Update, Delete, Follow,
         //  Add, Remove, Like, Block, Undo
         if (!isset($activity->object)) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 "A posted activity must have an 'object' property",
             );
         }
@@ -163,7 +120,7 @@ final class Outbox extends AbstractBox
         $handler = sprintf('\ActivityPhp\Server\Activity\%sHandler', $activity->type);
 
         if (!class_exists($handler)) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 sprintf("No handler has been defined for this activity '%s'", $activity->type),
             );
         }
@@ -172,7 +129,7 @@ final class Outbox extends AbstractBox
         $handler = new $handler($activity);
 
         if (!($handler instanceof HandlerInterface)) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 sprintf('An activity handler must implement %s', HandlerInterface::class),
             );
         }
@@ -189,5 +146,48 @@ final class Outbox extends AbstractBox
         return $handler->handle()
                        ->getResponse()
         ;
+    }
+
+    /**
+     * Fetch an outbox
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     * @throws \Exception
+     */
+    public function get(): ?OrderedCollection
+    {
+        if ($this->orderedCollection instanceof OrderedCollection) {
+            return $this->orderedCollection;
+        }
+
+        $this->serverLogger()
+             ->info(
+                 $this->actor->webfinger()
+                             ->getHandle().':'.__METHOD__,
+             )
+        ;
+
+        $url = $this->actor->get('outbox');
+
+        if ('' === $url) {
+            $this->server->logger()
+                         ->warning(
+                             $this->actor->webfinger()
+                                         ->getHandle()
+                             .': Outbox is not defined',
+                         )
+            ;
+
+            return null;
+        }
+
+        $this->orderedCollection = Type::create(
+            Helper::fetch($url),
+        );
+
+        return $this->orderedCollection;
     }
 }

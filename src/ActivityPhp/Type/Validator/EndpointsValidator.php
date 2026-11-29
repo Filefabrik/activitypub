@@ -46,7 +46,6 @@ final class EndpointsValidator implements ValidatorInterface
     /**
      * Validate ENDPOINTS value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function validate(mixed $value, APObjectInterface $container): bool

@@ -32,7 +32,6 @@ final class SummaryValidator implements ValidatorInterface
     /**
      * Validate a summary attribute value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function validate(mixed $value, APObjectInterface $container): bool

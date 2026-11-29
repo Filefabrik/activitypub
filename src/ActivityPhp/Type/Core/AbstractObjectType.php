@@ -13,18 +13,16 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Extended\Object\Image;
 
 /**
- * ObjectType is an implementation of one of the
- * Activity Streams Core Types.
+ * ObjectType is an implementation of one of the Activity Streams Core Types.
  *
- * The Object is the primary base type for the Activity Streams
- * vocabulary.
+ * The Object is the primary base type for the Activity Streams vocabulary.
  *
- * Note: Object is a reserved keyword in PHP. It has been suffixed with
- * 'Type' for this reason.
+ * Note: Object is a reserved keyword in PHP. It has been suffixed with 'Type' for this reason.
  *
  * @see https://www.w3.org/TR/activitystreams-core/#object
  */
@@ -44,7 +42,10 @@ abstract class AbstractObjectType extends AbstractObject
      */
     abstract protected string $type {
         get;
-        set;
+        /**
+         * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+         */
+        set => '' !== $value ? $this->type = $value : throw new ValueExceptionActivityPub('Type can not be empty.');
     }
 
     /**
@@ -96,8 +97,7 @@ abstract class AbstractObjectType extends AbstractObject
     protected string|null $content = null;
 
     /**
-     * The context within which the object exists or an activity was
-     * performed.
+     * The context within which the object exists or an activity was performed.
      * The notion of "context" used is intentionally vague.
      * The intended function is to serve as a means of grouping objects
      * and activities that share a common originating context or

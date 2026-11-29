@@ -14,7 +14,6 @@ trait FollowersTrait
     /**
      * Validate a FOLLOWERS attribute value
      *
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @todo Support indirect reference for followers attribute?
      */

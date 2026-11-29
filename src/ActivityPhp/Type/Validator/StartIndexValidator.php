@@ -27,7 +27,7 @@ final class StartIndexValidator implements ValidatorInterface
     /**
      * Validate startIndex value
      *
-     * @param int $value
+     * @param int   $value
      * @param mixed $container An OrderedCollectionPage
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException

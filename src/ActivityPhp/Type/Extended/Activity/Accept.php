@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\AbstractActivityAbstract;
-
 /**
  * \ActivityPhp\Type\Extended\Activity\Accept is an implementation of
  * one of the Activity Streams Extended Types.

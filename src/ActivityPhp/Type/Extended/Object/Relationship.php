@@ -47,7 +47,7 @@ final class Relationship extends AbstractObjectType
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-object-term
      *
-     * @var string| ObjectType| Link| null
+     * @var string|ObjectType|Link|null
      */
     protected Link|string|null|ObjectType $object = null;
 
