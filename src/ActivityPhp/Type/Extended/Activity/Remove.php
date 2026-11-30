@@ -30,6 +30,7 @@ use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
 final class Remove extends AbstractObjectType implements ActivityExtendInterface
 {
     use ActivityExtendTrait;
+
     /**
      * @var string
      */

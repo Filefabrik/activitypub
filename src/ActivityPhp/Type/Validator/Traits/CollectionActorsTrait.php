@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\Type\Extended\AbstractActor;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Util;
 
 trait CollectionActorsTrait
@@ -27,7 +27,7 @@ trait CollectionActorsTrait
                 return false;
             }
             // id must be filled
-            if ($item instanceof AbstractActor) {
+            if ($item instanceof ActorInterface) {
                 return null !== $item->id;
             }
 

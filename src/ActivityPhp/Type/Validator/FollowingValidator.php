@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\APObjectInterface;
-use ActivityPhp\Type\Extended\AbstractActor;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Validator\Traits\FollowersTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -30,7 +30,7 @@ final class FollowingValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<APObjectInterface>>
      */
-    public static array $expectedClasses = [AbstractActor::class];
+    public static array $expectedClasses = [ActorInterface::class];
 
     /**
      * @throws \ActivityPhp\Exceptions\ArchitectureException

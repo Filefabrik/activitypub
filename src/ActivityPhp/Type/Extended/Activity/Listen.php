@@ -28,6 +28,7 @@ use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
 final class Listen extends AbstractObjectType implements ActivityExtendInterface
 {
     use ActivityExtendTrait;
+
     /**
      * @var string
      */

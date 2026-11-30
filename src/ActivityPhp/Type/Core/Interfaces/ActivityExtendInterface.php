@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core\Interfaces;
+
 /**
  * \ActivityPhp\Type\Core\Activity is an implementation of one of the
  * Activity Streams Core Types.
@@ -12,7 +13,6 @@ namespace ActivityPhp\Type\Core\Interfaces;
  * are in the process of occurring, or may occur in the future.
  *
  * @see https://www.w3.org/TR/activitystreams-core/#activities
-
  */
 interface ActivityExtendInterface extends ActivityInterface
 {

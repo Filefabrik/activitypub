@@ -2,13 +2,16 @@
 
 namespace ActivityPhpTest;
 
-use ActivityPhp\Type\Extended\AbstractActor;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
+use ActivityPhp\Type\Core\Support\ActorTrait;
 
 /**
  * Todo Check the Extending Type because its final
  */
-final class MyCustomType extends AbstractActor
+final class MyCustomType extends AbstractObjectType implements ActorInterface
 {
+    use ActorTrait;
     protected string $type = 'Person';
     /**
      * A custom property

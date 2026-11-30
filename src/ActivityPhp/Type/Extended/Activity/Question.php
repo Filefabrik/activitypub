@@ -37,6 +37,7 @@ use DateTime;
 final class Question extends AbstractObjectType implements ActivityInterface
 {
     use ActivityTrait;
+
     /**
      * @var string
      */

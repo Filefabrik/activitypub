@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
-use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
 
@@ -16,7 +16,7 @@ trait InboxTrait
     /**
      * @var array<int,class-string<APObjectInterface>>
      */
-    public static array $expectedClasses = [AbstractActor::class];
+    public static array $expectedClasses = [ActorInterface::class];
 
     /**
      * Validate a inbox attribute value

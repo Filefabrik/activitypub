@@ -11,6 +11,7 @@ use ActivityPhp\Type\Core\Link;
 trait CollectionPageTrait
 {
     use CollectionTrait;
+
     /**
      * Identifies the Collection to which CollectionPage objects items
      * belong.

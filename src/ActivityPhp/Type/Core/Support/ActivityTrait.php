@@ -6,8 +6,8 @@ namespace ActivityPhp\Type\Core\Support;
 
 use ActivityPhp\Server\Actor;
 use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Core\Link;
-use ActivityPhp\Type\Extended\AbstractActor;
 
 /**
  * \ActivityPhp\Type\Core\AbstractActivity implements only common
@@ -33,7 +33,7 @@ trait ActivityTrait
      *
      * @var string|\ActivityPhp\Type\Extended\AbstractActor|array<Actor>|array<Link>|Link
      */
-    protected Link|string|array|null|AbstractActor $actor = null;
+    protected Link|string|array|null|ActorInterface $actor = null;
 
     /**
      * The indirect object, or target, of the activity.

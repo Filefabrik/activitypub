@@ -32,6 +32,7 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
 final class Arrive extends AbstractObjectType implements ActivityInterface
 {
     use ActivityTrait;
+
     /**
      * @var string
      */

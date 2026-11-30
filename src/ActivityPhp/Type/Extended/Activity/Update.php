@@ -32,6 +32,7 @@ use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
 final class Update extends AbstractObjectType implements ActivityExtendInterface
 {
     use ActivityExtendTrait;
+
     /**
      * @var string
      */

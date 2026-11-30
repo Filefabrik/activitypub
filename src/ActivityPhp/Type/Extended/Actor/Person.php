@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Actor;
 
-use ActivityPhp\Type\Extended\AbstractActor;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
+use ActivityPhp\Type\Core\Support\ActorTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Actor\Person is an implementation of
@@ -23,7 +25,9 @@ use ActivityPhp\Type\Extended\AbstractActor;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-person
  */
-final class Person extends AbstractActor
+final class Person extends AbstractObjectType implements ActorInterface
 {
+    use ActorTrait;
+
     protected string $type = 'Person';
 }

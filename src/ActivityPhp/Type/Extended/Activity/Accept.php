@@ -27,7 +27,7 @@ use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-accept
  */
-final class Accept extends AbstractObjectType implements  ActivityExtendInterface
+final class Accept extends AbstractObjectType implements ActivityExtendInterface
 {
 
     use ActivityExtendTrait;

@@ -5,8 +5,8 @@ namespace ActivityPhp\Type\Validator\Traits;
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Core\Collection;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Core\Link;
-use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
 
 trait ActorTrait
@@ -83,7 +83,7 @@ trait ActorTrait
         Util::subclassOfStrict(
             $item,
             [
-                AbstractActor::class,
+                ActorInterface::class,
                 Link::class,
                 Collection::class,
             ],

@@ -29,6 +29,7 @@ use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
 final class Like extends AbstractObjectType implements ActivityExtendInterface
 {
     use ActivityExtendTrait;
+
     /**
      * @var string
      */

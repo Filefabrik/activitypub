@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Actor;
 
-use ActivityPhp\Type\Extended\AbstractActor;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
+use ActivityPhp\Type\Core\Support\ActorTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Actor\Organization is an implementation of
@@ -23,8 +25,10 @@ use ActivityPhp\Type\Extended\AbstractActor;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-organization
  */
-final class Organization extends AbstractActor
+final class Organization extends AbstractObjectType implements ActorInterface
 {
+    use ActorTrait;
+
     /**
      * @var string
      */

@@ -17,7 +17,7 @@ use ActivityPhp\Exceptions\ActorExceptionActivityPub;
 use ActivityPhp\Server;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
-use ActivityPhp\Type\Extended\AbstractActor;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Utils\JsonDecode;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
@@ -35,7 +35,7 @@ abstract class ActorFactory
      *
      * @throws Exception|GuzzleException|\Psr\Cache\InvalidArgumentException if actor does not exist
      */
-    public static function create(string $url): AbstractActor|AbstractObject
+    public static function create(string $url): ActorInterface|AbstractObject
     {
         // Is it a local actor?
         if (self::isLocalRequest($url)) {
@@ -84,7 +84,7 @@ abstract class ActorFactory
      *
      * @throws Exception
      */
-    public static function createLocalActor(string $url): AbstractObject|AbstractActor
+    public static function createLocalActor(string $url): AbstractObject|ActorInterface
     {
         return Type::create([
             'id'                => $url,
