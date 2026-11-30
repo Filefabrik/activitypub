@@ -76,7 +76,7 @@ abstract class Ontology
             self::$loaded,
             static function ($value) use ($name): bool {
                 return $value !== $name
-                    && $name !== '*';
+                    && '*' !== $name;
             },
         );
 
@@ -95,7 +95,7 @@ abstract class Ontology
     public static function add(string $name, string $class, bool $load = true): void
     {
         // Reserved keyword
-        if ($name === '*') {
+        if ('*' === $name) {
             throw new Exception(
                 sprintf("Name '%s' is a reserved keyword", $name),
             );
@@ -133,24 +133,22 @@ abstract class Ontology
     {
         $ontologies = [];
 
-        if ($name === '*') {
+        if ('*' === $name) {
             $ontologies = self::$internals + self::$externals;
-        } else {
+        } elseif (isset(self::$externals[$name])) {
             // externals (override)
-            if (isset(self::$externals[$name])) {
-                $ontologies[$name] = self::$externals[$name];
-            } elseif (isset(self::$internals[$name])) {
-                $ontologies[$name] = self::$internals[$name];
-            } else {
-                // Not found
-                throw new Exception(sprintf("Ontology '%s' has not been defined", $name));
-            }
+            $ontologies[$name] = self::$externals[$name];
+        } elseif (isset(self::$internals[$name])) {
+            $ontologies[$name] = self::$internals[$name];
+        } else {
+            // Not found
+            throw new Exception(sprintf("Ontology '%s' has not been defined", $name));
         }
 
-        foreach ($ontologies as $name => $ontology) {
-            Dialect::add($name, $ontology::getDefinition());
-            if (!array_search($name, self::$loaded)) {
-                self::$loaded[] = $name;
+        foreach ($ontologies as $iName => $ontology) {
+            Dialect::add($iName, $ontology::getDefinition());
+            if (!in_array($iName, self::$loaded, true)) {
+                self::$loaded[] = $iName;
             }
         }
     }
