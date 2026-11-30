@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
+use ActivityPhp\Type\Core\AbstractActivity;
+
 /**
  * \ActivityPhp\Type\Extended\Activity\Travel is an implementation of
  * one of the Activity Streams Extended Types.
@@ -23,8 +25,9 @@ namespace ActivityPhp\Type\Extended\Activity;
  * by context.
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-travel
+ *      // AbstractIntransitiveActivity
  */
-class Travel extends AbstractIntransitiveActivity
+class Travel extends AbstractActivity
 {
     /**
      * @var string

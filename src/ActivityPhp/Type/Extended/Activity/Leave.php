@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\AbstractActivityAbstract;
+use ActivityPhp\Type\Core\AbstractActivity;
+use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
+use ActivityPhp\Type\Extended\Activity\Support\ActivityExtendTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Leave is an implementation of
@@ -24,8 +26,9 @@ use ActivityPhp\Type\Core\AbstractActivityAbstract;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-leave
  */
-final class Leave extends AbstractActivityAbstract
+final class Leave extends AbstractActivity implements ActivityExtendInterface
 {
+    use ActivityExtendTrait;
     /**
      * @var string
      */

@@ -3,7 +3,7 @@
 namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\APObjectInterface;
-use ActivityPhp\Type\Core\AbstractActivityAbstract;
+use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
 use ActivityPhp\Type\Util;
 
 trait OriginTrait
@@ -23,7 +23,7 @@ trait OriginTrait
         // Container is an Activity
         Util::subclassOfStrict(
             $container,
-            [AbstractActivityAbstract::class],
+            [ActivityExtendInterface::class],
 
         );
 

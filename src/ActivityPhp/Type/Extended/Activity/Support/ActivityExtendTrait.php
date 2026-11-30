@@ -2,16 +2,10 @@
 
 declare(strict_types=1);
 
-/*
- * This file is part of the ActivityPhp package.
- *
- * Copyright (c) landrok at github.com/landrok
- *
- * For the full copyright and license information, please see
- * <https://github.com/landrok/activitypub/blob/master/LICENSE>.
- */
+namespace ActivityPhp\Type\Extended\Activity\Support;
 
-namespace ActivityPhp\Type\Core;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Link;
 
 /**
  * \ActivityPhp\Type\Core\Activity is an implementation of one of the
@@ -22,14 +16,13 @@ namespace ActivityPhp\Type\Core;
  * are in the process of occurring, or may occur in the future.
  *
  * @see https://www.w3.org/TR/activitystreams-core/#activities
+ *
  */
-abstract class AbstractActivityAbstract extends AbstractActivity
+/**
+ * this is ActivityExtendInterface
+ */
+trait ActivityExtendTrait
 {
-    /**
-     * @var string
-     */
-    protected string $type = 'Activity';
-
     /**
      * Describes the direct object of the activity.
      * For instance, in the activity "John added a movie to his

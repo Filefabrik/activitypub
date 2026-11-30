@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\AbstractActivityAbstract;
+use ActivityPhp\Type\Core\AbstractActivity;
+use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
+use ActivityPhp\Type\Extended\Activity\Support\ActivityExtendTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Read is an implementation of
@@ -23,8 +25,9 @@ use ActivityPhp\Type\Core\AbstractActivityAbstract;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-read
  */
-final class Read extends AbstractActivityAbstract
+final class Read extends AbstractActivity implements ActivityExtendInterface
 {
+    use ActivityExtendTrait;
     /**
      * @var string
      */

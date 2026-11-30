@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\APObjectInterface;
-use ActivityPhp\Type\Core\AbstractActivityAbstract;
 use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
 use ActivityPhp\Type\Extended\Object\Relationship;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
@@ -39,7 +39,7 @@ final class ObjectValidator implements ValidatorInterface
         // Container is an ObjectType or a Link
         Util::subclassOfStrict(
             $container,
-            [AbstractActivityAbstract::class, Relationship::class],
+            [ActivityExtendInterface::class, Relationship::class],
 
         );
 

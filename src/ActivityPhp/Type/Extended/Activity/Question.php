@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
+use ActivityPhp\Type\Core\AbstractActivity;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Link;
 use DateTime;
@@ -30,8 +31,9 @@ use DateTime;
  * possible answers, but a Question object MUST NOT have both properties
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-move
+ *      // AbstractIntransitiveActivity
  */
-final class Question extends AbstractIntransitiveActivity
+final class Question extends AbstractActivity
 {
     /**
      * @var string

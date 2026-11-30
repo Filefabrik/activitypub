@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
+use ActivityPhp\Type\Core\AbstractActivity;
+
 /**
  * \ActivityPhp\Type\Extended\Activity\Arrive is an implementation of
  * one of the Activity Streams Extended Types.
@@ -23,8 +25,9 @@ namespace ActivityPhp\Type\Extended\Activity;
  * The target typically has no defined meaning.
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-arrive
+ *      // AbstractIntransitiveActivity
  */
-final class Arrive extends AbstractIntransitiveActivity
+final class Arrive extends AbstractActivity
 {
     /**
      * @var string
