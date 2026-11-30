@@ -11,7 +11,7 @@
 
 namespace ActivityPhp\Server\Activity;
 
-use ActivityPhp\Type\Core\AbstractActivity;
+use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use Exception;
 
 /**
@@ -22,7 +22,7 @@ class LikeHandler extends AbstractHandler
     /**
      * Constructor
      */
-    public function __construct(private readonly AbstractActivity $activity)
+    public function __construct(private readonly ActivityInterface $activity)
     {
         parent::__construct();
     }

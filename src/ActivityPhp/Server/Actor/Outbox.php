@@ -17,7 +17,6 @@ use ActivityPhp\Server\Activity\HandlerInterface;
 use ActivityPhp\Server\Helper;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
-use ActivityPhp\Type\Core\AbstractActivity;
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Util;
 use Exception;
@@ -36,9 +35,11 @@ final class Outbox extends AbstractBox
      *
      * @param string $url A page URL
      *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Exception
-     * @throws \Exception
+     * @return \ActivityPhp\Type\AbstractObject
      */
     public function getPage(string $url): AbstractObject
     {
@@ -102,7 +103,7 @@ final class Outbox extends AbstractBox
         ;
 
         // If it's not an activity, wrap into a Create activity
-        if (!Util::subclassOf($activity, AbstractActivity::class)) {
+        if (!Util::subclassOf($activity, Type\Core\Interfaces\ActivityInterface::class)) {
             $activity = $this->wrapObject($activity);
         }
 

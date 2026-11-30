@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\AbstractActivity;
+use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
+use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use ActivityPhp\Type\Extended\Activity\Support\ActivityExtendTrait;
+use ActivityPhp\Type\Extended\Activity\Support\ActivityTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Delete is an implementation of
@@ -26,9 +28,11 @@ use ActivityPhp\Type\Extended\Activity\Support\ActivityExtendTrait;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-delete
  */
-final class Delete extends AbstractActivity implements ActivityExtendInterface
+final class Delete extends AbstractObjectType implements ActivityInterface, ActivityExtendInterface
 {
+    use ActivityTrait;
     use ActivityExtendTrait;
+
     /**
      * @var string
      */

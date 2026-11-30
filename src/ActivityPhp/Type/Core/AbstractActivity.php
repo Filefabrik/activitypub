@@ -26,6 +26,7 @@ use ActivityPhp\Type\Extended\AbstractActor;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#activities
  * @see https://www.w3.org/TR/activitystreams-core/#intransitiveactivities
+ * @deprecated use the trait ActivityTrait.php
  */
 abstract class AbstractActivity extends AbstractObjectType
 {

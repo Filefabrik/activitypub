@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Extended\Activity\Support\ActivityTrait;
+
 /**
  * \ActivityPhp\Type\Core\IntransitiveActivity is an implementation of
  * one of the Activity Streams Core Types.
@@ -24,8 +27,10 @@ namespace ActivityPhp\Type\Core;
  * @see https://www.w3.org/TR/activitystreams-core/#intransitiveactivities
  *      // AbstractIntransitiveActivity
  */
-final class IntransitiveActivity extends AbstractActivity
+final class IntransitiveActivity extends AbstractObjectType implements ActivityInterface
 {
+    use ActivityTrait;
+
     /**
      * @var string
      */

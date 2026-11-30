@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\AbstractActivity;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Extended\Activity\Support\ActivityTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Arrive is an implementation of
@@ -27,8 +29,9 @@ use ActivityPhp\Type\Core\AbstractActivity;
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-arrive
  *      // AbstractIntransitiveActivity
  */
-final class Arrive extends AbstractActivity
+final class Arrive extends AbstractObjectType implements ActivityInterface
 {
+    use ActivityTrait;
     /**
      * @var string
      */
