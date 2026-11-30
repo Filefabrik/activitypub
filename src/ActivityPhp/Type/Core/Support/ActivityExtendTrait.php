@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ActivityPhp\Type\Extended\Activity\Support;
+namespace ActivityPhp\Type\Core\Support;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Link;
