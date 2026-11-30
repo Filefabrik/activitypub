@@ -25,4 +25,8 @@ namespace ActivityPhp\Type\Extended\Activity;
  */
 final class Accept extends AbstractAccept
 {
+    /**
+     * @var string
+     */
+    protected string $type = 'Accept';
 }

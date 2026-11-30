@@ -8,8 +8,5 @@ use ActivityPhp\Type\Core\AbstractActivityAbstract;
 
 abstract class AbstractAccept extends AbstractActivityAbstract
 {
-    /**
-     * @var string
-     */
-    protected string $type = 'Accept';
+
 }
