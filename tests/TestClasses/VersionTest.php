@@ -1,6 +1,6 @@
 <?php
 
-namespace ActivityPhpTest;
+namespace ActivityPhpTest\TestClasses;
 
 
 use ActivityPhp\Version;

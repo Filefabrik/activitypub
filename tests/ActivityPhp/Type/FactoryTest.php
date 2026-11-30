@@ -4,8 +4,8 @@ namespace ActivityPhpTest\Type;
 
 use ActivityPhp\Type;
 use ActivityPhpTest\Helpers\InternalTestCase;
-use ActivityPhpTest\MyCustomType;
-use ActivityPhpTest\MyCustomValidator;
+use ActivityPhpTest\TestClasses\MyCustomType;
+use ActivityPhpTest\TestClasses\MyCustomValidator;
 use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;

@@ -6,7 +6,7 @@ use ActivityPhp\Server;
 use ActivityPhp\Type;
 use ActivityPhp\Type\Ontology;
 use ActivityPhpTest\Helpers\InternalTestCase;
-use ActivityPhpTest\MyCustomOntology;
+use ActivityPhpTest\TestClasses\MyCustomOntology;
 use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;

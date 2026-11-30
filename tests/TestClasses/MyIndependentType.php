@@ -1,6 +1,6 @@
 <?php
 
-namespace ActivityPhp;
+namespace ActivityPhpTest\TestClasses;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;

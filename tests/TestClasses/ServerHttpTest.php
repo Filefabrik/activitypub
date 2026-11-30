@@ -1,7 +1,8 @@
 <?php
 
-namespace ActivityPhp;
+namespace ActivityPhpTest\TestClasses;
 
+use ActivityPhp\Server;
 use ActivityPhpTest\Helpers\InternalTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;

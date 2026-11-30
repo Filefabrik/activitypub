@@ -2,11 +2,11 @@
 
 namespace ActivityPhpTest\Type;
 
-use ActivityPhp\MyIndependentType;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhpTest\Helpers\InternalTestCase;
-use ActivityPhpTest\MyCustomType;
+use ActivityPhpTest\TestClasses\MyCustomType;
+use ActivityPhpTest\TestClasses\MyIndependentType;
 use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 

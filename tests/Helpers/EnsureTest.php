@@ -32,10 +32,7 @@ final class EnsureTest
             }
         }
         //
-        require_once dirname(__DIR__).'/ActivityPhp/MyCustomOntology.php';
-        require_once dirname(__DIR__).'/ActivityPhp/MyCustomType.php';
-        require_once dirname(__DIR__).'/ActivityPhp/MyCustomValidator.php';
-        require_once dirname(__DIR__).'/ActivityPhp/MyIndependentType.php';
+
         self::startServers($silent);
     }
 
