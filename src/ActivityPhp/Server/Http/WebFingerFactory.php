@@ -20,8 +20,8 @@ use Exception;
  */
 final class WebFingerFactory
 {
-    public const string WEBFINGER_URL = '%s://%s%s/.well-known/webfinger?resource=acct:%s';
-
+    public const string  WEBFINGER_URL  = '%s://%s%s/.well-known/webfinger?resource=acct:%s';
+    private const string handle_pattern = '/^@?(?P<user>[\w\-\.]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/';
     /**
      * @var null|Server
      */
@@ -49,15 +49,10 @@ final class WebFingerFactory
      */
     public static function get(string $handle, string $scheme = 'https')
     {
-        if (
-            !preg_match(
-                '/^@?(?P<user>[\w\-\.]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/',
-                $handle,
-                $matches,
-            )
-        ) {
+        $checkPattern = preg_match(self::handle_pattern, $handle, $matches);
+        if (false === $checkPattern) {
             throw new Exception(
-                "WebFinger handle is malformed '{$handle}'",
+                sprintf("WebFinger handle is malformed '%s'", $handle),
             );
         }
 
@@ -70,7 +65,7 @@ final class WebFingerFactory
             self::WEBFINGER_URL,
             $scheme,
             $matches['host'],
-            isset($matches['port']) ? $matches['port'] : '',
+            $matches['port'] ?? '',
             $handle,
         );
 
@@ -79,8 +74,8 @@ final class WebFingerFactory
                          ->get($url),
         );
 
-        if (!is_array($content) || !count($content)) {
-            throw new Exception('WebFinger fetching has failed');
+        if (0 === count($content)) {
+            throw new \RuntimeException('WebFinger fetching has failed');
         }
 
         self::$webfingers[$handle] = new WebFinger($content);

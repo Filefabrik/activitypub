@@ -15,6 +15,7 @@ namespace ActivityPhp\Server;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Actor\ActorFactory;
 use ActivityPhp\Server\Http\WebFingerFactory as WebFinger;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Util;
 use Exception;
@@ -27,7 +28,7 @@ use RuntimeException;
 final class Actor
 {
     private static string $pattern = '/^@?(?P<user>[\w\.\-]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/';
-    protected Server $server;
+    protected Server      $server;
 
     protected ActorInterface $actor;
 
@@ -51,8 +52,7 @@ final class Actor
         // Is a valid handle?
         if ($this->isHandle($handle)) {
             // testing only
-            $scheme    = $this->server->config('instance.debug')
-                ? 'http' : 'https';
+            $scheme    = $this->server->configBoolean('instance.debug') ? 'http' : 'https';
             $webfinger = WebFinger::get($handle, $scheme);
             $url       = $webfinger->getProfileId();
             // Is an id?
@@ -85,11 +85,10 @@ final class Actor
     /**
      * Get ActivityStream Actor
      *
-     *
      * @throws Exception
      *
      */
-    public function get(null|string $property = null): ActorInterface|string|array
+    public function get(null|string $property = null): AbstractObjectInterface|string|array
     {
         if (null === $property) {
             return $this->actor;

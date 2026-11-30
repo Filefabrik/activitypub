@@ -4,6 +4,8 @@ namespace ActivityPhpTest\Server\Http;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\WebFinger;
+use ActivityPhp\Type\Ontology\Mastodon;
+use ActivityPhp\Type\Ontology\MastodonExtended;
 use ActivityPhpTest\Helpers\InternalTestCase;
 use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -11,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Log\NullLogger;
 
 #[CoversClass(WebFinger::class)]
-class WebFingerTest extends InternalTestCase
+final class WebFingerTest extends InternalTestCase
 {
     /**
      * Valid scenarios provider
@@ -63,7 +65,6 @@ class WebFingerTest extends InternalTestCase
             ],
         ];
 
-        #
         return [
             ['bob@localhost:9000', 'toArray', $sample],
             # Bad host with an Handle
@@ -160,16 +161,46 @@ class WebFingerTest extends InternalTestCase
     }
 
     /**
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws Exception
+     */
+    public function testWebfinger(): void
+    {
+        $handle = 'filefabrik@phpc.social';
+        $server = new Server([
+            'ontologies' => [
+                'mastodon-ontology'          => Mastodon::class,
+                'mastodon-extended-ontology' => MastodonExtended::class,
+            ],
+            'instance'   => [
+                'debug' => true,
+            ],
+            'logger'     => [
+                'driver' => NullLogger::class,
+            ],
+            'cache'      => [
+                'enabled' => false,
+            ],
+        ]);
+
+        $actor = $server->actor($handle);
+        $id    = $actor->get('id');
+
+        // calls
+        $webfinger = $actor->webfinger();
+        $id        = $actor->get('id');
+        self::assertSame('https://phpc.social/users/filefabrik', $id);
+    }
+
+    /**
      * Check that all response are valid
      *
-     * @param $handle
-     * @param $method
-     * @param $expected
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
+     * @throws Exception
      */
     #[DataProvider('getSuccessScenarios')]
     public function testSuccessScenarios($handle, $method, $expected): void
@@ -202,8 +233,8 @@ class WebFingerTest extends InternalTestCase
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
+     * @throws Exception
      */
     #[DataProvider('getFailingScenarios')]
     public function testFailingScenarios($handle, $method, $expected): void

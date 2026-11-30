@@ -88,6 +88,14 @@ final class Server
     }
 
     /**
+     * @throws \Exception
+     */
+    public function configBoolean(string $parameter): bool
+    {
+        return (bool)$this->configuration->getConfig($parameter);
+    }
+
+    /**
      * Get server instance with a static call
      * Todo named preconfigured server-Instances
      *
