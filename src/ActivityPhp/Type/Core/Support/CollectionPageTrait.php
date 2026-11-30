@@ -8,8 +8,9 @@ use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\CollectionPage;
 use ActivityPhp\Type\Core\Link;
 
-trait TraitCollectionPage
+trait CollectionPageTrait
 {
+    use CollectionTrait;
     /**
      * Identifies the Collection to which CollectionPage objects items
      * belong.

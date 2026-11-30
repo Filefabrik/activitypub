@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
-use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
-use ActivityPhp\Type\Core\Support\TraitCollectionPage;
+use ActivityPhp\Type\Core\Interfaces\OrderedCollectionInterface;
+use ActivityPhp\Type\Core\Support\CollectionPageTrait;
 
 /**
  * \ActivityPhp\Type\Core\OrderedCollection is an implementation of one
@@ -29,9 +29,9 @@ use ActivityPhp\Type\Core\Support\TraitCollectionPage;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#paging
  */
-final class OrderedCollectionPage extends AbstractCollection implements OrderedCollectionInterface
+final class OrderedCollectionPage extends AbstractObjectType implements OrderedCollectionInterface
 {
-    use TraitCollectionPage;
+    use CollectionPageTrait;
 
     /**
      * @var string

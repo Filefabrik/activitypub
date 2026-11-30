@@ -6,7 +6,7 @@ namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Collection;
-use ActivityPhp\Type\Core\Contracts\CollectionInterface;
+use ActivityPhp\Type\Core\Interfaces\CollectionInterface;
 use ActivityPhp\Type\Util;
 
 trait CurrentTrait

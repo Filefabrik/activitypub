@@ -3,8 +3,8 @@
 namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\APObjectInterface;
-use ActivityPhp\Type\Core\Collection;
-use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
+use ActivityPhp\Type\Core\Interfaces\CollectionInterface;
+use ActivityPhp\Type\Core\Interfaces\OrderedCollectionInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
@@ -14,7 +14,7 @@ trait ItemsTrait
     use ObjectCollectionTrait;
     use CollectionItemsTrait;
 
-    public static array $expectedClasses = [Collection::class, OrderedCollectionInterface::class];
+    public static array $expectedClasses = [CollectionInterface::class, OrderedCollectionInterface::class];
 
     /**
      * Validate items value

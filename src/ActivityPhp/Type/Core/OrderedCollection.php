@@ -13,7 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
-use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
+use ActivityPhp\Type\Core\Interfaces\CollectionInterface;
+use ActivityPhp\Type\Core\Support\CollectionTrait;
 
 /**
  * \ActivityPhp\Type\Core\OrderedCollection is an implementation of one
@@ -24,8 +25,10 @@ use ActivityPhp\Type\Core\Contracts\OrderedCollectionInterface;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#collections
  */
-final class OrderedCollection extends AbstractCollection implements OrderedCollectionInterface
+final class OrderedCollection extends AbstractObjectType implements CollectionInterface
 {
+    use CollectionTrait;
+
     /**
      * @var string
      */

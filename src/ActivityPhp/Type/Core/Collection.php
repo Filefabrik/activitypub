@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Type\Core\Interfaces\CollectionInterface;
+use ActivityPhp\Type\Core\Support\CollectionTrait;
+
 /**
  * \ActivityPhp\Type\Core\Collection is an implementation of one of the
  * Activity Streams Core Types.
@@ -22,6 +25,9 @@ namespace ActivityPhp\Type\Core;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#collections
  */
-final class Collection extends AbstractCollection
+final class Collection extends AbstractObjectType implements CollectionInterface
 {
+    use CollectionTrait;
+
+    protected string $type = 'Collection';
 }

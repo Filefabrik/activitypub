@@ -13,7 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
-use ActivityPhp\Type\Core\Support\TraitCollectionPage;
+use ActivityPhp\Type\Core\Interfaces\CollectionPageInterface;
+use ActivityPhp\Type\Core\Support\CollectionPageTrait;
 
 /**
  * CollectionPage is an implementation of one
@@ -23,9 +24,9 @@ use ActivityPhp\Type\Core\Support\TraitCollectionPage;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#paging
  */
-final class CollectionPage extends AbstractCollection
+final class CollectionPage extends AbstractObjectType implements CollectionPageInterface
 {
-    use TraitCollectionPage;
+    use CollectionPageTrait;
 
     /**
      * @var string

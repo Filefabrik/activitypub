@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace ActivityPhp\Type\Core;
+namespace ActivityPhp\Type\Core\Support;
 
-use ActivityPhp\Type\Core\Contracts\CollectionInterface;
+use ActivityPhp\Type\Core\CollectionPage;
+use ActivityPhp\Type\Core\Link;
+use ActivityPhp\Type\Core\ObjectType;
 
-abstract class AbstractCollection extends AbstractObjectType implements CollectionInterface
+trait CollectionTrait
 {
-    protected string $type = 'Collection';
-
     /**
      * A non-negative integer specifying the total number of objects
      * contained by the logical view of the collection.
@@ -65,5 +65,4 @@ abstract class AbstractCollection extends AbstractObjectType implements Collecti
      * @var Link|array<Link>|array<ObjectType>
      */
     protected Link|array $orderedItems = [];
-
 }
