@@ -15,7 +15,7 @@ namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
-use ActivityPhp\Type\Extended\Activity\Support\ActivityTrait;
+use ActivityPhp\Type\Core\Support\ActivityTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Arrive is an implementation of

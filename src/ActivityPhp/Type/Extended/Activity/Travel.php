@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Activity;
 
-use ActivityPhp\Type\Core\AbstractActivity;
+use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Core\Support\ActivityTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Travel is an implementation of
@@ -27,8 +29,10 @@ use ActivityPhp\Type\Core\AbstractActivity;
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-travel
  *      // AbstractIntransitiveActivity
  */
-class Travel extends AbstractActivity
+class Travel extends AbstractObjectType implements ActivityInterface
 {
+    use ActivityTrait;
+
     /**
      * @var string
      */
