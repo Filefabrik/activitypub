@@ -10,9 +10,9 @@ final class MyCustomOntology extends OntologyBase
      * A definition of custom's ontology to overload Activity
      * Streams vocabulary.
      *
-     * @var array
+     * @var array<string, array<int, string>>
      */
     protected static array $definitions = [
-        'Person|Group' => ['myOntologyField','myOntologyField3'],
+        'Person|Group' => ['myOntologyField', 'myOntologyField3'],
     ];
 }

@@ -12,6 +12,11 @@ use ActivityPhp\Type\Core\Support\ActorTrait;
 final class MyCustomType extends AbstractObjectType implements ActorInterface
 {
     use ActorTrait;
+
+    /**
+     * Only for Persons and groups
+     * @var string
+     */
     protected string $type = 'Person';
     /**
      * A custom property
