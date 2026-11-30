@@ -14,7 +14,7 @@ namespace ActivityPhp\Type\Core\Interfaces;
  * @see https://www.w3.org/TR/activitystreams-core/#activities
 
  */
-interface ActivityExtendInterface
+interface ActivityExtendInterface extends ActivityInterface
 {
 
 }

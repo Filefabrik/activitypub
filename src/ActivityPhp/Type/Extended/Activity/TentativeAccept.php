@@ -15,9 +15,7 @@ namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
-use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
-use ActivityPhp\Type\Core\Support\ActivityTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\TentativeAccept is an
@@ -28,9 +26,8 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-tentativeaccept
  */
-class TentativeAccept extends AbstractObjectType implements ActivityInterface, ActivityExtendInterface
+class TentativeAccept extends AbstractObjectType implements ActivityExtendInterface
 {
-    use ActivityTrait;
     use ActivityExtendTrait;
 
     /**

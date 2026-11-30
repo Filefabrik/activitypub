@@ -23,6 +23,8 @@ use ActivityPhp\Type\Core\Link;
  */
 trait ActivityExtendTrait
 {
+    use ActivityTrait;
+
     /**
      * Describes the direct object of the activity.
      * For instance, in the activity "John added a movie to his

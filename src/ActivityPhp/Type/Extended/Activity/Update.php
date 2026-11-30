@@ -15,9 +15,7 @@ namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
-use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
-use ActivityPhp\Type\Core\Support\ActivityTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Update is an implementation of
@@ -31,9 +29,8 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-update
  */
-final class Update extends AbstractObjectType implements ActivityInterface, ActivityExtendInterface
+final class Update extends AbstractObjectType implements ActivityExtendInterface
 {
-    use ActivityTrait;
     use ActivityExtendTrait;
     /**
      * @var string

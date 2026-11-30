@@ -6,14 +6,13 @@ namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
-use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
-use ActivityPhp\Type\Core\Support\ActivityTrait;
 
-abstract class AbstractReject extends AbstractObjectType implements ActivityInterface, ActivityExtendInterface
+abstract class AbstractReject extends AbstractObjectType implements ActivityExtendInterface
 {
-    use ActivityTrait;
+
     use ActivityExtendTrait;
+
     /**
      * @var string
      */

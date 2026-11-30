@@ -31,7 +31,6 @@ use ActivityPhp\Type\Core\Support\ActivityIgnoreTrait;
 final class Block extends AbstractObjectType implements ActivityIgnoreInterface
 {
     use ActivityIgnoreTrait;
-
     /**
      * @var string
      */
