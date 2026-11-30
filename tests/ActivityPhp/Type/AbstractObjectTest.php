@@ -2,6 +2,7 @@
 
 namespace ActivityPhpTest\Type;
 
+use ActivityPhp\MyIndependentType;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhpTest\Helpers\InternalTestCase;
@@ -150,7 +151,6 @@ final class AbstractObjectTest extends InternalTestCase
      * Try to set a property without any validator
      *
      * @throws \Exception
-     * @throws \Exception
      */
     public function testToSetFreeProperty(): void
     {
@@ -168,7 +168,26 @@ final class AbstractObjectTest extends InternalTestCase
                 ->toArray(),
         );
     }
+    /**
+     * Try to set a property without any validator
+     *
+     * @throws \Exception
+     */
+    public function testToSetFreeIndependend(): void
+    {
+        Type::add('MyIndependentType', MyIndependentType::class);
 
+        $expected = [
+            'type'               => 'MyCustomType',
+            'customFreeProperty' => 'Free value',
+        ];
+
+        self::assertEquals(
+            $expected,
+            Type::create('MyIndependentType', $expected)
+                ->toArray(),
+        );
+    }
     /**
      * tests toArray() method
      *

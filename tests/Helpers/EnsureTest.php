@@ -21,7 +21,7 @@ final class EnsureTest
             require dirname(__DIR__, $dirFix).'/vendor/filefabrik/rfc9421/src/register-openssl-signing-verify.php';
         } else {
             $dirFix = 3;
-            // testing in app-packages in laravel
+            // testing in app-packages in Laravel
             $inParent = dirname(__DIR__, $dirFix).'/vendor/autoload.php';
             if (file_exists($inParent)) {
                 require $inParent;
@@ -35,6 +35,7 @@ final class EnsureTest
         require_once dirname(__DIR__).'/ActivityPhp/MyCustomOntology.php';
         require_once dirname(__DIR__).'/ActivityPhp/MyCustomType.php';
         require_once dirname(__DIR__).'/ActivityPhp/MyCustomValidator.php';
+        require_once dirname(__DIR__).'/ActivityPhp/MyIndependentType.php';
         self::startServers($silent);
     }
 

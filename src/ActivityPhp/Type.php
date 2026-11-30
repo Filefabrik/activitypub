@@ -106,6 +106,8 @@ abstract class Type
      *
      * This method dynamically overloads local types with
      * dialect custom properties.
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     private static function extend(AbstractObject $type): void
     {

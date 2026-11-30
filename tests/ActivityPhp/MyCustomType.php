@@ -8,6 +8,7 @@ use ActivityPhp\Type\Core\Support\ActorTrait;
 
 /**
  * Todo Check the Extending Type because its final
+ * Never extend to final classes build own
  */
 final class MyCustomType extends AbstractObjectType implements ActorInterface
 {
@@ -15,6 +16,8 @@ final class MyCustomType extends AbstractObjectType implements ActorInterface
 
     /**
      * Only for Persons and groups
+     * Can also be a service
+     * todo check type, in testing also works with groups
      * @var string
      */
     protected string $type = 'Person';
