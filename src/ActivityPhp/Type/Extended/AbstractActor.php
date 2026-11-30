@@ -23,6 +23,7 @@ use ActivityPhp\Type\Core\OrderedCollectionPage;
  */
 abstract class AbstractActor extends AbstractObjectType
 {
+
     /**
      * A reference to an ActivityStreams OrderedCollection comprised of
      * all the messages received by the actor.

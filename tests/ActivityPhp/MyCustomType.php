@@ -2,10 +2,14 @@
 
 namespace ActivityPhpTest;
 
-use ActivityPhp\Type\Extended\Actor\AbstractPerson;
+use ActivityPhp\Type\Extended\AbstractActor;
 
-final class MyCustomType extends AbstractPerson
+/**
+ * Todo Check the Extending Type because its final
+ */
+final class MyCustomType extends AbstractActor
 {
+    protected string $type = 'Person';
     /**
      * A custom property
      *

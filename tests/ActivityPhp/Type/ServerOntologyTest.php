@@ -20,8 +20,7 @@ final class ServerOntologyTest extends InternalTestCase
     /**
      * Check that an ontology can be defined from server configuration
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
      */
     public function testOntologyServerLoading(): void
     {
@@ -29,7 +28,7 @@ final class ServerOntologyTest extends InternalTestCase
             'peertube',
         ];
 
-        $server = new Server([
+        new Server([
             'ontologies' => $ontologies,
             'logger'     => [
                 'driver' => NullLogger::class,
@@ -52,8 +51,7 @@ final class ServerOntologyTest extends InternalTestCase
     /**
      * Add a new ontology
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
      */
     public function testAddCustomOntology(): void
     {
@@ -86,8 +84,7 @@ final class ServerOntologyTest extends InternalTestCase
     /**
      * Check that an ontology can be defined from server configuration
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
      */
     public function testLoadAllOntologiesServerLoading(): void
     {
@@ -95,7 +92,7 @@ final class ServerOntologyTest extends InternalTestCase
             '*',
         ];
 
-        $server = new Server([
+        new Server([
             'ontologies' => $ontologies,
             'logger'     => [
                 'driver' => NullLogger::class,

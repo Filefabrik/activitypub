@@ -25,6 +25,7 @@ final class ServerDialectTest extends InternalTestCase
     {
         $dialect = [
             'Person'        => ['featured'],
+            'Group'         => ['featured'],
             'PropertyValue' => ['value'],
         ];
 
@@ -42,9 +43,11 @@ final class ServerDialectTest extends InternalTestCase
 
         $prop   = Type::create('PropertyValue', ['value' => 1]);
         $person = Type::create('Person', ['featured' => 2]);
+        $group  = Type::create('Group', ['featured' => 3]);
 
         self::assertEquals(1, $prop->getValue());
 
         self::assertEquals(2, $person->getFeatured());
+        self::assertEquals(3, $group->getFeatured());
     }
 }

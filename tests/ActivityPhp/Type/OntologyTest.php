@@ -11,13 +11,13 @@ use Exception;
 use PHPUnit\Framework\Attributes\CoversNothing;
 
 #[CoversNothing()]
-class OntologyTest extends InternalTestCase
+final class OntologyTest extends InternalTestCase
 {
+
     /**
      * Add a new ontology
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
      */
     public function testAddNewOne(): void
     {
@@ -34,6 +34,19 @@ class OntologyTest extends InternalTestCase
             $type->myOntologyField,
         );
 
+        $type = Type::create('Group', ['myOntologyField3' => 4]);
+
+        self::assertEquals(
+            4,
+            $type->myOntologyField3,
+        );
+        /*   // will not work because
+           $type = Type::create('Service', ['myOntologyField3' => 4]);
+
+           self::assertEquals(
+               4,
+               $type->myOntologyField3,
+           );*/
         Ontology::clear();
     }
 

@@ -13,6 +13,6 @@ final class MyCustomOntology extends OntologyBase
      * @var array
      */
     protected static array $definitions = [
-        'Person|Group' => ['myOntologyField'],
+        'Person|Group' => ['myOntologyField','myOntologyField3'],
     ];
 }
