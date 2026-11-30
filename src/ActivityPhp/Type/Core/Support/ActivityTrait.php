@@ -31,7 +31,7 @@ trait ActivityTrait
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-actor
      *
-     * @var string|\ActivityPhp\Type\Extended\AbstractActor|array<Actor>|array<Link>|Link
+     * @var string|ActorInterface|array<Actor>|array<Link>|Link
      */
     protected Link|string|array|null|ActorInterface $actor = null;
 

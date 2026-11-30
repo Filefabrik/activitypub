@@ -16,7 +16,6 @@ use ActivityPhp\Server;
 use ActivityPhp\Server\Actor\ActorFactory;
 use ActivityPhp\Server\Http\WebFingerFactory as WebFinger;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
-use ActivityPhp\Type\Extended\AbstractActor;
 use ActivityPhp\Type\Util;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
@@ -28,14 +27,8 @@ use RuntimeException;
 final class Actor
 {
     private static string $pattern = '/^@?(?P<user>[\w\.\-]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/';
-    /**
-     * @var Server
-     */
     protected Server $server;
 
-    /**
-     * @var AbstractActor
-     */
     protected ActorInterface $actor;
 
     /**
@@ -44,10 +37,9 @@ final class Actor
      * profile id if it's an URL.
      *
      * @param string $handle URL or a WebFinger handle
-     * @param Server $server
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \Exception|\Psr\Cache\InvalidArgumentException
+     * @throws Exception|\Psr\Cache\InvalidArgumentException
      */
     public function __construct(string $handle, Server $server)
     {
@@ -80,9 +72,7 @@ final class Actor
     /**
      * Check that a string is a valid handle
      *
-     * @param string $handle
      *
-     * @return bool
      */
     private function isHandle(string $handle): bool
     {
@@ -95,10 +85,8 @@ final class Actor
     /**
      * Get ActivityStream Actor
      *
-     * @param null|string $property
      *
      * @throws Exception
-     * @return AbstractActor|string|array
      *
      */
     public function get(null|string $property = null): ActorInterface|string|array
@@ -126,7 +114,6 @@ final class Actor
     /**
      * Get Actor's public key PEM
      *
-     * @return false|string|null
      */
     public function getPublicKeyPem(): false|string|null
     {
@@ -151,8 +138,9 @@ final class Actor
     /**
      * Get WebFinger bound to a profile
      *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
      * @throws Exception
-     * @return Http\WebFinger
      */
     public function webfinger(): Http\WebFinger
     {
