@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
-use ActivityPhp\APObjectInterface;
 use ActivityPhp\Exceptions\ArchitectureException;
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Utils\JsonDecode;
 use DateInterval;
 use DateTime;
@@ -49,9 +49,9 @@ abstract class Util
      * Transform an array into an ActivityStreams type
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return array|APObjectInterface An ActivityStreams     * type or given array if type key is not defined.
+     * @return array|AbstractObjectInterface                           An ActivityStreams     * type or given array if type key is not defined.
      */
-    public static function arrayToType(array $item): APObjectInterface|array
+    public static function arrayToType(array $item): AbstractObjectInterface|array
     {
         // Maybe an array representing an AS object
         // It must have a type key
@@ -63,13 +63,13 @@ abstract class Util
     }
 
     /**
-     * Make an APObjectInterface if need
+     * Make an AbstractObjectInterface if need
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public static function toAbstractObject(array|APObjectInterface $item): APObjectInterface
+    public static function toAbstractObject(array|AbstractObjectInterface $item): AbstractObjectInterface
     {
-        if ($item instanceof APObjectInterface) {
+        if ($item instanceof AbstractObjectInterface) {
             return $item;
         }
 
@@ -79,7 +79,7 @@ abstract class Util
     /**
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public static function arrayToTypeStrict(array $item): APObjectInterface
+    public static function arrayToTypeStrict(array $item): AbstractObjectInterface
     {
         // Maybe an array representing an AS object
         // It must have a type key
@@ -363,7 +363,7 @@ abstract class Util
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public static function subclassOfStrict(APObjectInterface $container, array|string $classes): true
+    public static function subclassOfStrict(AbstractObjectInterface $container, array|string $classes): true
     {
         $classes = (array)$classes;
 
@@ -386,24 +386,24 @@ abstract class Util
      * @param class-string[] $classes
      *
      */
-    private static function isSubclassOf(APObjectInterface $container, array $classes): bool
+    private static function isSubclassOf(AbstractObjectInterface $container, array $classes): bool
     {
         return array_any($classes, fn ($class) => self::isSameClass($container, $class)
             || self::isSubClass($container, $class)
             || self::isClassImplements($container, $class));
     }
 
-    private static function isSameClass(APObjectInterface $container, string $class): bool
+    private static function isSameClass(AbstractObjectInterface $container, string $class): bool
     {
         return get_class($container) === $class;
     }
 
-    private static function isSubClass(APObjectInterface $container, string $class): bool
+    private static function isSubClass(AbstractObjectInterface $container, string $class): bool
     {
         return is_subclass_of($container, $class);
     }
 
-    private static function isClassImplements(APObjectInterface $container, string $class): bool
+    private static function isClassImplements(AbstractObjectInterface $container, string $class): bool
     {
         if (class_exists($class) && ($impl = class_implements($class))) {
             return in_array($container, $impl, true);
@@ -424,10 +424,10 @@ abstract class Util
         array|string $classes,
         bool $strict = false,
     ): bool {
-        if (!$container instanceof APObjectInterface) {
+        if (!$container instanceof AbstractObjectInterface) {
             throw new ArchitectureException(
                 sprintf(
-                    'Container "%s" MUST be a subclass of "APObjectInterface"',
+                    'Container "%s" MUST be a subclass of "AbstractObjectInterface"',
                     get_class($container),
                 ),
             );

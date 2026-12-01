@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -26,7 +26,7 @@ final class ContentValidator implements ValidatorInterface
      * Validate a content attribute value
      *
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Must be a string or null
         return null === $value || is_string($value);

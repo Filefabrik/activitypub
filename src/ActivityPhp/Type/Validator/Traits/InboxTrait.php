@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
@@ -14,7 +14,7 @@ use ActivityPhp\Type\Validator\Support\AbstractValidator;
 trait InboxTrait
 {
     /**
-     * @var array<int,class-string<APObjectInterface>>
+     * @var array<int,class-string<AbstractObjectInterface>>
      */
     public static array $expectedClasses = [ActorInterface::class];
 
@@ -27,7 +27,7 @@ trait InboxTrait
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @todo Support indirect reference for followers attribute?
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Validate that container is an AbstractActor type
         AbstractValidator::isSubclass(self::class, $container);

@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
 
 trait AnyOfTrait
@@ -17,7 +17,7 @@ trait AnyOfTrait
      * @todo Choices can contain Indirect references.
      *       This validation should validate this kind of usage.
      */
-    private function _validate(mixed $value, APObjectInterface $container): bool
+    private function _validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Validate that container is a Question type
         AbstractValidator::isSubclass(self::class, $container);

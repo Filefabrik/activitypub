@@ -1,8 +1,10 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 
 trait BtoTrait
 {
@@ -15,7 +17,7 @@ trait BtoTrait
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function _validate(mixed $value, APObjectInterface $container): bool
+    private function _validate(mixed $value, AbstractObjectInterface $container): bool
     {
         return $this->validateListOrObject(
             $value,

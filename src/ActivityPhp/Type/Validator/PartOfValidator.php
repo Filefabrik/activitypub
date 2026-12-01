@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\CollectionPage;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\OrderedCollectionPage;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
@@ -27,7 +27,7 @@ use ActivityPhp\Type\ValidatorInterface;
 final class PartOfValidator implements ValidatorInterface
 {
     /**
-     * @var array<int,class-string<APObjectInterface>>
+     * @var array<int,class-string<AbstractObjectInterface>>
      */
     public static array $expectedClasses = [CollectionPage::class, OrderedCollectionPage::class];
 
@@ -37,7 +37,7 @@ final class PartOfValidator implements ValidatorInterface
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Container is CollectionPage or OrderedCollectionPage type
         AbstractValidator::isSubclass(self::class, $container);

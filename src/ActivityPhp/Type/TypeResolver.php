@@ -150,7 +150,7 @@ abstract class TypeResolver
      * Get namespaced class for a given short type
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub if a namespace was not found.
-     * @return string|ObjectType Related namespace
+     * @return string|ObjectType                                 Related namespace
      */
     public static function getClass(string $type): ObjectType|string
     {
@@ -179,7 +179,7 @@ abstract class TypeResolver
 
     /**
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return null|string when string found it is in the known namespaces
+     * @return null|string                                       when string found it is in the known namespaces
      */
     private static function detectInNamespace(string $type): ?string
     {

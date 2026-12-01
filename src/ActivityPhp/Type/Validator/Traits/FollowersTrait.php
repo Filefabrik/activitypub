@@ -2,8 +2,8 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Collection;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
@@ -17,7 +17,7 @@ trait FollowersTrait
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @todo Support indirect reference for followers attribute?
      */
-    private function _validate(mixed $value, APObjectInterface $container): bool
+    private function _validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Validate that container is an AbstractActor type
         AbstractValidator::isSubclass(self::class, $container);

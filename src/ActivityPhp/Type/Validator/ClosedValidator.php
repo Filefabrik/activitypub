@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Extended\Activity\Question;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
@@ -26,7 +26,7 @@ use ActivityPhp\Type\ValidatorInterface;
 final class ClosedValidator implements ValidatorInterface
 {
     /**
-     * @var array<int,class-string<APObjectInterface>>
+     * @var array<int,class-string<AbstractObjectInterface>>
      */
     public static array $expectedClasses = [Question::class];
 
@@ -36,7 +36,7 @@ final class ClosedValidator implements ValidatorInterface
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Validate that container is a Question type
         AbstractValidator::isSubclass(self::class, $container);
@@ -62,7 +62,7 @@ final class ClosedValidator implements ValidatorInterface
         }
 
         // An Object or a Link
-        if ($value instanceof APObjectInterface) {
+        if ($value instanceof AbstractObjectInterface) {
             return Util::validateLink($value) || Util::validateObject($value);
         }
 

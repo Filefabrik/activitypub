@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Support;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Util;
 
 /**
@@ -16,7 +16,7 @@ abstract class AbstractValidator
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public static function isSubclass(string $class, APObjectInterface $container): void
+    public static function isSubclass(string $class, AbstractObjectInterface $container): void
     {
         Util::subclassOfStrict($container, $class::$expectedClasses);
     }

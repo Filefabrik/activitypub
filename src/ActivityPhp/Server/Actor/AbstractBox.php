@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the ActivityPhp package.
  *
@@ -26,7 +28,7 @@ abstract class AbstractBox
     /**
      * Maximum items to returns while fetching data
      */
-    public const MAX_ITEMS = 100;
+    public const int MAX_ITEMS = 100;
 
     /**
      * A box definition
@@ -42,7 +44,7 @@ abstract class AbstractBox
     public function __construct(protected Actor $actor, protected Server $server)
     {
         $server->logger()
-               ->info(
+               ?->info(
                    $actor->get('preferredUsername').':'.__METHOD__,
                )
         ;

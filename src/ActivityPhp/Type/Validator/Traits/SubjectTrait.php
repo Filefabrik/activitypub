@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Extended\Object\Relationship;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
@@ -10,7 +10,7 @@ use ActivityPhp\Type\Validator\Support\AbstractValidator;
 trait SubjectTrait
 {
     /**
-     * @var array<int,class-string<APObjectInterface>>
+     * @var array<int,class-string<AbstractObjectInterface>>
      */
     public static array $expectedClasses = [Relationship::class];
 
@@ -20,7 +20,7 @@ trait SubjectTrait
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Container is a Relationship
         AbstractValidator::isSubclass(self::class, $container);

@@ -16,7 +16,6 @@ namespace ActivityPhp\Server\Actor;
 use ActivityPhp\Server\Activity\HandlerInterface;
 use ActivityPhp\Server\Helper;
 use ActivityPhp\Type;
-use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Util;
 use Exception;
@@ -40,8 +39,8 @@ final class Outbox extends AbstractBox
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws Exception
      */
-    public function getPage(string $url): AbstractObject
-    {
+    public function getPage(string $url,
+    ): Type\Core\Interfaces\AbstractObjectInterface|Type\Core\Interfaces\ActivityInterface {
         $this->server->logger()
                      ?->info(
                          $this->actor->webfinger()
@@ -81,7 +80,7 @@ final class Outbox extends AbstractBox
         } catch (Exception $exception) {
             $this->getServer()
                  ->logger()
-                 ->error(
+                 ?->error(
                      $this->actor->get()->preferredUsername.':'.__METHOD__,
                      [
                          $exception->getMessage(),
@@ -95,7 +94,7 @@ final class Outbox extends AbstractBox
         // Log
         $this->getServer()
              ->logger()
-             ->debug(
+             ?->debug(
                  $this->actor->get()->preferredUsername.':'.__METHOD__.'(starting)',
                  $activity->toArray(),
              )
@@ -154,7 +153,7 @@ final class Outbox extends AbstractBox
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @return \ActivityPhp\Type\Core\OrderedCollection|null
+     * @throws Exception
      */
     public function get(): ?OrderedCollection
     {

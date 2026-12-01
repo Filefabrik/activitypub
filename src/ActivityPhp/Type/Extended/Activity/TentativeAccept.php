@@ -26,13 +26,10 @@ use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-tentativeaccept
  */
-class TentativeAccept extends AbstractObjectType implements ActivityExtendInterface
+final class TentativeAccept extends AbstractObjectType implements ActivityExtendInterface
 {
     use ActivityExtendTrait;
 
-    /**
-     * @var string
-     */
     protected string $type = 'TentativeAccept';
 
 }

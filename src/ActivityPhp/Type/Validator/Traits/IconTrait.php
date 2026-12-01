@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
 
@@ -16,7 +16,7 @@ trait IconTrait
      * @todo Support Image objects and Link objects
      * @todo Implement size checks
      */
-    private function _validate(mixed $value, APObjectInterface $container): bool
+    private function _validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Validate that container is a ObjectType
         AbstractValidator::isSubclass(self::class, $container);

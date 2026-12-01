@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
@@ -26,7 +26,7 @@ final class AltitudeValidator implements ValidatorInterface
      * Validate an ALTITUDE attribute value
      *
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         return is_float($value) || is_int($value);
     }

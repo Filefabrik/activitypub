@@ -2,9 +2,9 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Core\Collection;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
@@ -17,7 +17,7 @@ trait ActorTrait
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Can be an indirect link
         if (is_string($value) && Util::validateUrl($value)) {
@@ -54,7 +54,7 @@ trait ActorTrait
     protected function validateObjectCollection(array $collection): bool
     {
         foreach ($collection as $item) {
-            if ((is_array($item) || $item instanceof APObjectInterface) && $this->validateObject($item)) {
+            if ((is_array($item) || $item instanceof AbstractObjectInterface) && $this->validateObject($item)) {
                 continue;
             }
 
@@ -70,13 +70,13 @@ trait ActorTrait
 
     /** Validate an Actor object type
      *
-     * @param \ActivityPhp\APObjectInterface|array<APObjectInterface> $item
+     * @param AbstractObjectInterface|array<AbstractObjectInterface> $item
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return bool
      */
-    protected function validateObject(APObjectInterface|array $item): bool
+    protected function validateObject(AbstractObjectInterface|array $item): bool
     {
         $item = Util::toAbstractObject($item);
 

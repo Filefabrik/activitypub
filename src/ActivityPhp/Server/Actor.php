@@ -15,7 +15,6 @@ namespace ActivityPhp\Server;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Actor\ActorFactory;
 use ActivityPhp\Server\Http\WebFingerFactory as WebFinger;
-use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Util;
 use Exception;
@@ -84,7 +83,7 @@ final class Actor
      * @throws Exception
      *
      */
-    public function get(null|string $property = null): AbstractObjectInterface|string|array
+    public function get(null|string $property = null): ActorInterface|string|array
     {
         if (null === $property) {
             return $this->actor;

@@ -12,8 +12,8 @@ trait MapTrait
     /**
      * Validate a map attribute value.
      *
-     * @param string                         $type      An attribute name
-     * @param \ActivityPhp\APObjectInterface $container A valid container
+     * @param string                               $type      An attribute name
+     * @param \ActivityPhp\AbstractObjectInterface $container A valid container
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */

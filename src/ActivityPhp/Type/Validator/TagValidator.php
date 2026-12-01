@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Validator\Traits\CollectionItemsTrait;
 use ActivityPhp\Type\Validator\Traits\ObjectCollectionTrait;
 use ActivityPhp\Type\ValidatorInterface;
@@ -33,7 +33,7 @@ final class TagValidator implements ValidatorInterface
      * @param array $value
      * @param mixed $container An Object type
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         if (!count($value)) {
             return true;

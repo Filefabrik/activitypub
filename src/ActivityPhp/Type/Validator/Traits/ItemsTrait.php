@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\CollectionInterface;
 use ActivityPhp\Type\Core\Interfaces\OrderedCollectionInterface;
 use ActivityPhp\Type\Core\Link;
@@ -22,7 +22,7 @@ trait ItemsTrait
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function _validate(mixed $value, APObjectInterface $container): bool
+    private function _validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Validate that container is a Collection
         AbstractValidator::isSubclass(self::class, $container);

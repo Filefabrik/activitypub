@@ -29,12 +29,9 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-travel
  *      // AbstractIntransitiveActivity
  */
-class Travel extends AbstractObjectType implements ActivityInterface
+final class Travel extends AbstractObjectType implements ActivityInterface
 {
     use ActivityTrait;
 
-    /**
-     * @var string
-     */
     protected string $type = 'Travel';
 }

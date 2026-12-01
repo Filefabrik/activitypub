@@ -34,12 +34,9 @@ abstract class Validator
      * Validate an attribute value for given attribute name and
      * container object.
      *
-     * @param string $name
-     * @param mixed  $value
-     * @param mixed  $container An object
+     * @param mixed $container An object
      *
      * @throws ValueExceptionActivityPub if $container is not an object
-     * @return bool
      */
     public static function validate(string $name, mixed $value, mixed $container): bool
     {
@@ -73,7 +70,7 @@ abstract class Validator
      * @param string|object|mixed $class A validator class name
      *
      * @throws ValueExceptionActivityPub if validator class does not implement
-     * \ActivityPhp\Type\Helper\ValidatorInterface
+     *                                   \ActivityPhp\Type\Helper\ValidatorInterface
      */
     public static function add(string $name, mixed $class): void
     {

@@ -38,9 +38,6 @@ final class Question extends AbstractObjectType implements ActivityInterface
 {
     use ActivityTrait;
 
-    /**
-     * @var string
-     */
     protected string $type = 'Question';
 
     /**
@@ -50,7 +47,7 @@ final class Question extends AbstractObjectType implements ActivityInterface
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-oneof
      *
-     * @var  array<\ActivityPhp\Type\Core\AbstractObjectType>    |array<\ActivityPhp\Type\Core\Link>  |null
+     * @var array<\ActivityPhp\Type\Core\AbstractObjectType>    |array<\ActivityPhp\Type\Core\Link>  |null
      */
     protected ?array $oneOf = null;
 
@@ -60,7 +57,7 @@ final class Question extends AbstractObjectType implements ActivityInterface
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-anyof
      *
-     * @var  array<\ActivityPhp\Type\Core\AbstractObjectType>|array<\ActivityPhp\Type\Core\Link> |null
+     * @var array<\ActivityPhp\Type\Core\AbstractObjectType>|array<\ActivityPhp\Type\Core\Link> |null
      */
     protected ?array $anyOf = null;
 
@@ -70,7 +67,6 @@ final class Question extends AbstractObjectType implements ActivityInterface
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-closed
      *
-     * @var  \ActivityPhp\Type\Core\AbstractObjectType    |\ActivityPhp\Type\Core\Link|\DateTime |bool  |null
      */
     protected AbstractObjectType|Link|bool|null|DateTime $closed = null;
 }

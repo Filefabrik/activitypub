@@ -24,7 +24,7 @@ namespace ActivityPhp\Type\Core;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#link
  */
-class Link extends AbstractLink
+final class Link extends AbstractLink
 {
     /**
      * @var string

@@ -23,7 +23,7 @@ use ActivityPhp\Type\Core\AbstractLink;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-mention
  */
-class Mention extends AbstractLink
+final class Mention extends AbstractLink
 {
     /**
      * @var string

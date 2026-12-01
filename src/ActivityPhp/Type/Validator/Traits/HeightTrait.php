@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Extended\Object\Document;
 use ActivityPhp\Type\Extended\Object\Image;
@@ -12,7 +12,7 @@ use ActivityPhp\Type\Validator\Support\AbstractValidator;
 trait HeightTrait
 {
     /**
-     * @var array<int,class-string<APObjectInterface>>
+     * @var array<int,class-string<AbstractObjectInterface>>
      */
     public static array $expectedClasses = [Link::class, Image::class, Document::class];
 
@@ -21,7 +21,7 @@ trait HeightTrait
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Validate that container is a Link, an Image or a Document
         AbstractValidator::isSubclass(self::class, $container);

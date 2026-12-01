@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator\Traits;
 
-use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Util;
 use Closure;
 
@@ -19,7 +19,7 @@ trait ListOrObjectTrait
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function validateListOrObject($value, APObjectInterface $container, Closure $callback): bool
+    private function validateListOrObject($value, AbstractObjectInterface $container, Closure $callback): bool
     {
         Util::subclassOfStrict($container, AbstractObjectType::class);
 

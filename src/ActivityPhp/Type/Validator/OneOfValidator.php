@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Extended\Activity\Question;
 use ActivityPhp\Type\Validator\Traits\AnyOfTrait;
 use ActivityPhp\Type\ValidatorInterface;
@@ -27,14 +27,14 @@ final class OneOfValidator implements ValidatorInterface
     use AnyOfTrait;
 
     /**
-     * @var array<int,class-string<APObjectInterface>>
+     * @var array<int,class-string<AbstractObjectInterface>>
      */
     public static array $expectedClasses = [Question::class];
 
     /**
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
-    public function validate(mixed $value, APObjectInterface $container): bool
+    public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
         return $this->_validate($value, $container);
     }

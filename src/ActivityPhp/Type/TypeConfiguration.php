@@ -35,7 +35,6 @@ abstract class TypeConfiguration
      * Allowed configs
      * When a key is defined here, the property must be in defined values
      *
-     * @var array
      */
     protected static array $allowed = [
         'undefined_properties' => [
@@ -94,15 +93,13 @@ abstract class TypeConfiguration
 
     public static function isStrict(): bool
     {
-        return self::get('undefined_properties') === 'strict';
+        return 'strict' === self::get('undefined_properties');
     }
 
     /**
      * Get a type configuration.
      *
-     * @param string $name
      *
-     * @return string|null
      */
     public static function get(string $name): ?string
     {

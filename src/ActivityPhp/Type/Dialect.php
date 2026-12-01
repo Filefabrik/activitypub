@@ -50,7 +50,6 @@ abstract class Dialect
     /**
      * Loaded types definitions
      *
-     * @var array
      */
     private static array $loaded = [];
 
@@ -75,7 +74,7 @@ abstract class Dialect
     {
         $dialects = [];
 
-        if ($dialect === '*') {
+        if ('*' === $dialect) {
             $dialects = self::$dialects;
         } else {
             $dialects[] = $dialect;
@@ -118,7 +117,7 @@ abstract class Dialect
             self::$loaded,
             static function ($value) use ($dialect): bool {
                 return $value !== $dialect
-                    && $dialect !== '*';
+                    && '*' !== $dialect;
             },
         );
 
@@ -202,12 +201,8 @@ abstract class Dialect
      * Transform various form of property configs into a local and
      * exploitable property configuration.
      *
-     * @param string       $type
-     * @param string       $property
      * @param string|array $config
-     * @param string       $dialect
      *
-     * @return  array
      */
     private static function createProperty(string $type, string $property, $config, string $dialect): array
     {
@@ -269,7 +264,6 @@ abstract class Dialect
     /**
      * Get all loaded dialects (defined and loaded)
      *
-     * @return array
      */
     public static function getLoadedDialects(): array
     {
@@ -279,7 +273,6 @@ abstract class Dialect
     /**
      * Get defined dialects (ready to load)
      *
-     * @return array
      */
     public static function getDialects(): array
     {
@@ -289,7 +282,6 @@ abstract class Dialect
     /**
      * Get all defined ActivityPub Dialects definitions
      *
-     * @return array
      */
     public static function getDefinitions(): array
     {

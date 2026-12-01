@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
-use ActivityPhp\APObjectInterface;
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type;
 use ActivityPhp\Type\TypeConfiguration as Config;
@@ -29,7 +28,7 @@ use function array_key_exists;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#model
  */
-abstract class AbstractObject implements APObjectInterface, Type\Core\Interfaces\AbstractObjectInterface
+abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInterface
 {
     /**
      * Keep all properties values that have been set

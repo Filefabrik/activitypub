@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
-use ActivityPhp\APObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 
 /**
  * \ActivityPhp\Type\ValidatorInterface specifies methods that must be
@@ -21,5 +21,5 @@ use ActivityPhp\APObjectInterface;
  */
 interface ValidatorInterface
 {
-    public function validate(mixed $value, APObjectInterface $container): bool;
+    public function validate(mixed $value, AbstractObjectInterface $container): bool;
 }
