@@ -7,6 +7,7 @@ use ActivityPhp\Type;
 use ActivityPhp\Utils\JsonDecode;
 use ActivityPhpTest\Helpers\InternalTestCase;
 use ActivityPhpTest\Helpers\PemLoader;
+use Exception;
 use Filefabrik\Rfc9421\Enums\DerivedComponentEnum;
 use Filefabrik\Rfc9421\Enums\DigestAlgorithmsEnum;
 use Filefabrik\Rfc9421\Enums\SigningEnum;
@@ -14,6 +15,7 @@ use Filefabrik\Rfc9421\RequestSigner;
 use Filefabrik\Rfc9421\SigningComponents;
 use Filefabrik\Rfc9421\SigningConfiguration;
 use GuzzleHttp\Psr7\Request;
+use JsonException;
 use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
@@ -25,7 +27,7 @@ use Psr\Log\NullLogger;
  *                   to   localhost:8000 (local)
  */
 #[CoversClass(Server\Actor\Inbox::class)]
-class InboxPostRfc9421Test extends InternalTestCase
+final class InboxPostRfc9421Test extends InternalTestCase
 {
     /**
      * Check that a given request is correctly signed
@@ -43,16 +45,15 @@ class InboxPostRfc9421Test extends InternalTestCase
      * @throws \Filefabrik\Rfc9421\Exceptions\StructuredFieldException
      * @throws \Filefabrik\Rfc9421\Exceptions\UnexpectedValue
      * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \JsonException
+     * @throws JsonException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
+     * @throws Exception
      */
     public function testValidSignature(): void
     {
         /**
          * sign a request
          */
-
         $server = new Server([
             'instance' => [
                 'host'      => 'localhost',
@@ -121,7 +122,7 @@ class InboxPostRfc9421Test extends InternalTestCase
         /* ------------------------------------------------------------------
          | Prepare request
          | ------------------------------------------------------------------ */
-        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload,);
+        $request = new Request('POST', 'http://localhost:8000'.$path, body: $payload);
 
         $signingConfiguration->setKeyid('http://localhost:8001/accounts/bob#main-key');
         $request = $request->withHeader('accept', 'application/activity+json')

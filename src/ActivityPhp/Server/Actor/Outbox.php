@@ -39,7 +39,8 @@ final class Outbox extends AbstractBox
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws Exception
      */
-    public function getPage(string $url,
+    public function getPage(
+        string $url,
     ): Type\Core\Interfaces\AbstractObjectInterface|Type\Core\Interfaces\ActivityInterface {
         $this->server->logger()
                      ?->info(
