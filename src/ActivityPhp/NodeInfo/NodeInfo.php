@@ -6,10 +6,16 @@ namespace ActivityPhp\NodeInfo;
 
 use ActivityPhp\Type\NodeInfo\NodeInfoData;
 use ActivityPhp\Type\NodeInfo\NodeInfoDataObject;
+use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 use JsonException;
+use Psr\Http\Message\RequestInterface;
+use RuntimeException;
 
+/**
+ * todo url validator also in NodeInfo classes to validate incoming/requested nodeInfo's
+ */
 final class NodeInfo
 {
     /**
@@ -20,7 +26,7 @@ final class NodeInfo
 
     /**
      * @throws \Psr\Http\Client\ClientExceptionInterface
-     * @throws \JsonException
+     * @throws JsonException
      */
     public function getData(string $host): NodeInfoDataObject
     {
@@ -29,18 +35,27 @@ final class NodeInfo
 
     /**
      * @throws \Psr\Http\Client\ClientExceptionInterface
-     * @throws \JsonException
+     * @throws JsonException
      */
-    public function fetchData($url)
+    public function fetchData(string $url): array
     {
-        $request = new Request('GET', $url);
-        $client  = new Client();
+        return $this->sendRequest(new Request('GET', $url));
+    }
+
+    /**
+     * @throws \Psr\Http\Client\ClientExceptionInterface
+     * @throws JsonException
+     * @throws Exception
+     */
+    private function sendRequest(RequestInterface $request)
+    {
+        $client = new Client();
 
         $response = $client->sendRequest($request);
 
         if (200 !== $response->getStatusCode()) {
             // todo log error
-            return null;
+            throw new RuntimeException('not successful');
         }
 
         /**
@@ -61,26 +76,9 @@ final class NodeInfo
      */
     public function fetch(string $host): ?string
     {
-        $request = new Request('GET', $host.self::$nodeInfoUrlPath);
-        $client  = new Client();
-
-        $response = $client->sendRequest($request);
-
-        if (200 !== $response->getStatusCode()) {
-            // todo log error
-            return null;
-        }
-
-        /**
-         * where to find the NodeInfo of the AP Host
-         */
-        // if null or wrong node is not callable
-
-        $b            = (string)$response->getBody();
-        $jsonBody     = json_decode($b, true, 512, JSON_THROW_ON_ERROR);
-        $nodeInfoData = NodeInfoData::fromArray($jsonBody);
+        $data         = $this->sendRequest(new Request('GET', $host.self::$nodeInfoUrlPath));
+        $nodeInfoData = NodeInfoData::fromArray($data);
 
         return $nodeInfoData->getFirst()?->href;
     }
-
 }
