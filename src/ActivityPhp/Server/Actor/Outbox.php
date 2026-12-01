@@ -81,7 +81,7 @@ final class Outbox extends AbstractBox
             $this->getServer()
                  ->logger()
                  ?->error(
-                     $this->actor->get()->preferredUsername.':'.__METHOD__,
+                     $this->actor->get('preferredUsername').':'.__METHOD__,
                      [
                          $exception->getMessage(),
                      ],
@@ -95,7 +95,7 @@ final class Outbox extends AbstractBox
         $this->getServer()
              ->logger()
              ?->debug(
-                 $this->actor->get()->preferredUsername.':'.__METHOD__.'(starting)',
+                 $this->actor->get('preferredUsername').':'.__METHOD__.'(starting)',
                  $activity->toArray(),
              )
         ;
@@ -116,11 +116,11 @@ final class Outbox extends AbstractBox
         }
 
         // Prepare an activity handler
-        $handler = sprintf('\ActivityPhp\Server\Activity\%sHandler', $activity->type);
+        $handler = sprintf('\ActivityPhp\Server\Activity\%sHandler', $activity->getType());
 
         if (!class_exists($handler)) {
             throw new RuntimeException(
-                sprintf("No handler has been defined for this activity '%s'", $activity->type),
+                sprintf("No handler has been defined for this activity '%s'", $activity->getType()),
             );
         }
 
@@ -135,8 +135,8 @@ final class Outbox extends AbstractBox
 
         // Log
         $this->serverLogger()
-             ->debug(
-                 $this->actor->get()->preferredUsername.':'.__METHOD__.'(posted)',
+             ?->debug(
+                 $this->actor->get('preferredUsername').':'.__METHOD__.'(posted)',
                  $activity->toArray(),
              )
         ;

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
-use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type\AbstractObject;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectTypeInterface;
 use ActivityPhp\Type\Extended\Object\Image;
 
 /**
@@ -25,8 +25,10 @@ use ActivityPhp\Type\Extended\Object\Image;
  * Note: Object is a reserved keyword in PHP. It has been suffixed with 'Type' for this reason.
  *
  * @see https://www.w3.org/TR/activitystreams-core/#object
+ * @method string|null getId()
+ * @method setId(string $id)
  */
-abstract class AbstractObjectType extends AbstractObject
+abstract class AbstractObjectType extends AbstractObject implements AbstractObjectTypeInterface
 {
     /**
      * The object's unique global identifier

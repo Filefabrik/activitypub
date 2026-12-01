@@ -2,6 +2,7 @@
 
 namespace ActivityPhpTest\Type;
 
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type;
 use ActivityPhp\Type\AbstractObject;
 use ActivityPhpTest\Helpers\InternalTestCase;
@@ -16,8 +17,8 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * Test valid setters
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
+     * @throws Exception
      */
     public function testValidSetters(): void
     {
@@ -39,9 +40,9 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * Test valid getters
      *
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
+     * @throws Exception
+     * @throws Exception
      */
     public function testValidGetters(): void
     {
@@ -67,7 +68,7 @@ final class AbstractObjectTest extends InternalTestCase
      */
     public function testGetEmptyProperty(): void
     {
-        $this->expectException(Exception::class);
+        $this->expectException(ValueExceptionActivityPub::class);
 
         $object = Type::create('ObjectType');
         $object->myCustomAttribute;
@@ -80,7 +81,7 @@ final class AbstractObjectTest extends InternalTestCase
      */
     public function testSetWithNoArgument(): void
     {
-        $this->expectException(Exception::class);
+        $this->expectException(ValueExceptionActivityPub::class);
 
         $object = Type::create('ObjectType');
         $object->setMyCustomAttribute();
@@ -102,7 +103,7 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * tests getProperties() method
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testGetProperties(): void
     {
@@ -130,7 +131,7 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * tests toArray() method
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testToArrayWithEmptyProperties(): void
     {
@@ -150,30 +151,33 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * Try to set a property without any validator
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testToSetFreeProperty(): void
     {
         Type::add('MyCustomType', MyCustomType::class);
 
-        $expected = [
+        $expected   = [
             'type'               => 'MyCustomType',
             'customFreeProperty' => 'Free value',
             'streams'            => [],
         ];
+        $customType = Type::create('MyCustomType', $expected);
 
         self::assertEquals(
             $expected,
-            Type::create('MyCustomType', $expected)
-                ->toArray(),
+            $customType->toArray(),
         );
+
+        self::assertSame($customType->getType(), 'MyCustomType');
     }
+
     /**
      * Try to set a property without any validator
      *
-     * @throws \Exception
+     * @throws Exception
      */
-    public function testToSetFreeIndependend(): void
+    public function testToSetFreeIndependent(): void
     {
         Type::add('MyIndependentType', MyIndependentType::class);
 
@@ -188,10 +192,11 @@ final class AbstractObjectTest extends InternalTestCase
                 ->toArray(),
         );
     }
+
     /**
      * tests toArray() method
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testToArrayWithSomePropertiesSet(): void
     {
@@ -209,14 +214,10 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * tests toJson() method
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testToJson(): void
     {
-        $expected = [
-            'type' => 'Link',
-        ];
-
         self::assertEquals(
             '{"type":"Link"}',
             Type::create('Link')
@@ -227,7 +228,7 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * tests toJson() method
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testToJsonWithSomeProperties(): void
     {
@@ -247,7 +248,7 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * tests toJson() method and PHP JSON options
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testToJsonWithPhpOptions(): void
     {
@@ -284,15 +285,15 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * Tests has() method returns false with $strict=false
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
+     * @throws Exception
      */
     public function testHasCheck(): void
     {
         $object = Type::create('ObjectType');
 
         self::assertFalse(
-            $object->has('UndefinedProperty')
+            $object->has('UndefinedProperty'),
         );
     }
 }

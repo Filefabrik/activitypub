@@ -16,8 +16,11 @@ interface AbstractObjectInterface
 
     public function __get(string $name): mixed;
 
+    public function __call(string $name, ?array $arguments = null);
+
     /**
      * @return array<int,string> the property keys of the Type-Class
      */
     public function getProperties(): array;
+
 }

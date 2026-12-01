@@ -18,7 +18,7 @@ final class FetchOutboxTest extends TestCase
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
+     * @throws Exception
      */
     public function testSuccessFetch()
     {

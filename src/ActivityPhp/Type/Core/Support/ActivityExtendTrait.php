@@ -20,6 +20,8 @@ use ActivityPhp\Type\Core\Link;
  */
 /**
  * this is ActivityExtendInterface
+ * @method setObject()
+ * @method getObject();
  */
 trait ActivityExtendTrait
 {
