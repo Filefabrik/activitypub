@@ -51,15 +51,12 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
      */
     public function has(string $name, bool $strict = false): bool
     {
-        if (property_exists($this, $name)) {
+        if (property_exists($this, $name) && !array_key_exists($name, $this->_props)) {
             // todo check when "has" called that it is correctly
-            if (!array_key_exists($name, $this->_props)) {
-                $this->_props[$name] = $this->$name;
-            }
-
-            return true;
+            $this->_props[$name] = $this->internalGet($name);
         }
 
+        // always check the variable is set in props
         if (array_key_exists($name, $this->_props)) {
             return true;
         }
@@ -86,10 +83,17 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
         return false;
     }
 
+    protected function internalGet(string $name): mixed
+    {
+        // @phpstan-ignore-next-line
+        return $this->{$name};
+    }
+
     /**
      * Get a list of all properties names
      *
-     */
+     * @return array<int,string> the property keys of the Type-Class
+     * */
     public function getProperties(): array
     {
         return array_values(
@@ -245,9 +249,9 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
      * Get a copy of current object and return a new instance
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return self                                              A new instance of this object
+     * @return \ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface A new instance of this object
      */
-    public function copy(): self
+    public function copy(): Core\Interfaces\AbstractObjectInterface
     {
         return Type::create(
             $this->type,
@@ -284,7 +288,7 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public function __get(string $name)
+    public function __get(string $name): mixed
     {
         return $this->get($name);
     }
