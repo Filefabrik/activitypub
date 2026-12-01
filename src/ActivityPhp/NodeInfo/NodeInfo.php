@@ -12,6 +12,7 @@ use GuzzleHttp\Psr7\Request;
 use JsonException;
 use Psr\Http\Message\RequestInterface;
 use RuntimeException;
+use UnexpectedValueException;
 
 /**
  * todo url validator also in NodeInfo classes to validate incoming/requested nodeInfo's
@@ -74,11 +75,13 @@ final class NodeInfo
      * @throws JsonException
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    public function fetch(string $host): ?string
+    public function fetch(string $host): string
     {
         $data         = $this->sendRequest(new Request('GET', $host.self::$nodeInfoUrlPath));
         $nodeInfoData = NodeInfoData::fromArray($data);
 
-        return $nodeInfoData->getFirst()?->href;
+        return $nodeInfoData->getFirst()?->href ?? throw new UnexpectedValueException(
+            'Can not fetch href from '.$host.self::$nodeInfoUrlPath,
+        );
     }
 }
