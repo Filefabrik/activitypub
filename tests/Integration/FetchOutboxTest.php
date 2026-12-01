@@ -20,7 +20,7 @@ final class FetchOutboxTest extends TestCase
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws Exception
      */
-    public function testSuccessFetch()
+    public function testSuccessFetch(): void
     {
         $server = new Server([
             'instance'  => [

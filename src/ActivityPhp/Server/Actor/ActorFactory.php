@@ -16,11 +16,11 @@ namespace ActivityPhp\Server\Actor;
 use ActivityPhp\Exceptions\ActorExceptionActivityPub;
 use ActivityPhp\Server;
 use ActivityPhp\Type;
-use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Utils\JsonDecode;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
+use RuntimeException;
 
 /**
  * \ActivityPhp\Server\ActorFactory provides a factory for server-side
@@ -35,7 +35,7 @@ abstract class ActorFactory
      *
      * @throws Exception|GuzzleException|\Psr\Cache\InvalidArgumentException if actor does not exist
      */
-    public static function create(string $url): ActorInterface|AbstractObject
+    public static function create(string $url): ActorInterface
     {
         // Is it a local actor?
         if (self::isLocalRequest($url)) {
@@ -47,11 +47,10 @@ abstract class ActorFactory
         );
 
         if (!count($content) || !isset($content['type'])) {
-            throw new Exception('Actor fetching failed');
+            throw new RuntimeException('Actor fetching failed');
         }
 
-        // @todo check AbstractActor type
-        $actor = Type::create($content['type'], $content);
+        $actor = Type::createActor($content['type'], $content);
 
         // An actor must have a set of properties to be a valid
         // ActivityPhp profile
@@ -82,11 +81,16 @@ abstract class ActorFactory
     /**
      * Create an actor type from a profile id
      *
-     * @throws Exception
+     * @param string $url
+     *
+     * @throws \ActivityPhp\Exceptions\ActorExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @return \ActivityPhp\Type\Core\Interfaces\ActorInterface
      */
-    public static function createLocalActor(string $url): AbstractObject|ActorInterface
+    public static function createLocalActor(string $url): ActorInterface
     {
-        return Type::create([
+        return Type::createActorFromArray([
             'id'                => $url,
             'type'              => 'Person',
             'preferredUsername' => self::extractHandle($url),
@@ -97,7 +101,8 @@ abstract class ActorFactory
      * Parse an actor handle from a profile id
      * todo move out pattern
      *
-     * @throws Exception
+     * @throws ActorExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
      */
     public static function extractHandle(string $url): string
     {

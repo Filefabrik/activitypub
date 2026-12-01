@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace ActivityPhp;
 
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
-use ActivityPhp\Type\AbstractObject;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Dialect;
 use ActivityPhp\Type\TypeResolver;
 use ActivityPhp\Type\Validator;
@@ -71,8 +71,10 @@ abstract class Type
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public static function create(string|array $type, array $attributes = []): AbstractObjectInterface|ActivityInterface
-    {
+    public static function create(
+        string|array $type,
+        array $attributes = [],
+    ): AbstractObjectInterface|ActivityInterface|ActorInterface {
         if (is_array($type)) {
             // todo check value
             if (array_key_exists('type', $type) && is_string($type['type']) && '' !== $type['type']) {
@@ -130,6 +132,26 @@ abstract class Type
     public static function createActivity(string $name, array $attributes = []): ActivityInterface
     {
         return self::create($name, $attributes);
+    }
+
+    /**
+     * Concrete crate an Actor
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    public static function createActor(string $name, array $attributes = []): ActorInterface
+    {
+        return self::create($name, $attributes);
+    }
+
+    /**
+     * Concrete crate an Actor
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    public static function createActorFromArray(array $name = []): ActorInterface
+    {
+        return self::create($name);
     }
 
     /**

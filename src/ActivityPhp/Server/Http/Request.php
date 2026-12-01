@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 /*
  * This file is part of the ActivityPhp package.
  *
@@ -42,7 +43,6 @@ final class Request
     /**
      * HTTP client
      *
-     * @var Client
      */
     protected Client $client;
 
@@ -68,14 +68,12 @@ final class Request
     /**
      * Set HTTP client
      *
-     * @param float|int $timeout
-     * @param string    $agent
-     * @param array     $requestOptions guzzle request options
+     * @param array $requestOptions guzzle request options
      */
     public function __construct(
         float|int $timeout = 10.0,
         string $agent = '',
-        public private(set) array $requestOptions = [],
+        private(set) readonly array $requestOptions = [],
     ) {
         $headers = ['Accept' => self::HTTP_HEADER_ACCEPT];
 
@@ -103,12 +101,10 @@ final class Request
     /**
      * Execute a GET request
      *
-     * @param string $url
      *
      * @throws GuzzleException
      * @throws Exception|\Psr\Cache\InvalidArgumentException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @return string
      */
     public function get(string $url): string
     {
@@ -124,19 +120,19 @@ final class Request
         } catch (Exception $e) {
             Server::server()
                   ->logger()
-                  ->error(
+                  ?->error(
                       __METHOD__.':failure',
                       ['url' => $url, 'message' => $e->getMessage()],
                   )
             ;
             if (
-                $this->maxRetries === -1
+                -1 === $this->maxRetries
                 || $this->retryCounter < $this->maxRetries
             ) {
                 $this->retryCounter++;
                 Server::server()
                       ->logger()
-                      ->info(
+                      ?->info(
                           __METHOD__.':retry#'.$this->retryCounter,
                           ['url' => $url],
                       )
@@ -146,7 +142,7 @@ final class Request
                 return $this->get($url);
             }
 
-            throw new Exception($e->getMessage());
+            throw new \RuntimeException($e->getMessage());
         }
 
         CacheHelper::set($url, $content);
@@ -159,7 +155,6 @@ final class Request
     /**
      * Get HTTP methods
      *
-     * @return string
      */
     protected function getMethod(): string
     {
@@ -169,7 +164,6 @@ final class Request
     /**
      * Set HTTP methods
      *
-     * @param string $method
      */
     protected function setMethod(string $method): void
     {

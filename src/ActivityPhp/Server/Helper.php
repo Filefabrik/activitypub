@@ -18,7 +18,7 @@ use ActivityPhp\Server\Http\Request;
 use ActivityPhp\Server\Http\Request as HttpRequest;
 use ActivityPhp\Type\Util;
 use Exception;
-use GuzzleHttp\Exception\GuzzleException;
+use JsonException;
 use RuntimeException;
 
 /**
@@ -46,7 +46,6 @@ abstract class Helper
      * @param array{}|array<string>|string|null $accept
      * @param bool                              $strict Strict mode
      *
-     * @return bool
      */
     public static function validateAcceptHeader(array|string|null $accept, bool $strict = false): bool
     {
@@ -73,13 +72,14 @@ abstract class Helper
     /**
      * Fetch JSON content from an URL
      *
-     * @param string $url
      *
-     * @throws GuzzleException
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
      * @throws \Psr\Cache\InvalidArgumentException
+     * @throws Exception
      */
-    public static function fetch($url, float|int $timeout = 10.0): array
+    public static function fetch(string $url, float|int $timeout = 10.0): array
     {
         return Util::decodeJson(
             new HttpRequest($timeout)

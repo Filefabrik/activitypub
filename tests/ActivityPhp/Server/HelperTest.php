@@ -1,14 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Server\Helper;
 use ActivityPhpTest\Helpers\InternalTestCase;
+use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 #[CoversClass(Helper::class)]
-class HelperTest extends InternalTestCase
+final class HelperTest extends InternalTestCase
 {
     /**
      * Test accept headers
@@ -43,7 +46,7 @@ class HelperTest extends InternalTestCase
     }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     #[DataProvider('getAcceptHeaderScenarios')]
     public function testAcceptHeaderScenarios($input, $expected): void

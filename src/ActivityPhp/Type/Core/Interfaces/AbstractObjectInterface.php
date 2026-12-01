@@ -9,8 +9,6 @@ namespace ActivityPhp\Type\Core\Interfaces;
  * all Type or Validator Classes or something of this Activity Instance to ensure the class works with the system
  * @method string getType()
  * @method setType(string)
- *
- * @property string $type
  */
 interface AbstractObjectInterface
 {

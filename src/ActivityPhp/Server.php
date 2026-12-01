@@ -69,7 +69,7 @@ final class Server
     /**
      * Get a configuration handler
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
      */
     public function config(string $parameter): mixed
     {
@@ -91,7 +91,7 @@ final class Server
     }
 
     /**
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
      */
     public function configBoolean(string $parameter): bool
     {
