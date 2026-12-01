@@ -2,7 +2,6 @@
 
 namespace ActivityPhpTest\TestClasses;
 
-use ActivityPhp\APObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\ValidatorInterface;
 
