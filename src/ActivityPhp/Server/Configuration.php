@@ -38,7 +38,7 @@ final class Configuration
      *
      * @var array|string[]
      */
-    private static array                            $availableConfigs = [
+    private static array $availableConfigs = [
         'cache',
         'logger',
         'instance',
@@ -47,14 +47,12 @@ final class Configuration
         'ontologies',
     ];
 
-    private array $bootedConfigs=[];
-
-    protected null|HttpConfigurationInterface       $http             = null;
-    protected null|InstanceConfigurationInterface   $instance         = null;
-    protected null|LoggerConfigurationInterface     $logger           = null;
-    protected null|CacheConfigurationInterface      $cache            = null;
-    protected null|DialectsConfigurationInterface   $dialects         = null;
-    protected null|OntologiesConfigurationInterface $ontologies       = null;
+    protected null|HttpConfigurationInterface       $http       = null;
+    protected null|InstanceConfigurationInterface   $instance   = null;
+    protected null|LoggerConfigurationInterface     $logger     = null;
+    protected null|CacheConfigurationInterface      $cache      = null;
+    protected null|DialectsConfigurationInterface   $dialects   = null;
+    protected null|OntologiesConfigurationInterface $ontologies = null;
 
     /**
      * Dispatch configuration parameters
@@ -73,7 +71,7 @@ final class Configuration
             if (null === $this->$config) {
                 $handler = sprintf(self::CONFIG_NS_PATTERN, ucfirst($config));
 
-                $configItem=new $handler($params[$config] ?? []);
+                $configItem = new $handler($params[$config] ?? []);
                 // todo handler should set during a from Method
                 $this->$config = $configItem;
             }
