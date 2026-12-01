@@ -46,7 +46,7 @@ abstract class CacheHelper // implements CacheInterface
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Psr\Cache\InvalidArgumentException
      */
-    public static function set(string $key, $value)
+    public static function set(string $key, $value): void
     {
         if (self::$pool instanceof CacheItemPoolInterface) {
             $item = self::$pool->getItem(
@@ -91,7 +91,7 @@ abstract class CacheHelper // implements CacheInterface
      */
     public static function has(string $key): bool
     {
-        if (is_null(self::$pool)) {
+        if (null === self::$pool) {
             return false;
         }
 
