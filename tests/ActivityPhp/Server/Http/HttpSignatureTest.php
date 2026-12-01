@@ -8,6 +8,7 @@ use ActivityPhpTest\Helpers\InternalTestCase;
 use ActivityPhpTest\Helpers\PemLoader;
 use Exception;
 use GuzzleHttp\Psr7\Request;
+use JsonException;
 use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
@@ -23,8 +24,10 @@ final class HttpSignatureTest extends InternalTestCase
     /**
      * Check that a given request is correctly signed
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws Exception
      */
     public function testValidSignature(): void
     {
@@ -86,7 +89,7 @@ final class HttpSignatureTest extends InternalTestCase
      * Check that the pattern used splitting signature
      * is working as intended
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testSplittingSignature(): void
     {
@@ -128,7 +131,7 @@ final class HttpSignatureTest extends InternalTestCase
         ], $split);
 
         // Split a signature with headers (headers contains hyphens), algorithm.
-        // For informtion, the following signature is false, no problem here as
+        // For information, the following signature is false, no problem here as
         // we're only testing split HTTP signature component. Verification is
         // made after
         $signature =
@@ -148,8 +151,10 @@ final class HttpSignatureTest extends InternalTestCase
      * Check that a given request is correctly signed
      * With an optional headers not specified (fallback on date)
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws Exception
      */
     public function testValidSignatureWithFallbackHeaders(): void
     {
@@ -172,7 +177,8 @@ final class HttpSignatureTest extends InternalTestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
-                              ->withHash('sha256');
+                              ->withHash('sha256')
+        ;
 
         $plaintext = "(request-target) post $path\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -207,8 +213,10 @@ final class HttpSignatureTest extends InternalTestCase
      * Check that it returns false when signature header is not
      * specified
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws Exception
      */
     public function testWrongSignatureMissingSignatureHeader(): void
     {
@@ -231,7 +239,8 @@ final class HttpSignatureTest extends InternalTestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
-                              ->withHash('sha256');
+                              ->withHash('sha256')
+        ;
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -258,8 +267,10 @@ final class HttpSignatureTest extends InternalTestCase
     /**
      * Check that it returns false when keyId is not specified
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws Exception
      */
     public function testWrongSignatureMissingKeyId(): void
     {
@@ -282,7 +293,8 @@ final class HttpSignatureTest extends InternalTestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
-                              ->withHash('sha256');
+                              ->withHash('sha256')
+        ;
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -316,8 +328,10 @@ final class HttpSignatureTest extends InternalTestCase
     /**
      * Check that it returns false when signature is not specified
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws Exception
      */
     public function testWrongSignatureMissingSignature(): void
     {
@@ -339,8 +353,9 @@ final class HttpSignatureTest extends InternalTestCase
         $host = 'localhost';
         $path = '/my-path?q=ok';
 
-        $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
-                              ->withHash('sha256');
+        $rsa       = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
+                                    ->withHash('sha256')
+        ;
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
 
@@ -372,6 +387,10 @@ final class HttpSignatureTest extends InternalTestCase
 
     /**
      * Check that it throws an Exception when actor does not exist
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
+     * @throws \Psr\Cache\InvalidArgumentException
      */
     public function testWrongSignatureActorDoesNotExist(): void
     {
@@ -396,7 +415,8 @@ final class HttpSignatureTest extends InternalTestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
-                              ->withHash('sha256');
+                              ->withHash('sha256')
+        ;
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);
@@ -428,8 +448,10 @@ final class HttpSignatureTest extends InternalTestCase
     /**
      * Check that it returns false when signature is not verified
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @throws Exception
      */
     public function testWrongSignatureNotVerifiedSignature(): void
     {
@@ -452,7 +474,8 @@ final class HttpSignatureTest extends InternalTestCase
         $path = '/my-path?q=ok';
 
         $rsa = PublicKeyLoader::loadPrivateKey(PemLoader::getDistantPrivatePem())
-                              ->withHash('sha256');
+                              ->withHash('sha256')
+        ;
 
         $plaintext = "(request-target) post $path\nhost: $host\ndate: $date";
         $signature = $rsa->sign($plaintext);

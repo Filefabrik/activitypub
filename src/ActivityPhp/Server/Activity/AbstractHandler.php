@@ -22,14 +22,11 @@ use Psr\Http\Message\ResponseInterface;
 abstract class AbstractHandler implements HandlerInterface
 {
 
-    private ResponseInterface $response;
-
     /**
      * Constructor
      */
-    public function __construct()
+    public function __construct(private ResponseInterface $response = new Response())
     {
-        $this->response = new Response();
     }
 
     /**
