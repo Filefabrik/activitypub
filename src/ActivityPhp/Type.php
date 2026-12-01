@@ -66,8 +66,8 @@ abstract class Type
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#actor-types
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#object-types
      *
-     * @param string|array<string,mixed> $type
-     * @param array<string,mixed>        $attributes
+     * @param string|array<string,mixed>  $type
+     * @param array{}|array<string,mixed> $attributes
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
@@ -75,13 +75,16 @@ abstract class Type
     {
         if (is_array($type)) {
             // todo check value
-            if (array_key_exists('type', $type) && '' !== $type['type']) {
+            if (array_key_exists('type', $type) && is_string($type['type']) && '' !== $type['type']) {
                 $attributes = $type;
             } else {
                 throw new ValueExceptionActivityPub("Type parameter must have a 'type' key");
             }
+            $useType = $type['type'];
+        } else {
+            $useType = $type;
         }
-        $useType = (string)(is_array($type) ? $type['type'] : $type);
+
         try {
             $class = TypeResolver::getClass($useType);
         } catch (ValueExceptionActivityPub $exception) {

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type;
 
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 
 /**
  * \ActivityPhp\Type\Validator is an abstract class for attribute validation.
@@ -24,7 +25,7 @@ abstract class Validator
     /**
      * Contains all custom validators
      *
-     * @var array<string,string>
+     * @var array<string,\ActivityPhp\Type\ValidatorInterface>
      *
      * [ 'attributeName' => CustomValidatorClassName::class ]
      */
@@ -34,18 +35,12 @@ abstract class Validator
      * Validate an attribute value for given attribute name and
      * container object.
      *
-     * @param mixed $container An object
-     *
      * @throws ValueExceptionActivityPub if $container is not an object
      */
-    public static function validate(string $name, mixed $value, mixed $container): bool
+    public static function validate(string $name, mixed $value, AbstractObjectInterface $container): bool
     {
-        if (!is_object($container)) {
-            throw new ValueExceptionActivityPub('Given container is not an object');
-        }
-
         // Perform validation
-        if ((self::$validators[$name] ?? null) && TypeConfiguration::isStrict()) {
+        if (array_key_exists($name, self::$validators) && TypeConfiguration::isStrict()) {
             return self::$validators[$name]->validate($value, $container);
         }
 

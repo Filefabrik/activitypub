@@ -37,15 +37,7 @@ final class AttributeFormatValidationTest extends InternalTestCase
     /**
      * Valid scenarios provider
      *
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function getValidAttributesScenarios(): array
     {
@@ -1536,27 +1528,27 @@ final class AttributeFormatValidationTest extends InternalTestCase
             ['endTime', ObjectType::class, new ObjectType()],
             # Set endTime as a bad type
 
-          /*  ['endpoints', Person::class, 'htt://sally.example.org/endpoints.json'],
-            # Set endpoints as a bad url
-            ['endpoints', Person::class, 42],
-            # Set endpoints with a bad type value
-            ['endpoints', Activity::class, 'http://sally.example.org/endpoints.json'],
-            # Set endpoints on a bad type
-            [
-                'endpoints',
-                Person::class,
-                [
-                    'proxyUrl'                   => 'http://example.org/proxy.json',
-                    'oauthAuthorizationEndpoint' => 'http://example.org/oauth.json',
-                    'oauthTokenEndpoint'         => 'http://example.org/oauth/token.json',
-                    'provideClientKey'           => 'http://example.org/provide-client-key.json',
-                    'signClientKey'              => 'htp://example.org/sign-client-key.json',
-                    'sharedInbox'                => 'http://example.org/shared-inbox.json',
-                ],
-            ],
-            # Set endpoints as a mapping with a malformed URL
-            ['endpoints', Person::class, [['http://example.org/proxy.json']]],
-            # Set endpoints as a mapping with a malformed key*/
+            /*  ['endpoints', Person::class, 'htt://sally.example.org/endpoints.json'],
+              # Set endpoints as a bad url
+              ['endpoints', Person::class, 42],
+              # Set endpoints with a bad type value
+              ['endpoints', Activity::class, 'http://sally.example.org/endpoints.json'],
+              # Set endpoints on a bad type
+              [
+                  'endpoints',
+                  Person::class,
+                  [
+                      'proxyUrl'                   => 'http://example.org/proxy.json',
+                      'oauthAuthorizationEndpoint' => 'http://example.org/oauth.json',
+                      'oauthTokenEndpoint'         => 'http://example.org/oauth/token.json',
+                      'provideClientKey'           => 'http://example.org/provide-client-key.json',
+                      'signClientKey'              => 'htp://example.org/sign-client-key.json',
+                      'sharedInbox'                => 'http://example.org/shared-inbox.json',
+                  ],
+              ],
+              # Set endpoints as a mapping with a malformed URL
+              ['endpoints', Person::class, [['http://example.org/proxy.json']]],
+              # Set endpoints as a mapping with a malformed key*/
 
             ['first', ObjectType::class, 'http://example.org/collection?page=0'],
             # Set first as a URL for a class which is not a subclass of Collection
@@ -2421,8 +2413,6 @@ final class AttributeFormatValidationTest extends InternalTestCase
                     },
                     $value,
                 );
-            } else {
-                //$this->{$name} = $value;
             }
         }
 
@@ -2439,21 +2429,7 @@ final class AttributeFormatValidationTest extends InternalTestCase
     }
 
     /**
-     * Validator validate() method MUST receive an object as third
-     * parameter
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     */
-    public function testValidatorValidateContainer(): void
-    {
-        $this->expectException(Exception::class);
-
-        Validator::validate('property', 'value', 'NotAnObject');
-    }
-
-    /**
-     * Validator add method MUST receive an object that implements
-     * \ActivityPhp\Type\ValidatorInterface interface
+     * Validator add method MUST receive an object that implements \ActivityPhp\Type\ValidatorInterface interface
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */

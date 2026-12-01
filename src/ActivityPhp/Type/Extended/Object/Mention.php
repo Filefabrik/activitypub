@@ -28,5 +28,5 @@ final class Mention extends AbstractLink
     /**
      * @var string
      */
-    protected $type = 'Mention';
+    protected string $type = 'Mention';
 }

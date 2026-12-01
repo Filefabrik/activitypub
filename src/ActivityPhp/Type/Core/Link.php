@@ -29,5 +29,5 @@ final class Link extends AbstractLink
     /**
      * @var string
      */
-    protected $type = 'Link';
+    protected string $type = 'Link';
 }

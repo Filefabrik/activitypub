@@ -30,6 +30,13 @@ use function array_key_exists;
  */
 abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInterface
 {
+    abstract protected string $type {
+        get;
+        /**
+         * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+         */
+        set => '' !== $value ? $this->type = $value : throw new ValueExceptionActivityPub('Type can not be empty.');
+    }
     /**
      * Keep all properties values that have been set
      *
@@ -73,7 +80,7 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
                     'Property "%s" is not defined. Type="%s", '.
                     'Class="%s"'.PHP_EOL.'Allowed properties: %s',
                     $name,
-                    $this->get('type'),
+                    $this->getType(),
                     static::class,
                     implode(', ', $allowed),
                 ),
@@ -111,6 +118,22 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
         );
     }
 
+    public function getType(): string
+    {
+        return $this->type;
+    }
+
+    /**
+     * Simply object Property not null
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @return bool                                              if not null returns true
+     */
+    public function notNull(string $property): bool
+    {
+        return null !== $this->get($property);
+    }
+
     /**
      * Standard getter method
      *
@@ -130,17 +153,6 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
     }
 
     /**
-     * Simply object Property not null
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return bool                                              if not null returns true
-     */
-    public function notNull(string $property): bool
-    {
-        return null !== $this->get($property);
-    }
-
-    /**
      * Get a JSON
      *
      * @param int|null $options PHP JSON options
@@ -153,9 +165,9 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
     }
 
     /**
-     * Get a list of all properties and their values
-     * as an associative array.
-     * Null values are not returned.
+     * Get a list of all properties and their values as an associative array.
+     *
+     * @return array<string,mixed> Null values are not returned.
      */
     public function toArray(): array
     {
@@ -187,29 +199,37 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
         return $stack;
     }
 
-    private function iterateNativeProperties(array &$stack, $key): void
+    /**
+     * @param array<string,mixed> $stack
+     */
+    private function iterateNativeProperties(array &$stack, string $key): void
     {
-        if ($this->$key instanceof self) {
-            $stack[$key] = $this->$key->toArray();
-        } elseif (!is_array($this->$key)) {
-            $stack[$key] = $this->$key;
-        } elseif (is_array($this->$key)) {
-            if (is_int(key($this->$key))) {
+        $value = $this->internalGet($key);
+
+        if ($value instanceof self) {
+            $stack[$key] = $value->toArray();
+        } elseif (is_array($value)) {
+            if (is_int(key($value))) {
                 $stack[$key] = array_map(
                     static function ($value) {
                         return $value instanceof self
                             ? $value->toArray()
                             : $value;
                     },
-                    $this->$key,
+                    $value,
                 );
             } else {
-                $stack[$key] = $this->$key;
+                $stack[$key] = $value;
             }
+        } else {
+            $stack[$key] = $value;
         }
     }
 
-    private function iterateProps(array &$stack, $key, $value): void
+    /**
+     * @param array<string,mixed> $stack
+     */
+    private function iterateProps(array &$stack, string $key, mixed $value): void
     {
         if ($value instanceof self) {
             $stack[$key] = $value->toArray();

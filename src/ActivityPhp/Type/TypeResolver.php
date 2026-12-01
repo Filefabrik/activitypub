@@ -13,6 +13,7 @@ declare (strict_types=1);
 namespace ActivityPhp\Type;
 
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\ObjectType;
 
 /**
@@ -150,9 +151,9 @@ abstract class TypeResolver
      * Get namespaced class for a given short type
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub if a namespace was not found.
-     * @return string|ObjectType                                 Related namespace
+     * @return string|\ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface                                 Related namespace
      */
-    public static function getClass(string $type): ObjectType|string
+    public static function getClass(string $type): AbstractObjectInterface|string
     {
         $type .= 'Object' === $type ? 'Type' : '';
 
