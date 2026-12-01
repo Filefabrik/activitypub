@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server\Activity;
 
+use Psr\Http\Message\ResponseInterface;
+
 /**
  * Interface for all activity handlers
  */
@@ -21,10 +23,10 @@ interface HandlerInterface
     /**
      * @return self
      */
-    public function handle();
+    public function handle(): HandlerInterface;
 
     /**
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @return \Psr\Http\Message\ResponseInterface
      */
-    public function getResponse();
+    public function getResponse(): ResponseInterface;
 }
