@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use Exception;
 
 /**
@@ -27,7 +29,7 @@ abstract class Dialect
      *
      * @var array
      */
-    private static $dialects = [];
+    private static array $dialects = [];
 
     /**
      * A list of types => properties
@@ -80,27 +82,25 @@ abstract class Dialect
             $dialects[] = $dialect;
         }
 
-        foreach ($dialects as $dialect) {
+        foreach ($dialects as $_dialect) {
             // Dialect does not exist
-            if (!in_array($dialect, self::$dialects)) {
-                throw new Exception(
-                    "Dialect '{$dialect}' has no definition",
+            if (!in_array($_dialect, self::$dialects, true)) {
+                throw new ValueExceptionActivityPub(
+                    "Dialect '{$_dialect}' has no definition",
                 );
             }
 
             // dialect not already loaded ?
-            if (!in_array($dialect, self::$loaded)) {
-                array_push(self::$loaded, $dialect);
+            if (!in_array($_dialect, self::$loaded, true)) {
+                self::$loaded[] = $_dialect;
             }
         }
 
         // Load new types
         foreach (self::$definitions as $type => $properties) {
-            foreach ($properties as $property => $definition) {
-                if (count(array_intersect($definition['dialects'], self::$loaded))) {
-                    if (!TypeResolver::exists($type)) {
-                        TypeResolver::addDialectType($type);
-                    }
+            foreach ($properties as $definition) {
+                if (TypeResolver::exists($type) && count(array_intersect($definition['dialects'], self::$loaded))) {
+                    TypeResolver::addDialectType($type);
                 }
             }
         }
@@ -123,11 +123,9 @@ abstract class Dialect
 
         // Unload new types
         foreach (self::$definitions as $type => $properties) {
-            foreach ($properties as $property => $definition) {
-                if (!count(array_intersect($definition['dialects'], self::$loaded))) {
-                    if (TypeResolver::exists($type)) {
-                        TypeResolver::removeDialectType($type);
-                    }
+            foreach ($properties as $definition) {
+                if (TypeResolver::exists($type) && !count(array_intersect($definition['dialects'], self::$loaded))) {
+                    TypeResolver::removeDialectType($type);
                 }
             }
         }
@@ -138,12 +136,14 @@ abstract class Dialect
      *
      * @param string $name       Dialect name.
      * @param array  $definition Types definitions
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function add(string $name, array $definition, bool $load = true): void
     {
         // dialect not already defined ?
-        if (!in_array($name, self::$dialects)) {
-            array_push(self::$dialects, $name);
+        if (!in_array($name, self::$dialects, true)) {
+            self::$dialects[] = $name;
         }
 
         /* ---------------------------------------------------------
@@ -154,7 +154,7 @@ abstract class Dialect
             $xpt = explode('|', $types);
             foreach ($xpt as $type) {
                 if (!is_array($properties)) {
-                    throw new Exception(
+                    throw new ValueExceptionActivityPub(
                         "Properties for Type '{$type}' must be an array."
                         .' Given='.print_r($properties, true),
                     );
@@ -169,8 +169,8 @@ abstract class Dialect
         }
 
         // load if needed
-        if ($load && !in_array($name, self::$loaded)) {
-            array_push(self::$loaded, $name);
+        if ($load && !in_array($name, self::$loaded, true)) {
+            self::$loaded[] = $name;
         }
     }
 
@@ -218,7 +218,7 @@ abstract class Dialect
         }
 
         // New dialect attachment for this property
-        if (!in_array($dialect, $local['dialects'])) {
+        if (!in_array($dialect, $local['dialects'], true)) {
             $local['dialects'][] = $dialect;
         }
 
@@ -240,7 +240,7 @@ abstract class Dialect
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public static function extend(AbstractObject $type): void
+    public static function extend(AbstractObjectInterface $type): void
     {
         // No extensions for this type
         if (!isset(self::$definitions[$type->type])) {

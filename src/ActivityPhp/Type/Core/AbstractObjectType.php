@@ -25,8 +25,6 @@ use ActivityPhp\Type\Extended\Object\Image;
  * Note: Object is a reserved keyword in PHP. It has been suffixed with 'Type' for this reason.
  *
  * @see https://www.w3.org/TR/activitystreams-core/#object
- * @method string|null getId()
- * @method setId(string $id)
  */
 abstract class AbstractObjectType extends AbstractObject implements AbstractObjectTypeInterface
 {

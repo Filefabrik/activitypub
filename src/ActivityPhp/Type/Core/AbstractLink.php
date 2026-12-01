@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
@@ -7,7 +9,8 @@ use ActivityPhp\Type\AbstractObject;
 /**
  * @method string|null getId()
  * @method setId(string $id)
- * @method string|null getName()
+ * @property ?string     $id
+ * @method   string|null getName()
  * @method setName(string $id)
  */
 abstract class AbstractLink extends AbstractObject

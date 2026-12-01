@@ -115,7 +115,7 @@ abstract class Type
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private static function extend(AbstractObject $type): void
+    private static function extend(AbstractObjectInterface $type): void
     {
         // @todo should call Dialect stack to see if there are any
         // properties to overloads $type with

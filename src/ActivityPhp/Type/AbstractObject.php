@@ -27,8 +27,6 @@ use function array_key_exists;
  * todo this class should be the driver behind the deeper abstracted. The deeper classes only contains class vars they are used as structural
  *
  * @see https://www.w3.org/TR/activitystreams-core/#model
- * @method string getType()
- * @method setType(string $type)
  */
 abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInterface
 {

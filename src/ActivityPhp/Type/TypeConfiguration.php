@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type;
 
-use Exception;
+use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 
 /**
  * \ActivityPhp\Type\TypeConfiguration is an abstract class for types configuration.
@@ -46,10 +46,8 @@ abstract class TypeConfiguration
 
     public static function setIgnore(): void
     {
-        try {
-            self::set('undefined_properties', 'ignore');
-        } catch (Exception $e) {
-        }
+        /* @noinspection PhpUnhandledExceptionInspection */
+        self::set('undefined_properties', 'ignore');
     }
 
     /**
@@ -57,12 +55,12 @@ abstract class TypeConfiguration
      *
      * @param mixed $value .
      *
-     * @throws Exception if $value is not allowed
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub if $value is not allowed
      */
     public static function set(string $name, mixed $value): void
     {
-        if (isset(self::$allowed[$name]) && !in_array($value, self::$allowed[$name])) {
-            throw new Exception(
+        if (isset(self::$allowed[$name]) && !in_array($value, self::$allowed[$name], true)) {
+            throw new ValueExceptionActivityPub(
                 sprintf(
                     'Configuration "%s" does not accept %s. Allowed: "%s"',
                     $name,
@@ -77,18 +75,14 @@ abstract class TypeConfiguration
 
     public static function setStrict(): void
     {
-        try {
-            self::set('undefined_properties', 'strict');
-        } catch (Exception $e) {
-        }
+        /* @noinspection PhpUnhandledExceptionInspection */
+        self::set('undefined_properties', 'strict');
     }
 
     public static function setInclude(): void
     {
-        try {
-            self::set('undefined_properties', 'strict');
-        } catch (Exception $e) {
-        }
+        /* @noinspection PhpUnhandledExceptionInspection */
+        self::set('undefined_properties', 'strict');
     }
 
     public static function isStrict(): bool

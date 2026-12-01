@@ -5,8 +5,7 @@ namespace ActivityPhp\Type\Core\Interfaces;
 /**
  * @method string|null getId()
  * @method setId(string)
- * @method string getType()
- * @method setType(string)
+ * @property string|null $id
  */
 interface AbstractObjectTypeInterface extends AbstractObjectInterface
 {

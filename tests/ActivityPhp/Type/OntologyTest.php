@@ -81,8 +81,7 @@ final class OntologyTest extends InternalTestCase
     }
 
     /**
-     * Should throw an Exception when ontology cdoes not implement
-     * its interface
+     * Should throw an Exception when ontology does not implement its interface
      */
     public function testNotWellDefinedOntology(): void
     {
