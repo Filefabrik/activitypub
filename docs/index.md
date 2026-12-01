@@ -10,10 +10,10 @@ layout: default
 It provides two layers:
 
 - A __client to server protocol__, or "Social API"
-    This protocol permits a client to act on behalf of a user.
+  This protocol permits a client to act on behalf of a user.
 - A [__server to server protocol__]({{ site.doc_baseurl }}/#server), or "Federation Protocol"
-    This protocol is used to distribute activities between actors on
-    different servers, tying them into the same social graph.
+  This protocol is used to distribute activities between actors on
+  different servers, tying them into the same social graph.
 
 As the two layers are implemented, it aims to be an ActivityPub
 conformant Federated Server.
@@ -54,6 +54,8 @@ Basics
     - [WebFinger::getAliases()]({{ site.doc_baseurl }}/#webfingergetaliases)
     - [WebFinger::getLinks()]({{ site.doc_baseurl }}/#webfingergetlinks)
     - [Examples]({{ site.doc_baseurl }}/#server-examples)
+- [NodeInfo]
+    - [General] [NodeInfo protocol 2.1 ](https://nodeinfo.diaspora.software/protocol.html)
 
 ________________________________________________________________________
 
@@ -70,6 +72,7 @@ Install
 ```sh
 composer require landrok/activitypub
 ```
+
 ________________________________________________________________________
 
 Types
@@ -158,8 +161,8 @@ TypeConfiguration::set('undefined_properties', 'strict');
 $note->undefinedProperty = 'https://example.com/custom-notes/1'; // Exception
 
 ```
-________________________________________________________________________
 
+________________________________________________________________________
 
 ### Properties names
 
@@ -268,6 +271,7 @@ Would output something like:
 }
 
 ```
+
 ________________________________________________________________________
 
 ### Get a property
@@ -335,6 +339,7 @@ TypeConfiguration::set('undefined_properties', 'strict');
 $note->undefinedProperty = 'https://example.com/custom-notes/1'; // Exception
 
 ```
+
 ________________________________________________________________________
 
 ### Set several properties
@@ -351,8 +356,8 @@ $note = Type::create('Note', [
 ]);
 
 ```
-________________________________________________________________________
 
+________________________________________________________________________
 
 ### Check if property exists
 
@@ -365,14 +370,13 @@ echo $note->has('id'); // true
 echo $note->has('anotherProperty'); // false
 
 ```
-________________________________________________________________________
 
+________________________________________________________________________
 
 ### Create a copy
 
 Sometimes you may use a copy in order not to affect values of the
 original type.
-
 
 ```php
 use ActivityPhp\Type;
@@ -408,7 +412,6 @@ $note = Type::create('Note');
 ```
 
 ________________________________________________________________________
-
 
 ### Use your own extended types
 
@@ -464,7 +467,6 @@ their validators.
 
 ________________________________________________________________________
 
-
 ### Create your own property validator
 
 Use a custom property validator when you define custom attributes or
@@ -511,6 +513,7 @@ use ActivityPhp\Type;
 Type::addValidator('myProperty', MyPropertyValidator::class);
 
 ```
+
 ________________________________________________________________________
 
 Now that we know how to use types, let's see what types are implemented
@@ -537,7 +540,8 @@ $server = new Server();
 
 It's sufficient to make [some public requests](#server-examples).
 
-For more advanced server configurations, Have a look at [Server Manual]({{ site.doc_baseurl }}/activitypub-server-usage.html).
+For more advanced server configurations, Have a look at [Server Manual]({{ site.doc_baseurl
+}}/activitypub-server-usage.html).
 
 ### WebFinger
 
@@ -561,7 +565,6 @@ $webfinger = $server->actor($handle)->webfinger();
 In this implementation, we can use an Object Identifier (URI) instead of
 a WebFinger handle.
 
-
 ```php
 use ActivityPhp\Server;
 
@@ -572,6 +575,7 @@ $handle = 'https://example.org/users/bob';
 // Get a WebFinger instance
 $webfinger = $server->actor($handle)->webfinger();
 ```
+
 ________________________________________________________________________
 
 ### WebFinger::toArray()
@@ -618,6 +622,7 @@ Array
         )
 )
 ```
+
 ________________________________________________________________________
 
 ### WebFinger::getSubject()
@@ -629,6 +634,7 @@ echo $webfinger->getSubject();
 
 // Would output 'acct:bob@example.org'
 ```
+
 ________________________________________________________________________
 
 ### WebFinger::getProfileId()
@@ -640,6 +646,7 @@ echo $webfinger->getProfileId();
 
 // Would output 'http://example.org/users/bob'
 ```
+
 ________________________________________________________________________
 
 ### WebFinger::getHandle()
@@ -651,6 +658,7 @@ echo $webfinger->getHandle();
 
 // Would output 'bob@example.org'
 ```
+
 ________________________________________________________________________
 
 ### WebFinger::getAliases()
@@ -708,8 +716,10 @@ Server examples
 ---------------
 
 - [Fetch Peertube Outbox activities]({{ site.doc_baseurl }}/fetch-peertube-outbox-activities.html)
-- [A better way to fetch Peertube Outbox activities]({{ site.doc_baseurl }}/fetch-peertube-outbox-activities-using-dialects.html)
-- [An even better way to fetch Peertube Outbox activities]({{ site.doc_baseurl }}/fetch-peertube-outbox-activities-using-ontologies.html)
+- [A better way to fetch Peertube Outbox activities]({{ site.doc_baseurl
+  }}/fetch-peertube-outbox-activities-using-dialects.html)
+- [An even better way to fetch Peertube Outbox activities]({{ site.doc_baseurl
+  }}/fetch-peertube-outbox-activities-using-ontologies.html)
 
 ________________________________________________________________________
 

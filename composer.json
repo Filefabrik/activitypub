@@ -39,7 +39,8 @@
         "psr-4": {
             "ActivityPhpTest\\": "tests/ActivityPhp/",
             "ActivityPhpTest\\Helpers\\": "tests/Helpers/",
-            "ActivityPhpTest\\TestClasses\\": "tests/TestClasses/"
+            "ActivityPhpTest\\TestClasses\\": "tests/TestClasses/",
+            "ActivityPhpTest\\Integration\\": "tests/Integration/"
         }
     },
     "prefer-stable": true,
