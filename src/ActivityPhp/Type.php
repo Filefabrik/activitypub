@@ -15,9 +15,12 @@ namespace ActivityPhp;
 
 use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type\AbstractObject;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use ActivityPhp\Type\Dialect;
 use ActivityPhp\Type\TypeResolver;
 use ActivityPhp\Type\Validator;
+use JsonException;
 
 /**
  * \ActivityPhp\Type is a Factory for ActivityStreams 2.0 types.
@@ -34,10 +37,10 @@ abstract class Type
     /**
      * Create an activitystream type from a JSON string
      *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @throws \JsonException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws JsonException
      */
-    public static function fromJson(string $json): AbstractObject
+    public static function fromJson(string $json): AbstractObjectInterface|ActivityInterface
     {
         $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
 
@@ -68,7 +71,7 @@ abstract class Type
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public static function create(string|array $type, array $attributes = []): AbstractObject
+    public static function create(string|array $type, array $attributes = []): AbstractObjectInterface|ActivityInterface
     {
         if (is_array($type)) {
             // todo check value
@@ -78,7 +81,7 @@ abstract class Type
                 throw new ValueExceptionActivityPub("Type parameter must have a 'type' key");
             }
         }
-        $useType = is_array($type) ? $type['type'] : $type;
+        $useType = (string)(is_array($type) ? $type['type'] : $type);
         try {
             $class = TypeResolver::getClass($useType);
         } catch (ValueExceptionActivityPub $exception) {
@@ -114,6 +117,16 @@ abstract class Type
         // @todo should call Dialect stack to see if there are any
         // properties to overloads $type with
         Dialect::extend($type);
+    }
+
+    /**
+     * Concrete Create an Activity
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    public static function createActivity(string $name, array $attributes = []): ActivityInterface
+    {
+        return self::create($name, $attributes);
     }
 
     /**

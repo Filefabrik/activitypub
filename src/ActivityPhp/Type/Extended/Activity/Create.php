@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
-use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
+use ActivityPhp\Type\Core\Interfaces\ActivityCreateInterface;
 use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
 
 /**
@@ -25,7 +25,7 @@ use ActivityPhp\Type\Core\Support\ActivityExtendTrait;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-create
  */
-final class Create extends AbstractObjectType implements ActivityExtendInterface
+final class Create extends AbstractObjectType implements ActivityCreateInterface
 {
 
     use ActivityExtendTrait;

@@ -5,6 +5,7 @@ namespace ActivityPhpTest\Server\Cache;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Cache\CacheHelper;
 use ActivityPhpTest\Helpers\InternalTestCase;
+use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
 use stdClass;
@@ -22,7 +23,7 @@ final class CacheHelperTest extends InternalTestCase
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
+     * @throws Exception
      */
     public function testActorCacheSet(): void
     {
@@ -55,7 +56,7 @@ final class CacheHelperTest extends InternalTestCase
      * given with a string parameter.
      *
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
+     * @throws Exception
      */
     public function testCacheArrayDriverAsString(): void
     {
@@ -78,7 +79,7 @@ final class CacheHelperTest extends InternalTestCase
      * given with an instantiated pool
      *
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
+     * @throws Exception
      */
     public function testCacheArrayDriverAsInstanciatedPool(): void
     {
@@ -100,7 +101,7 @@ final class CacheHelperTest extends InternalTestCase
      * Check that cache configuration is throwing an exception if
      * given pool driver is not Psr\Cache compliant
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testCacheMustBePsrCacheCompliant(): void
     {
@@ -117,7 +118,7 @@ final class CacheHelperTest extends InternalTestCase
      * Check that cache configuration is throwing an exception if
      * given configuration does not satisfy requirements
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function testCacheInstanciationFailedForRequirements(): void
     {

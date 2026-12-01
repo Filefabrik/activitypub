@@ -34,6 +34,7 @@ abstract class AbstractObject implements APObjectInterface, Type\Core\Interfaces
     /**
      * Keep all properties values that have been set
      *
+     * @var array<string,mixed>
      */
     private array $_props = [];
 
@@ -129,7 +130,7 @@ abstract class AbstractObject implements APObjectInterface, Type\Core\Interfaces
      * Simply object Property not null
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return bool if not null returns true
+     * @return bool                                              if not null returns true
      */
     public function notNull(string $property): bool
     {
@@ -158,7 +159,7 @@ abstract class AbstractObject implements APObjectInterface, Type\Core\Interfaces
         $keys = array_keys(
             array_filter(
                 get_object_vars($this),
-                static function($value, $key): bool {
+                static function ($value, $key): bool {
                     return null !== $value && '_props' !== $key;
                 },
                 ARRAY_FILTER_USE_BOTH,
@@ -192,7 +193,7 @@ abstract class AbstractObject implements APObjectInterface, Type\Core\Interfaces
         } elseif (is_array($this->$key)) {
             if (is_int(key($this->$key))) {
                 $stack[$key] = array_map(
-                    static function($value) {
+                    static function ($value) {
                         return $value instanceof self
                             ? $value->toArray()
                             : $value;
@@ -213,7 +214,7 @@ abstract class AbstractObject implements APObjectInterface, Type\Core\Interfaces
             $stack[$key] = $value;
         } elseif (is_int(key($value))) {
             $stack[$key] = array_map(
-                static function($value) {
+                static function ($value) {
                     return $value instanceof self
                         ? $value->toArray()
                         : $value;
@@ -245,7 +246,7 @@ abstract class AbstractObject implements APObjectInterface, Type\Core\Interfaces
      * Get a copy of current object and return a new instance
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return self A new instance of this object
+     * @return self                                              A new instance of this object
      */
     public function copy(): self
     {
@@ -356,7 +357,7 @@ abstract class AbstractObject implements APObjectInterface, Type\Core\Interfaces
 
             if (is_int(key($value))) {
                 return array_map(
-                    static function($value) {
+                    static function ($value) {
                         return is_array($value) && isset($value['type'])
                             ? Type::create($value)
                             : $value;

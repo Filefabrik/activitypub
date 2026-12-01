@@ -27,6 +27,10 @@ class HttpConfigurationTest extends InternalTestCase
         ];
     }
 
+    /**
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
+     * @throws \JsonException
+     */
     #[DataProvider('getFailingInstanceScenarios')]
     public function testFailingInstanceScenarios(array $data): void
     {
@@ -39,6 +43,8 @@ class HttpConfigurationTest extends InternalTestCase
     /**
      * Check a call of getConfig() with a non-existing parameter
      * throws an Exception
+     *
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
      */
     public function testFailingOnNonExistingParameter(): void
     {

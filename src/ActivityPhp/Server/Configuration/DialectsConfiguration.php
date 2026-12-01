@@ -11,13 +11,14 @@
 
 namespace ActivityPhp\Server\Configuration;
 
+use ActivityPhp\Contracts\DialectsConfigurationInterface;
 use ActivityPhp\Type\Dialect;
 use Exception;
 
 /**
  * Dialects configuration stack
  */
-final class DialectsConfiguration extends AbstractConfiguration
+final class DialectsConfiguration extends AbstractConfiguration implements DialectsConfigurationInterface
 {
     /**
      * Dispatch configuration parameters

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server\Configuration;
 
-use Exception;
+use ActivityPhp\Exceptions\ConfigurationException;
 
 /**
  * Abstract methods for configurations classes
@@ -23,7 +23,7 @@ abstract class AbstractConfiguration
     /**
      * Dispatch configuration parameters
      *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
      */
     public function __construct(array $params = [])
     {
@@ -33,39 +33,56 @@ abstract class AbstractConfiguration
     /**
      * Set configuration values by array
      *
-     * @throws Exception
+     * @param array<string|mixed,mixed> $settings
+     *
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
      */
     public function setArray(array $settings): void
     {
         foreach ($settings as $key => $value) {
             if (!is_string($key)) {
-                throw new Exception(
+                throw new ConfigurationException(
                     'Configuration key must be a string',
                 );
             }
-            if (!isset($this->$key) && !property_exists($this, $key)) {
-                throw new Exception(
-                    sprintf("Configuration parameter '%s' does not exist", $key),
-                );
-            }
-            // @todo Should be validated
-            $this->$key = $value;
+            $this->set($key, $value);
         }
+    }
+
+    /**
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
+     */
+    public function set(string $key, mixed $value): static
+    {
+        // @todo Should be validated within there setters
+        $this->propertyExists($key)->{$key} = $value;
+
+        return $this;
+    }
+
+    /**
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
+     */
+    private function propertyExists(string $key): static
+    {
+        // todo, wrong because checks class var with isset
+        if (property_exists($this, $key)) {
+            return $this;
+        }
+        throw new ConfigurationException(
+            sprintf("'%s' parameter does not exist in configuration Class %s", $key, static::class),
+        );
     }
 
     /**
      * Get a config value
      *
-     * @throws Exception
-     * @return mixed A configuration value
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
+     * @return mixed                                          A configuration value
      */
     public function get(string $key): mixed
     {
-        if (isset($this->$key)) {
-            return $this->$key;
-        }
-
-        throw new Exception(sprintf("'%s' parameter does not exist", $key));
+        return $this->propertyExists($key)->{$key};
     }
 
 }

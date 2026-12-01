@@ -12,13 +12,20 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server;
 
+use ActivityPhp\Contracts\CacheConfigurationInterface;
+use ActivityPhp\Contracts\DialectsConfigurationInterface;
+use ActivityPhp\Contracts\HttpConfigurationInterface;
+use ActivityPhp\Contracts\InstanceConfigurationInterface;
+use ActivityPhp\Contracts\LoggerConfigurationInterface;
+use ActivityPhp\Contracts\OntologiesConfigurationInterface;
+use ActivityPhp\Exceptions\ConfigurationException;
 use ActivityPhp\Server\Configuration\CacheConfiguration;
 use ActivityPhp\Server\Configuration\DialectsConfiguration;
 use ActivityPhp\Server\Configuration\HttpConfiguration;
 use ActivityPhp\Server\Configuration\InstanceConfiguration;
 use ActivityPhp\Server\Configuration\LoggerConfiguration;
 use ActivityPhp\Server\Configuration\OntologiesConfiguration;
-use Exception;
+use JsonException;
 
 /**
  * Server configuration dispatcher
@@ -31,7 +38,7 @@ final class Configuration
      *
      * @var array|string[]
      */
-    private static array $availableConfigs = [
+    private static array                            $availableConfigs = [
         'cache',
         'logger',
         'instance',
@@ -39,48 +46,36 @@ final class Configuration
         'dialects',
         'ontologies',
     ];
-    /**
-     * @var null|HttpConfiguration
-     */
-    protected null|HttpConfiguration $http = null;
-    /**
-     * @var null|InstanceConfiguration
-     */
-    protected null|InstanceConfiguration $instance = null;
-    /**
-     * @var null|LoggerConfiguration
-     */
-    protected null|LoggerConfiguration $logger = null;
-    /**
-     * @var null|CacheConfiguration
-     */
-    protected null|CacheConfiguration $cache = null;
-    /**
-     * @var null|DialectsConfiguration
-     */
-    protected null|DialectsConfiguration $dialects = null;
-    /**
-     * @var null|OntologiesConfiguration
-     */
-    protected null|OntologiesConfiguration $ontologies = null;
+
+    private array $bootedConfigs=[];
+
+    protected null|HttpConfigurationInterface       $http             = null;
+    protected null|InstanceConfigurationInterface   $instance         = null;
+    protected null|LoggerConfigurationInterface     $logger           = null;
+    protected null|CacheConfigurationInterface      $cache            = null;
+    protected null|DialectsConfigurationInterface   $dialects         = null;
+    protected null|OntologiesConfigurationInterface $ontologies       = null;
 
     /**
      * Dispatch configuration parameters
      *
-     * @throws \Exception
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
+     * @throws JsonException
      */
     public function dispatchParameters(array $params): void
     {
         // Create default configuration for each component
         foreach (self::$availableConfigs as $config) {
             if (isset($params[$config]) && !is_array($params[$config])) {
-                throw new Exception(sprintf("Configuration value for '%s' must be an array", $config),);
+                throw new ConfigurationException(sprintf("Configuration value for '%s' must be an array", $config));
             }
 
             if (null === $this->$config) {
                 $handler = sprintf(self::CONFIG_NS_PATTERN, ucfirst($config));
 
-                $this->$config = new $handler($params[$config] ?? []);
+                $configItem=new $handler($params[$config] ?? []);
+                // todo handler should set during a from Method
+                $this->$config = $configItem;
             }
 
             // Clean params
@@ -89,10 +84,11 @@ final class Configuration
 
         // Check if some parameters have been ignored.
         if (0 < count($params)) {
-            throw new Exception(
+            throw new ConfigurationException(
                 sprintf(
-                    "Following configuration parameters have been ignored:\n%s",
-                    json_encode($params, JSON_PRETTY_PRINT),
+                    'Following configuration parameters have been ignored:%s%s',
+                    "\n",
+                    json_encode($params, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT),
                 ),
             );
         }
@@ -101,10 +97,7 @@ final class Configuration
     /**
      * Get a configuration dedicated handler
      *
-     * @param string $parameter
-     *
-     * @throws Exception
-     * @return CacheConfiguration|OntologiesConfiguration|InstanceConfiguration|HttpConfiguration|LoggerConfiguration|string|int|float|array|bool|DialectsConfiguration
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
      */
     public function getConfig(
         string $parameter,
@@ -120,6 +113,6 @@ final class Configuration
             return $this->{$xpt[0]}->get($xpt[1]);
         }
 
-        throw new Exception(sprintf("Configuration handler '%s' does not exist", $xpt[0]));
+        throw new ConfigurationException(sprintf("Configuration handler '%s' does not exist", $xpt[0]));
     }
 }

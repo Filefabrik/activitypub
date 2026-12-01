@@ -4,8 +4,6 @@ namespace ActivityPhpTest\Server\Http;
 
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\WebFinger;
-use ActivityPhp\Type\Ontology\Mastodon;
-use ActivityPhp\Type\Ontology\MastodonExtended;
 use ActivityPhpTest\Helpers\InternalTestCase;
 use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -160,38 +158,7 @@ final class WebFingerTest extends InternalTestCase
         ];
     }
 
-    /**
-     * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \Psr\Cache\InvalidArgumentException
-     * @throws Exception
-     */
-    public function testWebfinger(): void
-    {
-        $handle = 'filefabrik@phpc.social';
-        $server = new Server([
-            'ontologies' => [
-                'mastodon-ontology'          => Mastodon::class,
-                'mastodon-extended-ontology' => MastodonExtended::class,
-            ],
-            'instance'   => [
-                'debug' => true,
-            ],
-            'logger'     => [
-                'driver' => NullLogger::class,
-            ],
-            'cache'      => [
-                'enabled' => false,
-            ],
-        ]);
 
-        $actor = $server->actor($handle);
-        $id    = $actor->get('id');
-
-        // calls
-        $webfinger = $actor->webfinger();
-        $id        = $actor->get('id');
-        self::assertSame('https://phpc.social/users/filefabrik', $id);
-    }
 
     /**
      * Check that all response are valid

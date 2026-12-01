@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server\Configuration;
 
+use ActivityPhp\Contracts\HttpConfigurationInterface;
 use ActivityPhp\Server;
 use ActivityPhp\Version;
 use Exception;
@@ -19,42 +20,44 @@ use Exception;
 /**
  * Server HTTP configuration stack
  */
-final class HttpConfiguration extends AbstractConfiguration
+final class HttpConfiguration extends AbstractConfiguration implements HttpConfigurationInterface
 {
     /**
      * @var float|int HTTP timeout for request
      */
-    protected int|float $timeout = 10.0;
+    protected(set) int|float $timeout = 10.0;
 
     /**
-     * @var string The User Agent.
+     * @var null|string The User Agent.
      */
-    protected $agent;
+    protected(set) null|string $agent = null {
+        /**
+         * @throws \Exception
+         */
+        get => $this->agent ?? $this->getUserAgent();
+    }
 
     /**
      * @var int Max number of retries
      */
-    protected int $retries = 2;
+    protected(set) int $retries = 2;
 
     /**
      * @var int Number of seconds to sleep before retrying
      */
-    protected int $sleep = 5;
+    protected(set) int $sleep = 5;
 
-    protected array $requestOptions = [];
+    protected(set) array $requestOptions = [];
 
     /**
      * Dispatch configuration parameters
      *
+     * @throws \ActivityPhp\Exceptions\ConfigurationException
+     * @throws Exception
      */
     public function __construct(array $params = [])
     {
         parent::__construct($params);
-
-        // Configure a default value for user agent
-        if (is_null($this->agent)) {
-            $this->agent = $this->getUserAgent();
-        }
     }
 
     /**
@@ -82,13 +85,9 @@ final class HttpConfiguration extends AbstractConfiguration
             $port = 0;
         }
 
-        $url = sprintf(
-            '%s://%s%s',
-            $scheme,
-            $host,
-            0 === $port ? '' : ":{$port}",
-        );
+        $url = sprintf('%s://%s%s', $scheme, $host, 0 === $port ? '' : ":{$port}");
 
+        // todo maybe version some statical
         return sprintf(
             '%s/%s (+%s)',
             Version::getRootNamespace(),

@@ -11,13 +11,14 @@
 
 namespace ActivityPhp\Server\Configuration;
 
+use ActivityPhp\Contracts\OntologiesConfigurationInterface;
 use ActivityPhp\Type\Ontology;
 use Exception;
 
 /**
  * Ontologies configuration stack
  */
-final class OntologiesConfiguration extends AbstractConfiguration
+final class OntologiesConfiguration extends AbstractConfiguration implements OntologiesConfigurationInterface
 {
     /**
      * Dispatch configuration parameters
@@ -34,7 +35,7 @@ final class OntologiesConfiguration extends AbstractConfiguration
             // It must be the name of ontology
             if (is_string($ontology)) {
                 // It's an external ontology
-                if (!is_null($class)) {
+                if (null !== $class) {
                     Ontology::add($ontology, $class);
                 }
                 // internal : it's an integer key

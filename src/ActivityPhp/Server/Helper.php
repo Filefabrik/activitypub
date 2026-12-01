@@ -19,6 +19,7 @@ use ActivityPhp\Server\Http\Request as HttpRequest;
 use ActivityPhp\Type\Util;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
+use RuntimeException;
 
 /**
  * \ActivityPhp\Server\Helper provides global helper methods for a server
@@ -42,25 +43,18 @@ abstract class Helper
     /**
      * Validate HTTP Accept headers
      *
-     * @param null|string|array $accept
-     * @param bool              $strict Strict mode
+     * @param array{}|array<string>|string|null $accept
+     * @param bool                              $strict Strict mode
      *
-     * @throws \Exception when strict mode enabled
      * @return bool
      */
-    public static function validateAcceptHeader($accept, $strict = false)
+    public static function validateAcceptHeader(array|string|null $accept, bool $strict = false): bool
     {
-        if (
-            is_string($accept)
-            && in_array($accept, self::$acceptHeaders)
-        ) {
-            return true;
-        } elseif (
-            is_array($accept)
-            && count(
-                array_intersect($accept, self::$acceptHeaders),
-            )
-        ) {
+        if (is_string($accept)) {
+            $accept = [$accept];
+        }
+
+        if (is_array($accept) && 0 < count(array_intersect($accept, self::$acceptHeaders))) {
             return true;
         }
 
@@ -68,10 +62,10 @@ abstract class Helper
             return false;
         }
 
-        throw new Exception(
+        throw new RuntimeException(
             sprintf(
-                "HTTP Accept header error. Given: '%s'",
-                $accept,
+                'HTTP Accept header error. Given: \'%s\'',
+                implode((array)$accept),
             ),
         );
     }
@@ -79,13 +73,11 @@ abstract class Helper
     /**
      * Fetch JSON content from an URL
      *
-     * @param string    $url
-     * @param float|int $timeout
+     * @param string $url
      *
      * @throws GuzzleException
      * @throws Exception
      * @throws \Psr\Cache\InvalidArgumentException
-     * @return array
      */
     public static function fetch($url, float|int $timeout = 10.0): array
     {
@@ -104,7 +96,7 @@ abstract class Helper
     }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public static function getPreparedRequest(): HttpRequest
     {

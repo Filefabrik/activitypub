@@ -14,7 +14,9 @@ namespace ActivityPhp\Server\Actor;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Actor;
 use ActivityPhp\Type;
-use ActivityPhp\Type\AbstractObject;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
+use Exception;
+use Psr\Log\LoggerInterface;
 
 /**
  * A base class for server-side box
@@ -24,7 +26,7 @@ abstract class AbstractBox
     /**
      * Maximum items to returns while fetching data
      */
-    const MAX_ITEMS = 100;
+    public const MAX_ITEMS = 100;
 
     /**
      * A box definition
@@ -35,7 +37,7 @@ abstract class AbstractBox
     /**
      * Box constructor
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function __construct(protected Actor $actor, protected Server $server)
     {
@@ -51,14 +53,16 @@ abstract class AbstractBox
      *
      * @see    https://www.w3.org/TR/activitypub/#object-without-create
      *
-     * @throws \Exception
+     * @throws Exception
      */
-    protected function wrapObject(AbstractObject $object): AbstractObject
+    protected function wrapObject(AbstractObjectInterface $object): AbstractObjectInterface
     {
-        $activity = Type::create('Create', [
+        /** @var \ActivityPhp\Type\Core\Interfaces\ActivityCreateInterface $activity */
+
+        $activity = Type::createActivity('Create', [
             '@context'  => $object->get('@context'),
             'actor'     => $this->actorUrl(),
-            'published' => $object->published ?? date('Y-m-dTH:i:sZ'),
+            'published' => $object->get('published') ?? date('Y-m-dTH:i:sZ'),
         ]);
 
         if (isset($object->to)) {
@@ -107,8 +111,7 @@ abstract class AbstractBox
     /**
      * Get actor id
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
      * @todo Handle non local actors
      */
     protected function actorUrl(): string
@@ -126,10 +129,10 @@ abstract class AbstractBox
     /**
      * Configuration shortcut
      *
-     * @throws \Exception
-     * @throws \Exception
-     * @return mixed A configuration parameter or an instance of
-     *  \ActivityPhp\Server\Configuration\AbstractConfiguration
+     * @throws Exception
+     * @throws Exception
+     * @return mixed     A configuration parameter or an instance of
+     *                   \ActivityPhp\Server\Configuration\AbstractConfiguration
      */
     public function config(string $param): mixed
     {
@@ -143,12 +146,12 @@ abstract class AbstractBox
      *
      * @return \ActivityPhp\Server
      */
-    public function getServer()
+    public function getServer(): Server
     {
         return $this->server;
     }
 
-    protected function serverLogger()
+    protected function serverLogger(): ?LoggerInterface
     {
         return $this->server->logger();
     }

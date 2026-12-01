@@ -28,7 +28,6 @@ use RuntimeException;
 final class Actor
 {
     private static string $pattern = '/^@?(?P<user>[\w\.\-]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/';
-    protected Server      $server;
 
     protected ActorInterface $actor;
 
@@ -42,12 +41,9 @@ final class Actor
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws Exception|\Psr\Cache\InvalidArgumentException
      */
-    public function __construct(string $handle, Server $server)
+    public function __construct(string $handle, private(set) readonly Server $server)
     {
-        $this->server = $server;
-        $url          = null;
-
-        WebFinger::setServer($this->server);
+        $url = null;
 
         // Is a valid handle?
         if ($this->isHandle($handle)) {
@@ -114,12 +110,12 @@ final class Actor
      * Get Actor's public key PEM
      *
      */
-    public function getPublicKeyPem(): false|string|null
+    public function getPublicKeyPem(): false|string
     {
         if (
-            !isset($this->actor->publicKey)
-            || !is_array($this->actor->publicKey)
-            || !isset($this->actor->publicKey['publicKeyPem'])
+            !isset($this->actor->publicKey['publicKeyPem']) || !is_array(
+                $this->actor->publicKey,
+            )
         ) {
             $this->server->logger()
                          ->info(

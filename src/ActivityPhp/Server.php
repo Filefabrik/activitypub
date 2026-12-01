@@ -26,9 +26,6 @@ use Psr\Log\LoggerInterface;
  */
 final class Server
 {
-    /**
-     * @var self
-     */
     private static Server $singleton;
 
     /**
@@ -46,14 +43,8 @@ final class Server
      */
     private array $outboxes = [];
 
-    /**
-     * @var LoggerInterface|null
-     */
     private ?LoggerInterface $logger;
 
-    /**
-     * @var Configuration
-     */
     private Configuration $configuration;
 
     /**
@@ -72,9 +63,7 @@ final class Server
                              ->createLogger()
         ;
 
-        CacheHelper::setPool(
-            $this->config('cache'),
-        );
+        CacheHelper::setPool($this->config('cache'));
     }
 
     /**
@@ -88,16 +77,9 @@ final class Server
     }
 
     /**
-     * @throws \Exception
-     */
-    public function configBoolean(string $parameter): bool
-    {
-        return (bool)$this->configuration->getConfig($parameter);
-    }
-
-    /**
      * Get server instance with a static call
      * Todo named preconfigured server-Instances
+     * Todo that is bullshit with singleton
      *
      * @param array<string,string|int|array<string>> $settings
      *
@@ -109,6 +91,14 @@ final class Server
     }
 
     /**
+     * @throws Exception
+     */
+    public function configBoolean(string $parameter): bool
+    {
+        return (bool)$this->configuration->getConfig($parameter);
+    }
+
+    /**
      * Get an inbox instance
      * It's a local instance
      *
@@ -116,13 +106,12 @@ final class Server
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
-     * @return \ActivityPhp\Server\Actor\Inbox
+     * @throws Exception
      */
     public function inbox(string $handle): Inbox
     {
         $this->logger()
-             ->info($handle.':'.__METHOD__)
+             ?->info($handle.':'.__METHOD__)
         ;
 
         if (!isset($this->inboxes[$handle])) {
@@ -146,16 +135,14 @@ final class Server
     /**
      * Build a server-oriented actor object
      *
-     * @param string $handle
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @return \ActivityPhp\Server\Actor
      */
     public function actor(string $handle): Actor
     {
         $this->logger()
-             ->info($handle.':'.__METHOD__)
+             ?->info($handle.':'.__METHOD__)
         ;
 
         if (!isset($this->actors[$handle])) {
@@ -169,17 +156,15 @@ final class Server
      * Get an outbox instance
      * It may be a local or a distant outbox.
      *
-     * @param string $handle
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
-     * @return \ActivityPhp\Server\Actor\Outbox
+     * @throws Exception
      */
     public function outbox(string $handle): Outbox
     {
         $this->logger()
-             ->info($handle.':'.__METHOD__)
+             ?->info($handle.':'.__METHOD__)
         ;
 
         if (!isset($this->outboxes[$handle])) {

@@ -20,7 +20,7 @@ use RuntimeException;
 /**
  * Logger configuration stack
  */
-final class LoggerConfiguration extends AbstractConfiguration
+final class LoggerConfiguration extends AbstractConfiguration implements \ActivityPhp\Contracts\LoggerConfigurationInterface
 {
     /**
      * @var string Logger class name

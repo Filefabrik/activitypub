@@ -16,7 +16,7 @@ use Exception;
 /**
  * A simple WebFinger container of data.
  */
-class WebFinger
+final class WebFinger
 {
     /**
      * @var string
@@ -65,10 +65,8 @@ class WebFinger
 
     /**
      * Get WebFinger response as an array
-     *
-     * @return array
      */
-    public function toArray()
+    public function toArray(): array
     {
         return [
             'subject' => $this->subject,
@@ -90,16 +88,15 @@ class WebFinger
     /**
      * Set aliases property
      *
-     * @param array $aliases
      *
-     * @throws \Exception
+     * @throws Exception
      */
     protected function setAliases(array $aliases)
     {
         foreach ($aliases as $alias) {
             if (!is_string($alias)) {
                 throw new Exception(
-                    "WebFinger aliases must be an array of strings",
+                    'WebFinger aliases must be an array of strings',
                 );
             }
 
@@ -120,17 +117,16 @@ class WebFinger
     /**
      * Set links property
      *
-     * @param array $links
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
+     * @throws Exception
      */
     protected function setLinks(array $links)
     {
         foreach ($links as $link) {
             if (!is_array($link)) {
                 throw new Exception(
-                    "WebFinger links must be an array of objects",
+                    'WebFinger links must be an array of objects',
                 );
             }
 
@@ -168,13 +164,13 @@ class WebFinger
      *
      * @param string $subject
      *
-     * @throws \Exception
+     * @throws Exception
      */
     protected function setSubject($subject)
     {
         if (!is_string($subject)) {
             throw new Exception(
-                "WebFinger subject must be a string",
+                'WebFinger subject must be a string',
             );
         }
 
@@ -183,10 +179,8 @@ class WebFinger
 
     /**
      * Get subject handle fetched from profile
-     *
-     * @return null|string
      */
-    public function getHandle()
+    public function getHandle(): string
     {
         return substr($this->subject, 5);
     }

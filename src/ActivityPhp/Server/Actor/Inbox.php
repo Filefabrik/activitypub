@@ -26,24 +26,23 @@ use Psr\Http\Message\RequestInterface;
 /**
  * A server-side inbox
  */
-class Inbox extends AbstractBox
+final class Inbox extends AbstractBox
 {
-
     /**
      * Post a message to current actor
      * Todo, with old signing must also configurable
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
+     * @throws Exception
      */
     public function post(RequestInterface $request): Response
     {
         $this->server->logger()
-                     ->info($this->actor->get('preferredUsername').':'.__METHOD__)
+                     ?->info($this->actor->get('preferredUsername').':'.__METHOD__)
         ;
 
-        /**
+        /*
          * Detector
          */
         try {
@@ -60,7 +59,7 @@ class Inbox extends AbstractBox
         } catch (Exception $exception) {
             $this->getServer()
                  ->logger()
-                 ->error(
+                 ?->error(
                      $this->actor->get()->preferredUsername.':'.__METHOD__,
                      [
                          $exception->getMessage(),
@@ -70,7 +69,7 @@ class Inbox extends AbstractBox
 
             return new Response(400);
         }
-        /**
+        /*
          * old way
          */
         if (!$request->hasHeader('signature-input')) {

@@ -11,6 +11,7 @@
 
 namespace ActivityPhp\Server\Configuration;
 
+use ActivityPhp\Contracts\CacheConfigurationInterface;
 use Exception;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
@@ -18,7 +19,7 @@ use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 /**
  * Cache configuration stack
  */
-final class CacheConfiguration extends AbstractConfiguration
+final class CacheConfiguration extends AbstractConfiguration implements CacheConfigurationInterface
 {
     /**
      * @const default driver name
@@ -28,11 +29,8 @@ final class CacheConfiguration extends AbstractConfiguration
     /**
      * @var string Cache type
      */
-    protected string $type = 'filesystem';
+    protected(set) string $type = 'filesystem';
 
-    /**
-     * @var bool
-     */
     protected bool $enabled = true;
 
     /**
@@ -53,10 +51,9 @@ final class CacheConfiguration extends AbstractConfiguration
     /**
      * Dispatch configuration parameters
      *
-     * @param array $params
      *
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
+     * @throws Exception
      */
     public function __construct(array $params = [])
     {
@@ -71,7 +68,6 @@ final class CacheConfiguration extends AbstractConfiguration
      * Create cache pool instance
      *
      * @throws Exception
-     * @return CacheItemPoolInterface|null
      */
     public function createPool(): ?CacheItemPoolInterface
     {
@@ -85,9 +81,9 @@ final class CacheConfiguration extends AbstractConfiguration
                     sprintf("Cache pool driver does not exist. Given='%s'", $this->pool),
                 );
             }
-// todo bad class creation call
+            // todo bad class creation call
             // Create a filesystem pool
-            if ('filesystem' === $this->type && $this->pool === self::DEFAULT_DRIVER) {
+            if ('filesystem' === $this->type && self::DEFAULT_DRIVER === $this->pool) {
                 return new $this->pool($this->ttl, 0, $this->stream);
             }
 
@@ -102,7 +98,6 @@ final class CacheConfiguration extends AbstractConfiguration
     /**
      * Get TTL value
      *
-     * @return int
      */
     public function getTtl(): int
     {

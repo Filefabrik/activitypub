@@ -11,47 +11,45 @@
 
 namespace ActivityPhp\Server\Http;
 
+use ActivityPhp\Exceptions\WebfingerException;
 use ActivityPhp\Server;
 use ActivityPhp\Type\Util;
 use Exception;
+use JsonException;
+use RuntimeException;
 
 /**
  * A simple WebFinger discoverer tool
  */
 final class WebFingerFactory
 {
-    public const string  WEBFINGER_URL  = '%s://%s%s/.well-known/webfinger?resource=acct:%s';
+    public const string  WEBFINGER_URL = '%s://%s%s/.well-known/webfinger?resource=acct:%s';
+
     private const string handle_pattern = '/^@?(?P<user>[\w\-\.]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/';
-    /**
-     * @var null|Server
-     */
-    protected static $server;
 
     /**
-     * @var array An array of key => value.
-     * Keys are handle, values are WebFinger instances.
+     * @var array<string,\ActivityPhp\Server\Http\WebFinger> An array of key => value.
+     *                                                       Keys are handle, values are WebFinger instances.
      */
-    protected static $webfingers = [];
+    private static array $webfingers = [];
 
     /**
      * Get a profile via WebFinger protocol
      *
-     * @param string $handle
      * @param string $scheme Only for testing purpose
      *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     * @throws \ActivityPhp\Exceptions\WebfingerException
      * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws JsonException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @return \ActivityPhp\Server\Http\WebFinger
+     * @throws Exception
      */
-    public static function get(string $handle, string $scheme = 'https')
+    public static function get(string $handle, string $scheme = 'https'): WebFinger
     {
         $checkPattern = preg_match(self::handle_pattern, $handle, $matches);
         if (false === $checkPattern) {
-            throw new Exception(
+            throw new WebfingerException(
                 sprintf("WebFinger handle is malformed '%s'", $handle),
             );
         }
@@ -75,7 +73,7 @@ final class WebFingerFactory
         );
 
         if (0 === count($content)) {
-            throw new \RuntimeException('WebFinger fetching has failed');
+            throw new RuntimeException('WebFinger fetching has failed');
         }
 
         self::$webfingers[$handle] = new WebFinger($content);
@@ -83,13 +81,4 @@ final class WebFingerFactory
         return self::$webfingers[$handle];
     }
 
-    /**
-     * Inject a server instance
-     *
-     * @param Server $server
-     */
-    public static function setServer(Server $server): void
-    {
-        self::$server = $server;
-    }
 }

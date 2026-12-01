@@ -22,6 +22,7 @@ use ActivityPhp\Type\Util;
 use Exception;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 
 /**
@@ -29,7 +30,6 @@ use RuntimeException;
  */
 final class Outbox extends AbstractBox
 {
-
     /**
      * Get items from an outbox
      *
@@ -38,13 +38,12 @@ final class Outbox extends AbstractBox
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
-     * @return \ActivityPhp\Type\AbstractObject
+     * @throws Exception
      */
     public function getPage(string $url): AbstractObject
     {
         $this->server->logger()
-                     ->info(
+                     ?->info(
                          $this->actor->webfinger()
                                      ->getHandle().':'.__METHOD__,
                          [$url],
@@ -57,9 +56,9 @@ final class Outbox extends AbstractBox
     /**
      * Post a message to the world
      *
-     * @throws \Exception
+     * @throws Exception
      */
-    public function post(RequestInterface $request)
+    public function post(RequestInterface $request): ResponseInterface
     {
         // todo with signed request
 
@@ -152,11 +151,10 @@ final class Outbox extends AbstractBox
     /**
      * Fetch an outbox
      *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
-     * @throws \Exception
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @return \ActivityPhp\Type\Core\OrderedCollection|null
      */
     public function get(): ?OrderedCollection
     {
@@ -165,7 +163,7 @@ final class Outbox extends AbstractBox
         }
 
         $this->serverLogger()
-             ->info(
+             ?->info(
                  $this->actor->webfinger()
                              ->getHandle().':'.__METHOD__,
              )

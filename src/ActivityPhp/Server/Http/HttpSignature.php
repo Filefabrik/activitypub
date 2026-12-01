@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 /*
  * This file is part of the ActivityPhp package.
  *
@@ -30,16 +31,13 @@ final class HttpSignature
         (headers="\(request-target\) (?P<headers>[\w\s-]+)",)?
         signature="(?P<signature>[\w+\/]+={0,2})"
     /x';
-    /**
-     * @var \ActivityPhp\Server
-     */
-    protected $server;
+
     /**
      * Allowed keys when splitting signature
      *
-     * @var array
+     * @var array{'keyId', 'algorithm', 'headers', 'signature'}
      */
-    private array $allowedKeys = [
+    private static array $allowedKeys = [
         'keyId',
         'algorithm', // optional
         'headers',   // optional
@@ -49,23 +47,24 @@ final class HttpSignature
     /**
      * Inject a server instance
      */
-    public function __construct(Server $server)
+    public function __construct(private(set) readonly Server $server)
     {
-        $this->server = $server;
     }
 
     /**
      * Verify an incoming message based upon its HTTP signature
      *
-     * @throws \Exception
-     * @return bool True if signature has been verified. Otherwise false
+     *
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Psr\Cache\InvalidArgumentException
+     * @return bool                                  True if signature has been verified. Otherwise false
      */
     public function verify(RequestInterface $request): bool
     {
         // Read the Signature header,
         $signature = $request->getHeaderLine('signature');
 
-        if (!$signature) {
+        if ('' === $signature) {
             $this->server->logger()
                          ->info(
                              'Signature header not found',
@@ -78,7 +77,7 @@ final class HttpSignature
 
         // Split it into its parts (keyId, headers and signature)
         $parts = $this->splitSignature($signature);
-        if (!count($parts)) {
+        if (0 === count($parts)) {
             return false;
         }
 
@@ -88,10 +87,16 @@ final class HttpSignature
                      ->debug('Signature', [$signature])
         ;
 
+        if (null === $keyId || '' === $keyId) {
+            $this->server->logger()
+                         ->error('Missing KeyId in Request')
+            ;
+
+            return false;
+        }
         // Build a server-oriented actor
         // Fetch the public key linked from keyId
-        $actor = $this->server->actor($keyId);
-
+        $actor        = $this->server->actor($keyId);
         $publicKeyPem = $actor->getPublicKeyPem();
 
         $this->server->logger()
@@ -119,7 +124,7 @@ final class HttpSignature
      */
     public function splitSignature(string $signature): array
     {
-        if (!preg_match(self::SIGNATURE_PATTERN, $signature, $matches)) {
+        if (false === preg_match(self::SIGNATURE_PATTERN, $signature, $matches)) {
             $this->server->logger()
                          ->info(
                              'Signature pattern failed',
@@ -131,13 +136,15 @@ final class HttpSignature
         }
 
         // Headers are optional
-        if (!isset($matches['headers']) || $matches['headers'] == '') {
+        if (!isset($matches['headers']) || '' === $matches['headers']) {
             $matches['headers'] = 'date';
         }
 
-        return array_filter($matches, function ($key) {
-            return !is_int($key) && in_array($key, $this->allowedKeys);
-        }, ARRAY_FILTER_USE_KEY);
+        return array_filter(
+            $matches,
+            fn ($key): bool => !is_int($key) && in_array($key, self::$allowedKeys, true),
+            ARRAY_FILTER_USE_KEY,
+        );
     }
 
     /**

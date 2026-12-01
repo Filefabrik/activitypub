@@ -5,6 +5,7 @@ namespace ActivityPhpTest\Server;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Actor;
 use ActivityPhpTest\Helpers\InternalTestCase;
+use Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
 
@@ -12,14 +13,14 @@ use Psr\Log\NullLogger;
  * These scenarios are around server side actor instance
  */
 #[CoversClass(Actor::class)]
-class ActorTest extends InternalTestCase
+final class ActorTest extends InternalTestCase
 {
     /**
      * Check that an actor has no public key
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
+     * @throws Exception
      */
     public function testActorWithNoPublicKeyPem(): void
     {
