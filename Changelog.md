@@ -11,6 +11,7 @@ Also which signature type the distant servers speaks
 Internal Type-Structure changed.
 
 * replace abstraction with trait and interfaces so the nested objects are not nested anymore
+* Testing ALL Examples from https://www.w3.org/TR/activitystreams-vocabulary/ to ensure that really everything works
 
 ## v0.11.0 2026-11-27
 

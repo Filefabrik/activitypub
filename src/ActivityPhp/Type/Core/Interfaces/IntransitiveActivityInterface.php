@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Type\Core\Interfaces;
 
-interface IntransitiveActivityInterface
+interface IntransitiveActivityInterface extends ActivityInterface
 {
 
 }

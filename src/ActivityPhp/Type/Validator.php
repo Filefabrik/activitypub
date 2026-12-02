@@ -39,6 +39,34 @@ abstract class Validator
      */
     public static function validate(string $name, mixed $value, AbstractObjectInterface $container): bool
     {
+        // todo documentation of offer.object
+        if ((0 < count($asInAsOuts = $container->getAsInAsOuts())) && array_key_exists($name, $asInAsOuts)) {
+            $specialValidationHandle = $asInAsOuts[$name];
+            if (array_key_exists($specialValidationHandle, self::$validators) && TypeConfiguration::isStrict()) {
+                return self::$validators[$specialValidationHandle]->validate($value, $container);
+            }
+
+            // Try to load a default validator
+            $validatorName = sprintf('\ActivityPhp\Type\Validator\%sValidator', $specialValidationHandle);
+
+            if (class_exists($validatorName) && TypeConfiguration::isStrict()) {
+                self::add($specialValidationHandle, $validatorName);
+
+                return self::$validators[$specialValidationHandle]->validate($value, $container);
+            }
+            // if it was nothing special works normally
+        }
+
+        /* $specialValidationHandle = $container->getType().'.'.$name;
+         if (array_key_exists($specialValidationHandle, self::$validators) && TypeConfiguration::isStrict()) {
+             return self::$validators[$specialValidationHandle]->validate($value, $container);
+         }*/
+
+        //  todo offer type is not an internal typ, it is only text stuff
+        // "object": {
+        //    "type": "http://www.types.example/ProductOffer",
+        //    "name": "50% Off!"
+        //  },
         // Perform validation
         if (array_key_exists($name, self::$validators) && TypeConfiguration::isStrict()) {
             return self::$validators[$name]->validate($value, $container);
@@ -83,4 +111,5 @@ abstract class Validator
 
         self::$validators[$name] = $validator;
     }
+
 }

@@ -3,7 +3,8 @@
 namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
-use ActivityPhp\Type\Core\Interfaces\ActivityExtendInterface;
+use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Core\Interfaces\IntransitiveActivityInterface;
 use ActivityPhp\Type\Util;
 
 trait OriginTrait
@@ -11,19 +12,15 @@ trait OriginTrait
     /**
      * Validate an origin value
      *
-     * @param mixed                                $value
-     * @param \ActivityPhp\AbstractObjectInterface $container
-     *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return bool
      */
     private function _validate(mixed $value, AbstractObjectInterface $container): bool
     {
         // Container is an Activity
         Util::subclassOfStrict(
             $container,
-            [ActivityExtendInterface::class],
+            [IntransitiveActivityInterface::class, ActivityInterface::class],
 
         );
 

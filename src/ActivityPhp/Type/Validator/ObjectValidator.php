@@ -48,6 +48,7 @@ final class ObjectValidator implements ValidatorInterface
             return Util::validateUrl($value)
                 || Util::validateOstatusTag($value);
         }
+        // todo if it is in offer context and the type is object allow type and name without instanciation of type
 
         if (is_array($value)) {
             $value = Util::arrayToType($value);

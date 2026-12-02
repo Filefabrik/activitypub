@@ -15,7 +15,8 @@ namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityOfferInterface;
-use ActivityPhp\Type\Core\Support\ActivityOfferTrait;
+use ActivityPhp\Type\Core\Link;
+use ActivityPhp\Type\Core\Support\ActivityTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Activity\Offer is an implementation of
@@ -28,7 +29,25 @@ use ActivityPhp\Type\Core\Support\ActivityOfferTrait;
  */
 final class Offer extends AbstractObjectType implements ActivityOfferInterface
 {
-    use ActivityOfferTrait;
+    use ActivityTrait;
+
+    /**
+     * Todo Documentation asInAsOuts
+     *
+     * @var array|string[]
+     */
+    protected array $asInAsOuts = ['object' => 'OfferObject'];
+
+    /**
+     * Describes the direct object of the activity.
+     * For instance, in the activity "John added a movie to his
+     * wishlist", the object of the activity is the movie added.
+     *
+     * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-object-term
+     *
+     * @var string |AbstractObjectType|Link |null
+     */
+    protected Link|string|null|AbstractObjectType $object = null;
 
     /**
      * @var string

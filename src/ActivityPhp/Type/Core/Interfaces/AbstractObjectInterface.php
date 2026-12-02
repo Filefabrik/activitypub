@@ -20,6 +20,8 @@ interface AbstractObjectInterface
 
     public function __call(string $name, ?array $arguments = null);
 
+    public function getAsInAsOuts(): array;
+
     /**
      * @return array<int,string> the property keys of the Type-Class
      */

@@ -29,6 +29,7 @@ use function array_key_exists;
  */
 abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInterface
 {
+
     /**
      * @var string todo validate type against Actor|Activity|Object|Link
      */
@@ -108,16 +109,29 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
         return array_values(
             array_unique(
                 array_merge(
-                    array_keys($this->_props),
+                    $this->removeAsIsKeys(),
                     array_keys(
                         array_diff_key(
                             get_object_vars($this),
-                            ['_props' => '1'],
+                            ['_props' => '1', 'asInAsOuts' => '1'],
                         ),
                     ),
                 ),
             ),
         );
+    }
+
+    private function removeAsIsKeys(): array
+    {
+        $keys = [];
+        foreach ($this->_props as $name => $prop) {
+            if (str_starts_with('_', $name)) {
+                continue;
+            }
+            $keys[] = $name;
+        }
+
+        return $keys;
     }
 
     /**
@@ -187,7 +201,12 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
 
         // _props
         foreach ($this->_props as $key => $value) {
-            $this->iterateProps($stack, $key, $value);
+            if (str_starts_with($key, '_')) {
+                $fK = substr($key, 1);
+                $this->iterateProps($stack, $fK, $value);
+            } else {
+                $this->iterateProps($stack, $key, $value);
+            }
         }
 
         return $stack;
@@ -334,7 +353,12 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
             $this->_props[$name] = $value;
             // All modes and property defined
         } elseif ($this->has($name)) {
-            $this->_props[$name] = $this->transform($value);
+            if (array_key_exists($name, $this->getAsInAsOuts())) {
+                // todo transform
+                $this->_props['_'.$name] = $value;
+            } else {
+                $this->_props[$name] = $this->transform($value);
+            }
             // Undefined property but we are in 'include' mode
         } elseif ('include' === Config::get('undefined_properties')) {
             $this->_props[$name] = $this->transform($value);
@@ -373,6 +397,17 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
 
         // Scalars
         return $value;
+    }
+
+    /**
+     * Special Case Offer which is masking
+     *
+     *
+     * @return mixed
+     */
+    public function getAsInAsOuts(): array
+    {
+        return property_exists($this, 'asInAsOuts') ? $this->asInAsOuts : [];
     }
 
     /**

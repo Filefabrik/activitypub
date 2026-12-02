@@ -30,7 +30,7 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-arrive
  *      // AbstractIntransitiveActivity
  */
-final class Arrive extends AbstractObjectType implements IntransitiveActivityInterface, ActivityInterface
+final class Arrive extends AbstractObjectType implements IntransitiveActivityInterface
 {
     use ActivityTrait;
 

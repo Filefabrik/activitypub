@@ -6,15 +6,18 @@ namespace ActivityPhpTest\Strurctural;
 
 use ActivityPhp\Type;
 use ActivityPhp\Type\Core\Collection;
-use ActivityPhp\Type\Core\IntransitiveActivity;
+use ActivityPhp\Type\Core\OrderedCollection;
+use ActivityPhp\Type\Extended\Activity\Accept;
+use ActivityPhp\Type\Extended\Activity\TentativeAccept;
 use ActivityPhp\Type\Extended\Activity\Travel;
+
 use ActivityPhpTest\Helpers\ExampleLoader;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Test that all w3c examples works
+ * Test that all w3c s works
  */
 #[CoversNothing]
 final class StructuralTest extends TestCase
@@ -22,13 +25,34 @@ final class StructuralTest extends TestCase
     public static function demoDataProvider(): array
     {
         return [
-            'example1'   => [ExampleLoader::load(1), Type\Core\ObjectType::class],
-            'example2'   => [ExampleLoader::load(2), Type\Core\Link::class],
-            'example3'   => [ExampleLoader::load(3), Type\Core\Activity::class],
-            'example4'   => [ExampleLoader::load(4), Travel::class],
-            'example5'   => [ExampleLoader::load(5), Collection::class],
-            'example149' => [ExampleLoader::load(149), Type\Extended\Object\Place::class],
-            'example150' => [ExampleLoader::load(150), Type\Extended\Object\Place::class],
+            [1, Type\Core\ObjectType::class],
+            [2, Type\Core\Link::class],
+            [3, Type\Core\Activity::class],
+            [4, Travel::class],
+            [5, Collection::class],
+            [6, OrderedCollection::class],
+            [7, Type\Core\CollectionPage::class],
+            [8, Type\Core\OrderedCollectionPage::class],
+            [9, Accept::class],
+            [10, Accept::class],
+            [11, TentativeAccept::class],
+            [12, Type\Extended\Activity\Add::class],
+            [13, Type\Extended\Activity\Add::class],
+            [14, Type\Extended\Activity\Arrive::class],
+            [15, Type\Extended\Activity\Create::class],
+            [16, Type\Extended\Activity\Delete::class],
+            [17, Type\Extended\Activity\Follow::class],
+            [18, Type\Extended\Activity\Ignore::class],
+            [19, Type\Extended\Activity\Join::class],
+            [20, Type\Extended\Activity\Leave::class],
+            [21, Type\Extended\Activity\Leave::class],
+            [22, Type\Extended\Activity\Like::class],
+            // todo special case offer with object
+            [23, Type\Extended\Activity\Offer::class],
+            // todo subtypes
+            //'49'  => [Loader::load(49), Origin],
+            [149, Type\Extended\Object\Place::class],
+            [150, Type\Extended\Object\Place::class],
 
         ];
     }
@@ -37,13 +61,16 @@ final class StructuralTest extends TestCase
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     #[DataProvider('demoDataProvider')]
-    public function testProgrammatically($json, $instance): void
+    public function testProgrammatically($example, $instance): void
     {
+        $json = ExampleLoader::load($example);
+
         $type = Type::fromJson($json);
 
         self::assertInstanceOf($instance, $type);
 
         $pureData = json_decode($json, true);
-        self::assertEquals($pureData, $type->toArray());
+        $values   = $type->toArray();
+        self::assertEquals($pureData, $values);
     }
 }

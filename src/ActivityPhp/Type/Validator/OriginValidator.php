@@ -31,6 +31,7 @@ final class OriginValidator implements ValidatorInterface
      */
     public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
+        // todo from add must be an activity interface and from arrive IntransitiveActivityInterface
         return $this->_validate($value, $container);
     }
 }
