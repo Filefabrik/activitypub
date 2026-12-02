@@ -96,7 +96,7 @@ trait ActorTrait
     protected string|array|null $endpoints = null;
 
     /**
-     * It's not part of the ActivityPub protocol but it's a quite common
+     * It's not part of the ActivityPub protocol, but it's a quite common
      * practice to handle an actor public key with a publicKey array:
      * [
      *     'id' => 'https://my-example.com/actor#main-key'

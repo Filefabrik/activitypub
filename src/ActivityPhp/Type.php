@@ -38,16 +38,24 @@ abstract class Type
      * Create an activitystream type from a JSON string
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @throws JsonException
      */
     public static function fromJson(string $json): AbstractObjectInterface|ActivityInterface
     {
-        $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        try {
+            $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            throw new ValueExceptionActivityPub(
+                sprintf(
+                    "An error occurred during the JSON decoding.\n '%s'",
+                    $json,
+                ),
+            );
+        }
 
         if (JSON_ERROR_NONE === json_last_error()) {
             return self::create($data);
         }
-
+        // todo check never occurs
         throw new ValueExceptionActivityPub(
             sprintf(
                 "An error occurred during the JSON decoding.\n '%s'",
@@ -61,6 +69,7 @@ abstract class Type
      *
      * To see which default types are defined and their attributes:
      *
+     * @note: Whenn using array as type then the attributes will be ignored
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#types
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#activity-types
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#actor-types
@@ -76,19 +85,37 @@ abstract class Type
         array $attributes = [],
     ): AbstractObjectInterface|ActivityInterface|ActorInterface {
         if (is_array($type)) {
-            // todo check value
-            if (array_key_exists('type', $type) && is_string($type['type']) && '' !== $type['type']) {
-                $attributes = $type;
-            } else {
-                throw new ValueExceptionActivityPub("Type parameter must have a 'type' key");
-            }
-            $useType = $type['type'];
-        } else {
-            $useType = $type;
+            return self::createFromArray($type);
         }
 
+        return self::creator($type, $attributes);
+    }
+
+    /**
+     * Concrete create from an array
+     *
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    public static function createFromArray(array $payload): AbstractObjectInterface|ActivityInterface|ActorInterface
+    {
+        // todo check value
+        if (array_key_exists('type', $payload) && is_string($payload['type']) && '' !== $payload['type']) {
+            $attributes = $payload;
+        } else {
+            throw new ValueExceptionActivityPub("Type parameter must have a 'type' key");
+        }
+        $useType = $payload['type'];
+
+        return self::creator($useType, $attributes);
+    }
+
+    /**
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    private static function creator(string $type, array $attributes = [])
+    {
         try {
-            $class = TypeResolver::getClass($useType);
+            $class = TypeResolver::getClass($type);
         } catch (ValueExceptionActivityPub $exception) {
             throw ValueExceptionActivityPub::jsonMessage($attributes, $exception);
         }
@@ -142,16 +169,6 @@ abstract class Type
     public static function createActor(string $name, array $attributes = []): ActorInterface
     {
         return self::create($name, $attributes);
-    }
-
-    /**
-     * Concrete crate an Actor
-     *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     */
-    public static function createActorFromArray(array $name = []): ActorInterface
-    {
-        return self::create($name);
     }
 
     /**

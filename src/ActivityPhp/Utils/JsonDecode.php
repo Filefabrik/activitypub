@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Utils;
 
+use JsonException;
+
 final class JsonDecode
 {
     /**
      * hardening tool
      *
-     * @throws \JsonException
+     * @throws JsonException
      */
     public static function toArray($json): array
     {

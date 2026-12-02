@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Extended\Object;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
-use ActivityPhp\Type\Extended\Object\Contracts\DocumentInterface;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Audio is an implementation of
@@ -24,7 +23,7 @@ use ActivityPhp\Type\Extended\Object\Contracts\DocumentInterface;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-audio
  */
-final class Audio extends AbstractObjectType implements DocumentInterface
+final class Audio extends AbstractObjectType
 {
     /**
      * @var string

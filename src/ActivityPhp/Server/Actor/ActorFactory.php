@@ -23,15 +23,14 @@ use GuzzleHttp\Exception\GuzzleException;
 use RuntimeException;
 
 /**
- * \ActivityPhp\Server\ActorFactory provides a factory for server-side
- * actor.
+ * \ActivityPhp\Server\ActorFactory provides a factory for server-side actor.
  */
 abstract class ActorFactory
 {
     protected static ?Server $server;
 
     /**
-     * Create an actor from its profile url
+     * Create an actor object from its profile url
      *
      * @throws Exception|GuzzleException|\Psr\Cache\InvalidArgumentException if actor does not exist
      */
@@ -90,7 +89,7 @@ abstract class ActorFactory
      */
     public static function createLocalActor(string $url): ActorInterface
     {
-        return Type::createActorFromArray([
+        return Type::createFromArray([
             'id'                => $url,
             'type'              => 'Person',
             'preferredUsername' => self::extractHandle($url),

@@ -150,8 +150,8 @@ abstract class TypeResolver
     /**
      * Get namespaced class for a given short type
      *
-     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub if a namespace was not found.
-     * @return string|\ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface                                 Related namespace
+     * @throws ValueExceptionActivityPub                                     if a namespace was not found.
+     * @return class-string<AbstractObjectInterface>|AbstractObjectInterface Related namespace
      */
     public static function getClass(string $type): AbstractObjectInterface|string
     {

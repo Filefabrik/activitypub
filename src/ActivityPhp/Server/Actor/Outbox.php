@@ -16,6 +16,8 @@ namespace ActivityPhp\Server\Actor;
 use ActivityPhp\Server\Activity\HandlerInterface;
 use ActivityPhp\Server\Helper;
 use ActivityPhp\Type;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Util;
 use Exception;
@@ -39,9 +41,8 @@ final class Outbox extends AbstractBox
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws Exception
      */
-    public function getPage(
-        string $url,
-    ): Type\Core\Interfaces\AbstractObjectInterface|Type\Core\Interfaces\ActivityInterface {
+    public function getPage(string $url): AbstractObjectInterface|ActivityInterface
+    {
         $this->server->logger()
                      ?->info(
                          $this->actor->webfinger()
@@ -102,7 +103,7 @@ final class Outbox extends AbstractBox
         ;
 
         // If it's not an activity, wrap into a Create activity
-        if (!Util::subclassOf($activity, Type\Core\Interfaces\ActivityInterface::class)) {
+        if (!Util::subclassOf($activity, ActivityInterface::class)) {
             $activity = $this->wrapObject($activity);
         }
 
@@ -182,10 +183,8 @@ final class Outbox extends AbstractBox
 
             return null;
         }
-
-        $this->orderedCollection = Type::create(
-            Helper::fetch($url),
-        );
+        $fetched                 = Helper::fetch($url);
+        $this->orderedCollection = Type::create($fetched);
 
         return $this->orderedCollection;
     }

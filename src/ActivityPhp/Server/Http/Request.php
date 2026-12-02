@@ -17,6 +17,7 @@ use ActivityPhp\Server\Cache\CacheHelper;
 use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
+use RuntimeException;
 
 /**
  * Request handler
@@ -77,7 +78,7 @@ final class Request
     ) {
         $headers = ['Accept' => self::HTTP_HEADER_ACCEPT];
 
-        if ($agent) {
+        if ('' !== $agent) {
             $headers['User-Agent'] = $agent;
         }
 
@@ -125,10 +126,7 @@ final class Request
                       ['url' => $url, 'message' => $e->getMessage()],
                   )
             ;
-            if (
-                -1 === $this->maxRetries
-                || $this->retryCounter < $this->maxRetries
-            ) {
+            if (-1 === $this->maxRetries || $this->retryCounter < $this->maxRetries) {
                 $this->retryCounter++;
                 Server::server()
                       ->logger()
@@ -142,7 +140,7 @@ final class Request
                 return $this->get($url);
             }
 
-            throw new \RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage());
         }
 
         CacheHelper::set($url, $content);

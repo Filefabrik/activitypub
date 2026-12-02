@@ -67,14 +67,10 @@ final class Actor
     /**
      * Check that a string is a valid handle
      *
-     *
      */
     private function isHandle(string $handle): bool
     {
-        return (bool)preg_match(
-            self::$pattern,
-            $handle,
-        );
+        return 1 === preg_match(self::$pattern, $handle);
     }
 
     /**
@@ -85,11 +81,7 @@ final class Actor
      */
     public function get(null|string $property = null): ActorInterface|string|array
     {
-        if (null === $property) {
-            return $this->actor;
-        }
-
-        return $this->actor->get($property);
+        return null === $property ? $this->actor : $this->actor->get($property);
     }
 
     /**
@@ -111,13 +103,9 @@ final class Actor
      */
     public function getPublicKeyPem(): false|string
     {
-        if (
-            !isset($this->actor->publicKey['publicKeyPem']) || !is_array(
-                $this->actor->publicKey,
-            )
-        ) {
+        if (!isset($this->actor->publicKey['publicKeyPem']) || !is_array($this->actor->publicKey)) {
             $this->server->logger()
-                         ->info(
+                         ?->info(
                              'Public key not found',
                              [$this->actor->toArray()],
                          )
@@ -126,6 +114,7 @@ final class Actor
             return false;
         }
 
+        // todo actor pem object via validator
         return $this->actor->publicKey['publicKeyPem'];
     }
 

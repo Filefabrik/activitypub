@@ -1,50 +1,50 @@
 name: Tests
 
 on:
-  push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
+    push:
+        branches: [ master ]
+    pull_request:
+        branches: [ master ]
 
 jobs:
-  integration:
-    name: PHP ${{ matrix.php-versions }}
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        php-versions: ['8.1', '8.2', '8.3', '8.4']
+    integration:
+        name: PHP ${{ matrix.php-versions }}
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                php-versions: [ '8.1', '8.2', '8.3', '8.4','8.5' ]
 
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+        steps:
+            -   name: Checkout
+                uses: actions/checkout@v4
 
-    - name: Setup PHP
-      uses: shivammathur/setup-php@v2
-      with:
-        php-version: "${{ matrix.php-versions }}"
-        coverage: xdebug
-        ini-values: "memory_limit=-1"
-        tools: phpunit, composer
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: "${{ matrix.php-versions }}"
+                    coverage: xdebug
+                    ini-values: "memory_limit=-1"
+                    tools: phpunit, composer
 
-    - name: Cache Composer packages
-      id: composer-cache
-      uses: actions/cache@v4
-      with:
-        path: vendor
-        key: ${{ runner.os }}-${{ matrix.php-versions }}-php-${{ hashFiles('**/composer.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-${{ matrix.php-versions }}-php-
+            -   name: Cache Composer packages
+                id: composer-cache
+                uses: actions/cache@v4
+                with:
+                    path: vendor
+                    key: ${{ runner.os }}-${{ matrix.php-versions }}-php-${{ hashFiles('**/composer.lock') }}
+                    restore-keys: |
+                        ${{ runner.os }}-${{ matrix.php-versions }}-php-
 
-    - name: Install dependencies
-      run: composer update --no-progress --ansi
+            -   name: Install dependencies
+                run: composer update --no-progress --ansi
 
-    - name: Run test suite
-      run: |
-        php -v
-        vendor/bin/phpunit -c phpunit.xml.dist
+            -   name: Run test suite
+                run: |
+                    php -v
+                    vendor/bin/phpunit -c phpunit.xml.dist
 
-    - name: Store coverage
-      uses: qltysh/qlty-action/coverage@v2
-      with:
-          token: ${{ secrets.QLTY_COVERAGE_TOKEN }}
-          files: build/logs/clover.xml
+            -   name: Store coverage
+                uses: qltysh/qlty-action/coverage@v2
+                with:
+                    token: ${{ secrets.QLTY_COVERAGE_TOKEN }}
+                    files: build/logs/clover.xml

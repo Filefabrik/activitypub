@@ -6,7 +6,9 @@ use ActivityPhp\Server;
 use ActivityPhp\Type;
 use ActivityPhpTest\Helpers\InternalTestCase;
 use ActivityPhpTest\Helpers\PemLoader;
+use Exception;
 use GuzzleHttp\Psr7\Request;
+use JsonException;
 use phpseclib3\Crypt\PublicKeyLoader;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
@@ -18,16 +20,15 @@ use Psr\Log\NullLogger;
  *                   to   localhost:8000 (local)
  */
 #[CoversClass(Server\Actor\Inbox::class)]
-class InboxPostTest extends InternalTestCase
+final class InboxPostTest extends InternalTestCase
 {
     /**
      * Check that a given request is correctly signed
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
-     * @throws \JsonException
+     * @throws JsonException
      * @throws \Psr\Cache\InvalidArgumentException
-     * @throws \Exception
-     * @throws \Exception
+     * @throws Exception
      */
     public function testValidSignature(): void
     {

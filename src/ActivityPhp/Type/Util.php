@@ -49,7 +49,7 @@ abstract class Util
      * Transform an array into an ActivityStreams type
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
-     * @return array|AbstractObjectInterface                           An ActivityStreams     * type or given array if type key is not defined.
+     * @return array|AbstractObjectInterface                     An ActivityStreams type or given array if type key is not defined.
      */
     public static function arrayToType(array $item): AbstractObjectInterface|array
     {
@@ -87,7 +87,7 @@ abstract class Util
             return Type::create($item['type'], $item);
         }
         // todo show array datas
-        throw new ValueExceptionActivityPub('Can not Crate Type from Array');
+        throw new ValueExceptionActivityPub('Can not Create Type from Array');
     }
 
     /**
@@ -295,11 +295,10 @@ abstract class Util
     /**
      * Validate a reference as Link
      *
-     * @param array|object $item
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public static function validateLink($item): bool
+    public static function validateLink(mixed $item): bool
     {
         if (is_array($item)) {
             $item = (object)$item;
@@ -503,9 +502,11 @@ abstract class Util
     /**
      * Checks that it's an object type
      *
-     * @param object $item
+     * @param object $item expect object
+     *
+     * @return bool
      */
-    public static function isObjectType($item): bool
+    public static function isObjectType(mixed $item): bool
     {
         return TypeResolver::isScope($item);
     }
@@ -514,8 +515,10 @@ abstract class Util
      * Checks that it's an actor type
      *
      * @param object $item
+     *
+     * @return bool
      */
-    public static function isActorType($item): bool
+    public static function isActorType(mixed $item): bool
     {
         return TypeResolver::isScope($item, 'actor');
     }
@@ -540,9 +543,9 @@ abstract class Util
     /**
      * Validate a BCP 47 language value
      *
-     * @param string $value
+     * @param mixed $value expect string string
      */
-    public static function validateBcp47($value): bool
+    public static function validateBcp47(mixed $value): bool
     {
         return is_string($value)
             && preg_match(
@@ -554,15 +557,11 @@ abstract class Util
     /**
      * Validate a plain text value
      *
-     * @param string $value
+     * @param mixed $value string
      */
-    public static function validatePlainText($value): bool
+    public static function validatePlainText(mixed $value): bool
     {
-        return is_string($value)
-            && preg_match(
-                '/^([^<]+)$/',
-                $value,
-            );
+        return is_string($value) && 1 === preg_match('/^([^<]+)$/', $value);
     }
 
     /**
@@ -570,9 +569,9 @@ abstract class Util
      *
      * @param string $value
      */
-    public static function validateMediaType($value): bool
+    public static function validateMediaType(mixed $value): bool
     {
-        return is_string($value) && preg_match(self::$mediaTypePattern, $value);
+        return is_string($value) && 1 === preg_match(self::$mediaTypePattern, $value);
     }
 
     /**
