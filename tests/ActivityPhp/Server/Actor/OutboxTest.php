@@ -70,8 +70,6 @@ final class OutboxTest extends InternalTestCase
     /**
      * Check that all response are valid
      *
-     * @param string $accept
-     * @param int    $code
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
@@ -83,7 +81,7 @@ final class OutboxTest extends InternalTestCase
         string $accept = 'application/activity+json',
         int $code = 201,
     ): void {
-        $server = new Server([
+        $server  = new Server([
             'instance' => [
                 'debug' => true,
             ],
