@@ -161,7 +161,7 @@ Types
 
 ### Type factory
 
-You can instanciate ActivityStreams types using their short name.
+You can instance ActivityStreams types using their short name.
 
 ```php
 use ActivityPhp\Type;
@@ -171,7 +171,7 @@ $note = Type::create('Note');
 
 ```
 
-Instanciating a type and setting properties is possible with the second parameter.
+Instantiating a type and setting properties is possible with the second parameter.
 
 ```php
 use ActivityPhp\Type;
