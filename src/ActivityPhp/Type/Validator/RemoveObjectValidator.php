@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
@@ -21,12 +23,11 @@ final class RemoveObjectValidator implements ValidatorInterface
         Util::subclassOfStrict(
             $container,
             [Type\Extended\Activity\Remove::class],
-
         );
         if (is_string($value)) {
             return Util::validateUrl($value);
         }
-       
+
         return new ObjectValidator()->validate($value, $container);
     }
 }
