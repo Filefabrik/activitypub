@@ -13,6 +13,10 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Core;
 
+use ActivityPhp\Type\AbstractObject;
+use ActivityPhp\Type\Core\Interfaces\LinkInterface;
+use ActivityPhp\Type\Core\Support\LinkTrait;
+
 /**
  * \ActivityPhp\Type\Core\Link is an implementation of one of the
  * Activity Streams Core Types.
@@ -24,8 +28,10 @@ namespace ActivityPhp\Type\Core;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#link
  */
-final class Link extends AbstractLink
+final class Link extends AbstractObject implements LinkInterface
 {
+    use LinkTrait;
+
     /**
      * @var string
      */

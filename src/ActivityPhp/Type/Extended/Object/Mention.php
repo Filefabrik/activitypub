@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Extended\Object;
 
-use ActivityPhp\Type\Core\AbstractLink;
+use ActivityPhp\Type\AbstractObject;
+use ActivityPhp\Type\Core\Interfaces\LinkInterface;
+use ActivityPhp\Type\Core\Support\LinkTrait;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Mention is an implementation of
@@ -23,8 +25,10 @@ use ActivityPhp\Type\Core\AbstractLink;
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-mention
  */
-final class Mention extends AbstractLink
+final class Mention extends AbstractObject implements LinkInterface
 {
+    use LinkTrait;
+
     /**
      * @var string
      */

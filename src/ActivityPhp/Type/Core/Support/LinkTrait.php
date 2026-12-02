@@ -1,19 +1,10 @@
-<?php
+<?php declare(strict_types=1);
 
-declare(strict_types=1);
+namespace ActivityPhp\Type\Core\Support;
 
-namespace ActivityPhp\Type\Core;
+use ActivityPhp\Type\Core\Link;
 
-use ActivityPhp\Type\AbstractObject;
-
-/**
- * @method string|null getId()
- * @method setId(string $id)
- * @property ?string     $id
- * @method   string|null getName()
- * @method setName(string $id)
- */
-abstract class AbstractLink extends AbstractObject
+trait LinkTrait
 {
     /**
      * @var string
