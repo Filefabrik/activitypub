@@ -4,7 +4,6 @@ namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\Type;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
-use ActivityPhp\Type\Extended\Activity\Offer;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -24,11 +23,10 @@ final class RemoveObjectValidator implements ValidatorInterface
             [Type\Extended\Activity\Remove::class],
 
         );
-
-        if (is_array($value) && array_key_exists('type', $value) && !Type\TypeResolver::exists($value['type'])) {
-            return Util::validateUrl($value['type']);
+        if (is_string($value)) {
+            return Util::validateUrl($value);
         }
-
+       
         return new ObjectValidator()->validate($value, $container);
     }
 }
