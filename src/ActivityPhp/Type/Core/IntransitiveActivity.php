@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Core;
 
 use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Core\Interfaces\IntransitiveActivityInterface;
 use ActivityPhp\Type\Core\Support\ActivityTrait;
 
 /**
@@ -27,7 +28,7 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
  * @see https://www.w3.org/TR/activitystreams-core/#intransitiveactivities
  *      // AbstractIntransitiveActivity
  */
-final class IntransitiveActivity extends AbstractObjectType implements ActivityInterface
+final class IntransitiveActivity extends AbstractObjectType implements IntransitiveActivityInterface, ActivityInterface
 {
     use ActivityTrait;
 

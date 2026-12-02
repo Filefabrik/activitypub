@@ -15,6 +15,7 @@ namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Core\Interfaces\IntransitiveActivityInterface;
 use ActivityPhp\Type\Core\Support\ActivityTrait;
 
 /**
@@ -27,9 +28,9 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
  * by context.
  *
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-travel
- *      // AbstractIntransitiveActivity
+ *      //  todo AbstractIntransitiveActivity
  */
-final class Travel extends AbstractObjectType implements ActivityInterface
+final class Travel extends AbstractObjectType implements IntransitiveActivityInterface, ActivityInterface
 {
     use ActivityTrait;
 

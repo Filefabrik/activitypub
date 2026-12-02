@@ -8,6 +8,7 @@ use ActivityPhp\Server\Actor;
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Core\Link;
+use ActivityPhp\Type\Extended\Object\Place;
 
 /**
  * \ActivityPhp\Type\Core\AbstractActivity implements only common
@@ -48,7 +49,7 @@ trait ActivityTrait
      *
      * @var string|AbstractObjectType|array<AbstractObjectType>|Link|array<Link>
      */
-    protected Link|string|array|null|AbstractObjectType $target = null;
+    protected Link|string|array|null|AbstractObjectType|Place $target = null;
 
     /**
      * Describes the result of the activity.

@@ -3,10 +3,8 @@
 namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\AbstractObject;
-use ActivityPhp\Type\Core\Collection;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
-use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
 
 trait ActorTrait
@@ -84,8 +82,8 @@ trait ActorTrait
             $item,
             [
                 ActorInterface::class,
-                Link::class,
-                Collection::class,
+                /*            LinkInterface::class,
+                            Collection::class,*/
             ],
         );
 

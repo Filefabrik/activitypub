@@ -1,0 +1,14 @@
+<?php declare(strict_types=1);
+
+namespace ActivityPhpTest\Helpers;
+
+final class ExampleLoader
+{
+    public static function load($nr): string
+    {
+        $path = dirname(__DIR__).'/assets/vocabulary/'.$nr.'.json';
+        if (file_exists($path)) {
+            return file_get_contents($path);
+        }
+    }
+}

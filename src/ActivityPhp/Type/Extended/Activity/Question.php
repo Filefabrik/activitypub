@@ -15,6 +15,7 @@ namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Core\Interfaces\IntransitiveActivityInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Core\Support\ActivityTrait;
 use DateTime;
@@ -34,7 +35,7 @@ use DateTime;
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-move
  *      // AbstractIntransitiveActivity
  */
-final class Question extends AbstractObjectType implements ActivityInterface
+final class Question extends AbstractObjectType implements IntransitiveActivityInterface, ActivityInterface
 {
     use ActivityTrait;
 

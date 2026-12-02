@@ -15,6 +15,7 @@ namespace ActivityPhp\Type\Extended\Activity;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
+use ActivityPhp\Type\Core\Interfaces\IntransitiveActivityInterface;
 use ActivityPhp\Type\Core\Support\ActivityTrait;
 
 /**
@@ -29,7 +30,7 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
  * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-arrive
  *      // AbstractIntransitiveActivity
  */
-final class Arrive extends AbstractObjectType implements ActivityInterface
+final class Arrive extends AbstractObjectType implements IntransitiveActivityInterface, ActivityInterface
 {
     use ActivityTrait;
 
