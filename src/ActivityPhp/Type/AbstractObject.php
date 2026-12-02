@@ -21,8 +21,7 @@ use JsonException;
 use function array_key_exists;
 
 /**
- * \ActivityPhp\Type\ObjectAbstract is an abstract class for all
- * Activity Streams Core Types.
+ * \ActivityPhp\Type\ObjectAbstract is an abstract class for all Activity Streams Core Types.
  * todo make _props as a separate class to prevent from overhead
  * todo this class should be the driver behind the deeper abstracted. The deeper classes only contains class vars they are used as structural
  *
@@ -30,6 +29,9 @@ use function array_key_exists;
  */
 abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInterface
 {
+    /**
+     * @var string todo validate type against Actor|Activity|Object|Link
+     */
     abstract protected string $type {
         get;
         /**
