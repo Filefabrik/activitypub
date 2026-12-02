@@ -18,7 +18,6 @@ final class AbstractObjectTest extends InternalTestCase
      * Test valid setters
      *
      * @throws Exception
-     * @throws Exception
      */
     public function testValidSetters(): void
     {
@@ -40,8 +39,6 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * Test valid getters
      *
-     * @throws Exception
-     * @throws Exception
      * @throws Exception
      */
     public function testValidGetters(): void
@@ -160,7 +157,6 @@ final class AbstractObjectTest extends InternalTestCase
         $expected   = [
             'type'               => 'MyCustomType',
             'customFreeProperty' => 'Free value',
-            'streams'            => [],
         ];
         $customType = Type::create('MyCustomType', $expected);
 
@@ -169,7 +165,7 @@ final class AbstractObjectTest extends InternalTestCase
             $customType->toArray(),
         );
 
-        self::assertSame($customType->getType(), 'MyCustomType');
+        self::assertSame('MyCustomType', $customType->getType());
     }
 
     /**
@@ -285,7 +281,6 @@ final class AbstractObjectTest extends InternalTestCase
     /**
      * Tests has() method returns false with $strict=false
      *
-     * @throws Exception
      * @throws Exception
      */
     public function testHasCheck(): void

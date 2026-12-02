@@ -182,14 +182,11 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
 
         // native properties
         foreach ($keys as $key) {
-            $this->iterateNativeProperties($stack, $key);
+            $this->iterateProps($stack, $key, $this->internalGet($key));
         }
 
         // _props
         foreach ($this->_props as $key => $value) {
-            if (null === $value) {
-                continue;
-            }
             $this->iterateProps($stack, $key, $value);
         }
 
@@ -199,51 +196,35 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
     /**
      * @param array<string,mixed> $stack
      */
-    private function iterateNativeProperties(array &$stack, string $key): void
+    private function iterateProps(array &$stack, string $key, mixed $value): void
     {
-        $value = $this->internalGet($key);
-
-        if ($value instanceof self) {
-            $stack[$key] = $value->toArray();
-        } elseif (is_array($value)) {
-            if (is_int(key($value))) {
-                $stack[$key] = array_map(
-                    static function ($value) {
-                        return $value instanceof self
-                            ? $value->toArray()
-                            : $value;
-                    },
-                    $value,
-                );
-            } else {
+        if (null !== $value) {
+            if ($value instanceof self) {
+                $stack[$key] = $value->toArray();
+            } elseif (!is_array($value)) {
+                $stack[$key] = $value;
+            } elseif (is_int(key($value))) {
+                $stack[$key] = self::arrayMapper($value);
+            } elseif (1 < count($value)) {
+                // todo make configurable that empty array keys will be get back
                 $stack[$key] = $value;
             }
-        } else {
-            $stack[$key] = $value;
         }
     }
 
     /**
-     * @param array<string,mixed> $stack
+     * @param $value
+     *
+     * @return array|array[]
      */
-    private function iterateProps(array &$stack, string $key, mixed $value): void
+    private static function arrayMapper($value): array
     {
-        if ($value instanceof self) {
-            $stack[$key] = $value->toArray();
-        } elseif (!is_array($value)) {
-            $stack[$key] = $value;
-        } elseif (is_int(key($value))) {
-            $stack[$key] = array_map(
-                static function ($value) {
-                    return $value instanceof self
-                        ? $value->toArray()
-                        : $value;
-                },
-                $value,
-            );
-        } else {
-            $stack[$key] = $value;
-        }
+        return array_map(
+            static function ($value) {
+                return $value instanceof self ? $value->toArray() : $value;
+            },
+            $value,
+        );
     }
 
     /**
