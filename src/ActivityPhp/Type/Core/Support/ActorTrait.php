@@ -14,6 +14,16 @@ use ActivityPhp\Type\Core\OrderedCollectionPage;
 trait ActorTrait
 {
     /**
+     * A short username which may be used to refer to the actor, with no
+     * uniqueness guarantees.
+     *
+     * @see https://www.w3.org/TR/activitypub/#preferredUsername
+     *
+     * @var string|null
+     */
+    protected null|string $preferredUsername = null;
+
+    /**
      * A reference to an ActivityStreams OrderedCollection comprised of
      * all the messages received by the actor.
      *
@@ -68,19 +78,9 @@ trait ActorTrait
      *
      * @see https://www.w3.org/TR/activitypub/#streams-property
      *
-     * @var array
+     * @var null|array
      */
-    protected array $streams = [];
-
-    /**
-     * A short username which may be used to refer to the actor, with no
-     * uniqueness guarantees.
-     *
-     * @see https://www.w3.org/TR/activitypub/#preferredUsername
-     *
-     * @var string|null
-     */
-    protected null|string $preferredUsername = null;
+    protected ?array $streams = null;
 
     /**
      * A JSON object which maps additional typically server/domain-wide
