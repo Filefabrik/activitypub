@@ -17,6 +17,7 @@ use ActivityPhp\Exceptions\ValueExceptionActivityPub;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
+use ActivityPhp\Type\Core\Interfaces\LinkInterface;
 use ActivityPhp\Type\Dialect;
 use ActivityPhp\Type\TypeResolver;
 use ActivityPhp\Type\Validator;
@@ -83,7 +84,7 @@ abstract class Type
     public static function create(
         string|array $type,
         array $attributes = [],
-    ): AbstractObjectInterface|ActivityInterface|ActorInterface {
+    ): AbstractObjectInterface|ActivityInterface|ActorInterface|LinkInterface {
         if (is_array($type)) {
             return self::createFromArray($type);
         }
@@ -96,8 +97,9 @@ abstract class Type
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    public static function createFromArray(array $payload): AbstractObjectInterface|ActivityInterface|ActorInterface
-    {
+    public static function createFromArray(
+        array $payload,
+    ): AbstractObjectInterface|ActivityInterface|ActorInterface|LinkInterface {
         // todo check value
         if (array_key_exists('type', $payload) && is_string($payload['type']) && '' !== $payload['type']) {
             $attributes = $payload;

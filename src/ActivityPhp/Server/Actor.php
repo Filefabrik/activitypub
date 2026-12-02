@@ -45,7 +45,7 @@ final class Actor
         $url = null;
 
         // Is a valid handle?
-        if ($this->isHandle($handle)) {
+        if (1 === preg_match(self::$pattern, $handle)) {
             // testing only
             $scheme    = $this->server->configBoolean('instance.debug') ? 'http' : 'https';
             $webfinger = WebFinger::get($handle, $scheme);
@@ -62,15 +62,6 @@ final class Actor
         }
 
         $this->createActor($url);
-    }
-
-    /**
-     * Check that a string is a valid handle
-     *
-     */
-    private function isHandle(string $handle): bool
-    {
-        return 1 === preg_match(self::$pattern, $handle);
     }
 
     /**
