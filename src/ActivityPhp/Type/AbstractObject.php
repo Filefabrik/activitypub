@@ -196,6 +196,9 @@ abstract class AbstractObject implements Type\Core\Interfaces\AbstractObjectInte
 
         // native properties
         foreach ($keys as $key) {
+            if ('asInAsOuts' === $key) {
+                continue;
+            }
             $this->iterateProps($stack, $key, $this->internalGet($key));
         }
 

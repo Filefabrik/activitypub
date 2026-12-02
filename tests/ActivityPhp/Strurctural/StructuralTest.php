@@ -49,6 +49,11 @@ final class StructuralTest extends TestCase
             [22, Type\Extended\Activity\Like::class],
             // todo special case offer with object
             [23, Type\Extended\Activity\Offer::class],
+            [24, Type\Extended\Activity\Invite::class],
+            [25, Type\Extended\Activity\Reject::class],
+            [26, Type\Extended\Activity\TentativeReject::class],
+            [27, Type\Extended\Activity\Remove::class],
+            [28, Type\Extended\Activity\Remove::class],
             // todo subtypes
             //'49'  => [Loader::load(49), Origin],
             [149, Type\Extended\Object\Place::class],

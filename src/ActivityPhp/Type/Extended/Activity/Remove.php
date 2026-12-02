@@ -32,6 +32,13 @@ final class Remove extends AbstractObjectType implements ActivityExtendInterface
     use ActivityExtendTrait;
 
     /**
+     * Todo Documentation asInAsOuts
+     *
+     * @var array|string[]
+     */
+    protected array $asInAsOuts = ['object' => 'RemoveObject', 'actor' => 'RemoveActor'];
+
+    /**
      * @var string
      */
     protected string $type = 'Remove';
