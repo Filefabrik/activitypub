@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 /*
  * This file is part of the ActivityPhp package.
  *
@@ -12,6 +13,7 @@
 namespace ActivityPhp\Server\Http;
 
 use Exception;
+use RuntimeException;
 
 /**
  * A simple WebFinger container of data.
@@ -19,19 +21,16 @@ use Exception;
 final class WebFinger
 {
     /**
-     * @var string
+     * @var null|string
      */
-    protected $subject;
+    protected ?string $subject = null;
 
     /**
      * @var string[]
      */
-    protected $aliases = [];
+    protected array $aliases = [];
 
-    /**
-     * @var array
-     */
-    protected $links = [];
+    protected array $links = [];
 
     /**
      * Construct WebFinger instance
@@ -50,17 +49,16 @@ final class WebFinger
     /**
      * Get ActivityPhp profile id URL
      *
-     * @return string
      */
-    public function getProfileId()
+    public function getProfileId(): ?string
     {
         foreach ($this->links as $link) {
-            if (isset($link['rel'], $link['type'], $link['href'])) {
-                if ('self' === $link['rel'] && 'application/activity+json' === $link['type']) {
-                    return $link['href'];
-                }
+            if (isset($link['rel'], $link['type'], $link['href']) && 'self' === $link['rel'] && 'application/activity+json' === $link['type']) {
+                return $link['href'];
             }
         }
+
+        return null;
     }
 
     /**
@@ -78,9 +76,8 @@ final class WebFinger
     /**
      * Get aliases
      *
-     * @return array
      */
-    public function getAliases()
+    public function getAliases(): array
     {
         return $this->aliases;
     }
@@ -91,11 +88,11 @@ final class WebFinger
      *
      * @throws Exception
      */
-    protected function setAliases(array $aliases)
+    protected function setAliases(array $aliases): void
     {
         foreach ($aliases as $alias) {
             if (!is_string($alias)) {
-                throw new Exception(
+                throw new RuntimeException(
                     'WebFinger aliases must be an array of strings',
                 );
             }
@@ -107,9 +104,8 @@ final class WebFinger
     /**
      * Get links
      *
-     * @return array
      */
-    public function getLinks()
+    public function getLinks(): array
     {
         return $this->links;
     }
@@ -121,17 +117,17 @@ final class WebFinger
      * @throws Exception
      * @throws Exception
      */
-    protected function setLinks(array $links)
+    protected function setLinks(array $links): void
     {
         foreach ($links as $link) {
             if (!is_array($link)) {
-                throw new Exception(
+                throw new RuntimeException(
                     'WebFinger links must be an array of objects',
                 );
             }
 
             if (!isset($link['rel'])) {
-                throw new Exception(
+                throw new RuntimeException(
                     "WebFinger links object must contain 'rel' property",
                 );
             }
@@ -154,7 +150,7 @@ final class WebFinger
      *
      * @return null|string Subject
      */
-    public function getSubject()
+    public function getSubject(): ?string
     {
         return $this->subject;
     }
@@ -166,15 +162,16 @@ final class WebFinger
      *
      * @throws Exception
      */
-    protected function setSubject($subject)
+    protected function setSubject(mixed $subject): void
     {
-        if (!is_string($subject)) {
-            throw new Exception(
-                'WebFinger subject must be a string',
-            );
-        }
+        if (is_string($subject)) {
+            $this->subject = $subject;
 
-        $this->subject = $subject;
+            return;
+        }
+        throw new RuntimeException(
+            'WebFinger subject must be a string',
+        );
     }
 
     /**

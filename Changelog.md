@@ -1,5 +1,7 @@
 # Changelog
 
+todo: for actor type validate the structure of publicKey
+
 todo: NodeInfo to grab from remote or if you use this framework as server you can respond nodeinfo
 
 todo: ontology matrix, make it configurable wich ontology is used by which distant server
@@ -12,6 +14,7 @@ Internal Type-Structure changed.
 
 * replace abstraction with trait and interfaces so the nested objects are not nested anymore
 * Testing ALL Examples from https://www.w3.org/TR/activitystreams-vocabulary/ to ensure that really everything works
+* 4 Properties now implemented(against dirty vars)
 
 ## v0.11.0 2026-11-27
 

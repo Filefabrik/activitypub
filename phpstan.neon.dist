@@ -8,8 +8,3 @@ parameters:
     paths:
         - src
         - tests
-services:
-    -
-        class: App\PHPStan\MyMethodsClassReflectionExtension
-                tags:
-                    - phpstan.broker.methodsClassReflectionExtension

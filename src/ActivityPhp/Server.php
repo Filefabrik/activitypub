@@ -13,11 +13,13 @@ declare(strict_types=1);
 
 namespace ActivityPhp;
 
+use ActivityPhp\Contracts\ServerActorInterface;
 use ActivityPhp\Server\Actor;
 use ActivityPhp\Server\Actor\Inbox;
 use ActivityPhp\Server\Actor\Outbox;
 use ActivityPhp\Server\Cache\CacheHelper;
 use ActivityPhp\Server\Configuration;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use Exception;
 use Psr\Log\LoggerInterface;
 
@@ -29,7 +31,7 @@ final class Server
     private static Server $singleton;
 
     /**
-     * @var array<Actor>
+     * @var array<ActorInterface>
      */
     private array $actors = [];
 
@@ -139,14 +141,14 @@ final class Server
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws \Psr\Cache\InvalidArgumentException
      */
-    public function actor(string $handle): Actor
+    public function actor(string $handle, bool $forceFresh = true): ServerActorInterface
     {
         $this->logger()
              ?->info($handle.':'.__METHOD__)
         ;
 
         if (!isset($this->actors[$handle])) {
-            $this->actors[$handle] = new Actor($handle, $this);
+            $this->actors[$handle] = new Actor($handle, $this, $forceFresh);
         }
 
         return $this->actors[$handle];

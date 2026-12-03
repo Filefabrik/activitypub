@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server;
 
+use ActivityPhp\Contracts\ServerActorInterface;
+use ActivityPhp\Exceptions\ActorExceptionActivityPub;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Actor\ActorFactory;
 use ActivityPhp\Server\Http\WebFingerFactory as WebFinger;
@@ -19,12 +21,11 @@ use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Util;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
-use RuntimeException;
 
 /**
  * A server-oriented actor object
  */
-final class Actor
+final class Actor implements ServerActorInterface
 {
     private static string $pattern = '/^@?(?P<user>[\w\.\-]+)@(?P<host>[\w\.\-]+)(?P<port>:[\d]+)?$/';
 
@@ -40,25 +41,28 @@ final class Actor
      * @throws \GuzzleHttp\Exception\GuzzleException
      * @throws Exception|\Psr\Cache\InvalidArgumentException
      */
-    public function __construct(string $handle, private(set) readonly Server $server)
-    {
+    public function __construct(
+        string $handle,
+        private(set) readonly Server $server,
+        private(set) readonly bool $forceFresh = true,
+    ) {
         $url = null;
 
         // Is a valid handle?
         if (1 === preg_match(self::$pattern, $handle)) {
             // testing only
-            $scheme    = $this->server->configBoolean('instance.debug') ? 'http' : 'https';
-            $webfinger = WebFinger::get($handle, $scheme);
+            $scheme = $this->server->configBoolean('instance.debug') ? 'http' : 'https';
+            // testing take webfinger data from cache
+            $webfinger = WebFinger::get($handle, $scheme, $this->forceFresh);
             $url       = $webfinger->getProfileId();
+            if (null === $url) {
+                throw new ActorExceptionActivityPub(
+                    'Missing ProfilId from Webfinger for handle: '.print_r($handle, true),
+                );
+            }
             // Is an id?
         } elseif (Util::validateUrl($handle)) {
             $url = $handle;
-        }
-
-        if (null === $url) {
-            throw new RuntimeException(
-                'Invalid Actor handle: '.print_r($handle, true),
-            );
         }
 
         $this->createActor($url);
@@ -122,17 +126,30 @@ final class Actor
         $scheme = $this->server->config('instance.debug')
             ? 'http' : 'https';
 
-        $port = null !== parse_url($this->actor->id, PHP_URL_PORT)
-            ? ':'.parse_url($this->actor->id, PHP_URL_PORT)
-            : '';
-
-        $handle = sprintf(
-            '%s@%s%s',
-            $this->actor->preferredUsername,
-            parse_url($this->actor->id, PHP_URL_HOST),
-            $port,
-        );
+        $handle = self::getHandle($this->actor);
 
         return WebFinger::get($handle, $scheme);
     }
+
+    /**
+     * Todo badly as static because of testing
+     *
+     * @param \ActivityPhp\Type\Core\Interfaces\ActorInterface $actor
+     *
+     * @return string
+     */
+    public static function getHandle(ActorInterface $actor): string
+    {
+        $port = null !== parse_url($actor->id, PHP_URL_PORT)
+            ? ':'.parse_url($actor->id, PHP_URL_PORT)
+            : '';
+
+        return sprintf(
+            '%s@%s%s',
+            $actor->preferredUsername,
+            parse_url($actor->id, PHP_URL_HOST),
+            $port,
+        );
+    }
+
 }

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server\Actor;
 
+use ActivityPhp\Contracts\ServerActorInterface;
 use ActivityPhp\Server;
-use ActivityPhp\Server\Actor;
 use ActivityPhp\Type;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use Exception;
@@ -41,7 +41,7 @@ abstract class AbstractBox
      *
      * @throws Exception
      */
-    public function __construct(protected Actor $actor, protected Server $server)
+    public function __construct(protected ServerActorInterface $actor, protected Server $server)
     {
         $server->logger()
                ?->info(

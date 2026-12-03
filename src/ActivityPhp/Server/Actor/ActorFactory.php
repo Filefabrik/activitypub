@@ -30,6 +30,7 @@ abstract class ActorFactory
     protected static ?Server $server;
 
     /**
+     * think that is bullshit, never testable because of requesting
      * Create an actor object from its profile url
      *
      * @throws Exception|GuzzleException|\Psr\Cache\InvalidArgumentException if actor does not exist
