@@ -19,7 +19,6 @@ use ActivityPhp\Server\Actor\Inbox;
 use ActivityPhp\Server\Actor\Outbox;
 use ActivityPhp\Server\Cache\CacheHelper;
 use ActivityPhp\Server\Configuration;
-use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use Exception;
 use Psr\Log\LoggerInterface;
 
@@ -31,7 +30,7 @@ final class Server
     private static Server $singleton;
 
     /**
-     * @var array<ActorInterface>
+     * @var array<string,ServerActorInterface>
      */
     private array $actors = [];
 
@@ -147,6 +146,7 @@ final class Server
              ?->info($handle.':'.__METHOD__)
         ;
 
+        // todo maybe re-create or remove the old handle
         if (!isset($this->actors[$handle])) {
             $this->actors[$handle] = new Actor($handle, $this, $forceFresh);
         }
