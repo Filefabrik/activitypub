@@ -12,7 +12,7 @@ trait SubjectTrait
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Relationship::class];
+    public static array $inContext = [Relationship::class];
 
     /**
      * Validate subject value

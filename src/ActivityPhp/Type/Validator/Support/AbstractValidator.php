@@ -18,6 +18,6 @@ abstract class AbstractValidator
      */
     public static function isSubclass(string $class, AbstractObjectInterface $container): void
     {
-        Util::subclassOfStrict($container, $class::$expectedClasses);
+        Util::subclassOfStrict($container, $class::$inContext);
     }
 }

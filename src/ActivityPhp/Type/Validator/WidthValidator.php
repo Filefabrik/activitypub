@@ -30,7 +30,7 @@ final class WidthValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface|LinkInterface>>
      */
-    public static array $expectedClasses = [LinkInterface::class, Image::class, Document::class];
+    public static array $inContext = [LinkInterface::class, Image::class, Document::class];
 
     /**
      * Validate height value

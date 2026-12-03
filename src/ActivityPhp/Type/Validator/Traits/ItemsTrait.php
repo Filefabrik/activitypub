@@ -15,7 +15,7 @@ trait ItemsTrait
     use ObjectCollectionTrait;
     use CollectionItemsTrait;
 
-    public static array $expectedClasses = [CollectionInterface::class, OrderedCollectionInterface::class];
+    public static array $inContext = [CollectionInterface::class, OrderedCollectionInterface::class];
 
     /**
      * Validate items value

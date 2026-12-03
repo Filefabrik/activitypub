@@ -29,7 +29,7 @@ final class EndpointsValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [ActorInterface::class];
+    public static array $inContext = [ActorInterface::class];
 
     /**
      * @var array|string[]

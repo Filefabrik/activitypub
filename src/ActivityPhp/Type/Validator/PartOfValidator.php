@@ -29,7 +29,7 @@ final class PartOfValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [CollectionPage::class, OrderedCollectionPage::class];
+    public static array $inContext = [CollectionPage::class, OrderedCollectionPage::class];
 
     /**
      * Validate a partOf value

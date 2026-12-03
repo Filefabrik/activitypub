@@ -28,7 +28,7 @@ final class LatitudeValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Place::class];
+    public static array $inContext = [Place::class];
 
     /**
      * Validate a latitude attribute value

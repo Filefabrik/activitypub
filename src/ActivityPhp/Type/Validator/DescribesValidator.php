@@ -27,7 +27,7 @@ final class DescribesValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Profile::class];
+    public static array $inContext = [Profile::class];
 
     /**
      * Validate an DESCRIBES attribute value

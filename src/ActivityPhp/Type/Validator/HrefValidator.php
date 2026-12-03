@@ -30,7 +30,7 @@ final class HrefValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [LinkInterface::class, AbstractObjectTypeInterface::class, Mention::class];
+    public static array $inContext = [LinkInterface::class, AbstractObjectTypeInterface::class, Mention::class];
 
     /**
      * Validate href value

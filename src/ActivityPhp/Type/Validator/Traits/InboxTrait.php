@@ -16,7 +16,7 @@ trait InboxTrait
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [ActorInterface::class];
+    public static array $inContext = [ActorInterface::class];
 
     /**
      * Validate a inbox attribute value

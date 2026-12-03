@@ -29,7 +29,7 @@ final class OneOfValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Question::class];
+    public static array $inContext = [Question::class];
 
     /**
      * @throws \ActivityPhp\Exceptions\ArchitectureException

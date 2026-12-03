@@ -29,7 +29,7 @@ final class PreviewValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [AbstractObjectType::class, Link::class];
+    public static array $inContext = [AbstractObjectType::class, Link::class];
 
     /**
      * Validate a preview value

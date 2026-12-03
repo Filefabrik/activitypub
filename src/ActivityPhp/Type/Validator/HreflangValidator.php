@@ -28,7 +28,7 @@ final class HreflangValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Link::class];
+    public static array $inContext = [Link::class];
 
     /**
      * Validate href value

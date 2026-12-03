@@ -14,7 +14,7 @@ trait HeightTrait
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Link::class, Image::class, Document::class];
+    public static array $inContext = [Link::class, Image::class, Document::class];
 
     /**
      * Validate height value

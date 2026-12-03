@@ -40,10 +40,6 @@ final class ContextValidator implements ValidatorInterface
         }
 
         // Link or Object
-        if (is_object($value)) {
-            return Util::validateLink($value) || Util::validateObject($value);
-        }
-
-        return false;
+        return is_object($value) && (Util::validateLink($value) || Util::validateObject($value));
     }
 }

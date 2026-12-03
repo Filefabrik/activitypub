@@ -28,7 +28,7 @@ final class DurationValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [AbstractObjectType::class];
+    public static array $inContext = [AbstractObjectType::class];
 
     /**
      * Validate an DURATION attribute value

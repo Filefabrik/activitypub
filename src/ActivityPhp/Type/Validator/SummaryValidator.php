@@ -29,7 +29,7 @@ final class SummaryValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [AbstractObjectTypeInterface::class, Mention::class];
+    public static array $inContext = [AbstractObjectTypeInterface::class, Mention::class];
 
     /**
      * Validate a summary attribute value

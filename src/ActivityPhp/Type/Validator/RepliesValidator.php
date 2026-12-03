@@ -28,7 +28,7 @@ final class RepliesValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [AbstractObjectType::class];
+    public static array $inContext = [AbstractObjectType::class];
 
     /**
      * Validate replies value

@@ -28,7 +28,7 @@ final class ClosedValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Question::class];
+    public static array $inContext = [Question::class];
 
     /**
      * Validate an CLOSED attribute value

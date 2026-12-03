@@ -28,7 +28,7 @@ final class DeletedValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Tombstone::class];
+    public static array $inContext = [Tombstone::class];
 
     /**
      * Validate a DELETED attribute value

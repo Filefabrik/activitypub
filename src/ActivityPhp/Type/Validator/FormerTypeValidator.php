@@ -29,7 +29,7 @@ final class FormerTypeValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Tombstone::class];
+    public static array $inContext = [Tombstone::class];
 
     /**
      * Validate a formerType attribute value
