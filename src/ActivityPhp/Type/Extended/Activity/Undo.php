@@ -35,6 +35,7 @@ final class Undo extends AbstractObjectType implements ActivityExtendInterface
 {
     use ActivityExtendTrait;
 
+// todo check validation as in example-29
     /**
      * @var string
      */

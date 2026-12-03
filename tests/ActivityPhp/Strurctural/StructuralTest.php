@@ -54,6 +54,13 @@ final class StructuralTest extends TestCase
             [26, Type\Extended\Activity\TentativeReject::class],
             [27, Type\Extended\Activity\Remove::class],
             [28, Type\Extended\Activity\Remove::class],
+            [29, Type\Extended\Activity\Undo::class],
+            [30, Type\Extended\Activity\Update::class],
+            [31, Type\Extended\Activity\View::class],
+           
+            [32, Type\Extended\Activity\Listen::class],
+            [33, Type\Extended\Activity\Read::class],
+            [34, Type\Extended\Activity\Move::class],
             // todo subtypes
             //'49'  => [Loader::load(49), Origin],
             [149, Type\Extended\Object\Place::class],
