@@ -15,7 +15,7 @@ namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
-use ActivityPhp\Type\Core\Link;
+use ActivityPhp\Type\Core\Interfaces\LinkInterface;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
@@ -44,7 +44,7 @@ final class UrlValidator implements ValidatorInterface
 
         // Must be a valid URL
         if (is_array($value) && is_int(key($value))) {
-            return array_all($value, fn ($item): bool => $this->validateUrlOrLink($item));
+            return array_all($value, fn (string|array $item): bool => $this->validateUrlOrLink($item));
         }
 
         return $this->validateUrlOrLink($value);
@@ -55,10 +55,8 @@ final class UrlValidator implements ValidatorInterface
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private function validateUrlOrLink(string|Link|array $value): bool
+    private function validateUrlOrLink(string|array|LinkInterface $value): bool
     {
-        return Util::validateUrl($value)
-            || Util::validateLink($value)
-            || Util::validateMagnet($value);
+        return Util::validateUrl($value) || Util::validateLink($value) || Util::validateMagnet($value);
     }
 }

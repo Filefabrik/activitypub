@@ -112,7 +112,7 @@ abstract class Util
      */
     public static function validateRel(mixed $value): bool
     {
-        return is_string($value) && preg_match("/^[^\s\r\n\,]+\z/i", $value);
+        return is_string($value) && 1 === preg_match("/^[^\s\r\n\,]+\z/i", $value);
     }
 
     /**
@@ -150,13 +150,14 @@ abstract class Util
      * Validate an URL
      *
      */
-    public static function validateUrl($value): bool
+    public static function validateUrl(mixed $value): bool
     {
         return is_string($value)
             && false !== filter_var($value, FILTER_VALIDATE_URL)
             && in_array(
                 parse_url($value, PHP_URL_SCHEME),
                 ['http', 'https', 'magnet', 'wss'],
+                true,
             );
     }
 
@@ -254,16 +255,15 @@ abstract class Util
     /**
      * Decode a JSON string
      *
-     * @throws ValueExceptionActivityPub if JSON decoding process has failed
-     * @throws JsonException
+     * @throws ValueExceptionActivityPub if JSON decoding process has failed*@throws \JsonException
      */
     public static function decodeJson(string $value): array
     {
-        $json = JsonDecode::toArray($value);
-
-        if (JSON_ERROR_NONE !== json_last_error()) {
+        try {
+            $json = JsonDecode::toArray($value);
+        } catch (JsonException $e) {
             throw new ValueExceptionActivityPub(
-                'JSON decoding failed for string: '.$value,
+                sprintf('JSON decoding failed for string: %s %s', $value, $e->getMessage()),
             );
         }
 
@@ -316,8 +316,7 @@ abstract class Util
         // Validate Object type
         self::hasProperties($item, ['href'], true);
 
-        return self::validateUrl($item->href)
-            || self::validateMagnet($item->href);
+        return self::validateUrl($item->href) || self::validateMagnet($item->href);
     }
 
     /**
@@ -327,14 +326,11 @@ abstract class Util
      *
      * @todo Make a better validation as xs is not the only parameter
      */
-    public static function validateMagnet($value): bool
+    public static function validateMagnet(mixed $value): bool
     {
         return is_string($value)
             && strlen($value) < 262144
-            && preg_match(
-                '#^magnet:\?xs=(https?)://.*$#iu',
-                urldecode($value),
-            );
+            && 1 === preg_match('#^magnet:\?xs=(https?)://.*$#iu', urldecode($value));
     }
 
     /**

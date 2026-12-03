@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
-use ActivityPhp\Type\Core\Link;
+use ActivityPhp\Type\Core\Interfaces\LinkInterface;
 use ActivityPhp\Type\Extended\Object\Document;
 use ActivityPhp\Type\Extended\Object\Image;
 use ActivityPhp\Type\Util;
@@ -28,9 +28,9 @@ use ActivityPhp\Type\ValidatorInterface;
 final class WidthValidator implements ValidatorInterface
 {
     /**
-     * @var array<int,class-string<AbstractObjectInterface>>
+     * @var array<int,class-string<AbstractObjectInterface|LinkInterface>>
      */
-    public static array $expectedClasses = [Link::class, Image::class, Document::class];
+    public static array $expectedClasses = [LinkInterface::class, Image::class, Document::class];
 
     /**
      * Validate height value
