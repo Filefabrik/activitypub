@@ -2,6 +2,7 @@
 
 namespace ActivityPhp\Contracts;
 
+use ActivityPhp\Server\Http\WebFinger;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 
 /**
@@ -10,7 +11,11 @@ use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 interface ServerActorInterface
 {
     // bridged from Type Actor
+    public static function getHandle(ActorInterface $actor): string;
+
     public function getPublicKeyPem(): null|false|string;
+
+    public function webfinger(): WebFinger;
 
     /**
      * @param string|null $property

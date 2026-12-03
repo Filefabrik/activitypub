@@ -67,11 +67,11 @@ final class FilefabrikPPHCSocialTest extends TestCase
         ]);
 
         $actor = $server->actor($handle);
-        $id    = $actor->get('id');
+        $id    = $actor->getActorProperty('id');
 
         // calls
         $webfinger = $actor->webfinger();
-        $id        = $actor->get('id');
+        $id        = $actor->getActorProperty('id');
         self::assertSame('https://phpc.social/users/filefabrik', $id);
     }
 }

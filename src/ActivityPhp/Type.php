@@ -18,6 +18,7 @@ use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\ActivityInterface;
 use ActivityPhp\Type\Core\Interfaces\ActorInterface;
 use ActivityPhp\Type\Core\Interfaces\LinkInterface;
+use ActivityPhp\Type\Core\Interfaces\OrderedCollectionInterface;
 use ActivityPhp\Type\Dialect;
 use ActivityPhp\Type\TypeResolver;
 use ActivityPhp\Type\Validator;
@@ -99,7 +100,7 @@ abstract class Type
      */
     public static function createFromArray(
         array $payload,
-    ): AbstractObjectInterface|ActivityInterface|ActorInterface|LinkInterface {
+    ): AbstractObjectInterface|ActivityInterface|ActorInterface|LinkInterface|OrderedCollectionInterface {
         // todo check value
         if (array_key_exists('type', $payload) && is_string($payload['type']) && '' !== $payload['type']) {
             $attributes = $payload;
@@ -112,10 +113,14 @@ abstract class Type
     }
 
     /**
+     * @param array<string|array>|array{} $attributes
+     *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
-    private static function creator(string $type, array $attributes = [])
-    {
+    private static function creator(
+        string $type,
+        array $attributes = [],
+    ): AbstractObjectInterface|ActivityInterface|ActorInterface|LinkInterface|OrderedCollectionInterface {
         try {
             $class = TypeResolver::getClass($type);
         } catch (ValueExceptionActivityPub $exception) {
@@ -154,13 +159,27 @@ abstract class Type
     }
 
     /**
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    public static function createOrderedCollection(array $payload): OrderedCollectionInterface
+    {
+        $typeObject = self::createFromArray($payload);
+
+        return $typeObject instanceof OrderedCollectionInterface ? $typeObject :
+            throw new ValueExceptionActivityPub('Ordered collection must have an OrderedCollectionInterface');
+    }
+
+    /**
      * Concrete Create an Activity
      *
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     public static function createActivity(string $name, array $attributes = []): ActivityInterface
     {
-        return self::create($name, $attributes);
+        $typeObject = self::create($name, $attributes);
+
+        return $typeObject instanceof ActivityInterface ? $typeObject :
+            throw new ValueExceptionActivityPub('Activity must have an ActivityInterface ');
     }
 
     /**
@@ -170,7 +189,10 @@ abstract class Type
      */
     public static function createActor(string $name, array $attributes = []): ActorInterface
     {
-        return self::create($name, $attributes);
+        $typeObject = self::create($name, $attributes);
+
+        return $typeObject instanceof ActorInterface ? $typeObject :
+            throw new ValueExceptionActivityPub('Actor must have an ActorInterface');
     }
 
     /**

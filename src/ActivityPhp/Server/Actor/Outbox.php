@@ -170,21 +170,21 @@ final class Outbox extends AbstractBox
              )
         ;
 
-        $url = $this->actor->get('outbox');
+        $url = (string)$this->actor->getActorProperty('outbox');
 
         if ('' === $url) {
-            $this->server->logger()
-                         ->warning(
-                             $this->actor->webfinger()
-                                         ->getHandle()
-                             .': Outbox is not defined',
-                         )
+            $this->serverLogger()
+                 ?->warning(
+                     $this->actor->webfinger()
+                                 ->getHandle()
+                     .': Outbox is not defined',
+                 )
             ;
 
             return null;
         }
         $fetched                 = Helper::fetch($url);
-        $this->orderedCollection = Type::create($fetched);
+        $this->orderedCollection = Type::createOrderedCollection($fetched);
 
         return $this->orderedCollection;
     }
