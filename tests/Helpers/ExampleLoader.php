@@ -2,6 +2,8 @@
 
 namespace ActivityPhpTest\Helpers;
 
+use UnexpectedValueException;
+
 final class ExampleLoader
 {
     public static function load($nr): string
@@ -10,5 +12,6 @@ final class ExampleLoader
         if (file_exists($path)) {
             return file_get_contents($path);
         }
+        throw new UnexpectedValueException('missing test vocabulary '.$path);
     }
 }
