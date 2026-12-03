@@ -78,7 +78,7 @@ final class Outbox extends AbstractBox
             );
 
             // Cast as an ActivityStreams type
-            $activity = Type::create($payload);
+            $abstractObjectType = Type::create($payload);
         } catch (Exception $exception) {
             $this->getServer()
                  ->logger()
@@ -98,36 +98,36 @@ final class Outbox extends AbstractBox
              ->logger()
              ?->debug(
                  $this->actor->get('preferredUsername').':'.__METHOD__.'(starting)',
-                 $activity->toArray(),
+                 $abstractObjectType->toArray(),
              )
         ;
 
         // If it's not an activity, wrap into a Create activity
-        if (!Util::subclassOf($activity, ActivityInterface::class)) {
-            $activity = $this->wrapObject($activity);
+        if (!Util::subclassOf($abstractObjectType, ActivityInterface::class)) {
+            $abstractObjectType = $this->wrapObject($abstractObjectType);
         }
 
         // Clients submitting the following activities to an outbox MUST
         // provide the object property in the activity:
         //  Create, Update, Delete, Follow,
         //  Add, Remove, Like, Block, Undo
-        if (!isset($activity->object)) {
+        if (!isset($abstractObjectType->object)) {
             throw new RuntimeException(
                 "A posted activity must have an 'object' property",
             );
         }
 
         // Prepare an activity handler
-        $handler = sprintf('\ActivityPhp\Server\Activity\%sHandler', $activity->getType());
+        $handler = sprintf('\ActivityPhp\Server\Activity\%sHandler', $abstractObjectType->getType());
 
         if (!class_exists($handler)) {
             throw new RuntimeException(
-                sprintf("No handler has been defined for this activity '%s'", $activity->getType()),
+                sprintf("No handler has been defined for this activity '%s'", $abstractObjectType->getType()),
             );
         }
 
         // Handle activity
-        $handler = new $handler($activity);
+        $handler = new $handler($abstractObjectType);
 
         if (!($handler instanceof HandlerInterface)) {
             throw new RuntimeException(
@@ -139,7 +139,7 @@ final class Outbox extends AbstractBox
         $this->serverLogger()
              ?->debug(
                  $this->actor->get('preferredUsername').':'.__METHOD__.'(posted)',
-                 $activity->toArray(),
+                 $abstractObjectType->toArray(),
              )
         ;
 

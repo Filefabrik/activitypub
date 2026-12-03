@@ -72,11 +72,19 @@ final class Actor implements ServerActorInterface
      * Get ActivityStream Actor
      *
      * @throws Exception
-     *
+     * @return ActorInterface|mixed
      */
-    public function get(null|string $property = null): ActorInterface|string|array
+    public function get(null|string $property = null): mixed
     {
-        return null === $property ? $this->actor : $this->actor->get($property);
+        return null === $property ? $this->getActor() :
+            $this->getActor()
+                 ->get($property)
+        ;
+    }
+
+    public function getActor(): ActorInterface
+    {
+        return $this->actor;
     }
 
     /**
@@ -90,6 +98,11 @@ final class Actor implements ServerActorInterface
     {
         ActorFactory::setServer($this->server);
         $this->actor = ActorFactory::create($url);
+    }
+
+    public function getActorProperty(string $property): mixed
+    {
+        return $this->actor->get($property);
     }
 
     /**

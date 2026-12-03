@@ -14,6 +14,9 @@ namespace ActivityPhp\Type\Core\Interfaces;
  *
  * @see https://www.w3.org/TR/activitystreams-core/#activities
  * @see https://www.w3.org/TR/activitystreams-core/#intransitiveactivities
+ * @property string|AbstractObjectTypeInterface|LinkInterface|array<AbstractObjectTypeInterface>|array<LinkInterface>|null $to
+ * @method   string|AbstractObjectTypeInterface|LinkInterface|array<AbstractObjectTypeInterface>|array<LinkInterface>|null getTo()
+ * @method setTo(string|AbstractObjectTypeInterface|LinkInterface|array<AbstractObjectTypeInterface>|array<LinkInterface>|null $to)
  */
 interface ActivityInterface extends AbstractObjectInterface
 {

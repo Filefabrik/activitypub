@@ -287,7 +287,7 @@ abstract class AbstractObjectType extends AbstractObject implements AbstractObje
      *
      * @see https://www.w3.org/TR/activitystreams-vocabulary/#dfn-to
      *
-     * @var string|AbstractObjectType|Link|array<AbstractObjectType>|array<Link>|null
+     * @var string|AbstractObjectTypeInterface|\ActivityPhp\Type\Core\Interfaces\LinkInterface|array<AbstractObjectTypeInterface>|array<\ActivityPhp\Type\Core\Interfaces\LinkInterface>|null
      */
     protected Link|string|array|null|AbstractObjectType $to = null;
 

@@ -28,7 +28,7 @@ use ActivityPhp\Type\Core\Support\ActivityTrait;
  * @see https://www.w3.org/TR/activitystreams-core/#intransitiveactivities
  *      // AbstractIntransitiveActivity
  */
-final class IntransitiveActivity extends AbstractObjectType implements IntransitiveActivityInterface, ActivityInterface
+final class IntransitiveActivity extends AbstractObjectType implements IntransitiveActivityInterface
 {
     use ActivityTrait;
 

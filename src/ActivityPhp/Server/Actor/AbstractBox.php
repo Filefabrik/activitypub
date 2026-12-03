@@ -17,6 +17,7 @@ use ActivityPhp\Contracts\ServerActorInterface;
 use ActivityPhp\Server;
 use ActivityPhp\Type;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectTypeInterface;
 use Exception;
 use Psr\Log\LoggerInterface;
 
@@ -57,8 +58,9 @@ abstract class AbstractBox
      *
      * @throws Exception
      */
-    protected function wrapObject(AbstractObjectInterface $object): AbstractObjectInterface
-    {
+    protected function wrapObject(
+        AbstractObjectTypeInterface|Type\Core\Interfaces\ActorInterface|Type\Core\Interfaces\LinkInterface|AbstractObjectInterface $object,
+    ): AbstractObjectInterface {
         /** @var \ActivityPhp\Type\Core\Interfaces\ActivityCreateInterface $activity */
 
         $activity = Type::createActivity('Create', [
@@ -123,7 +125,7 @@ abstract class AbstractBox
             .$this->config('instance.host')
             .preg_replace(
                 ['/<handle>/'],
-                [$this->actor->get()->preferredUsername],
+                [$this->actor->get('preferredUsername')],
                 $this->config('instance.actorPath'),
             );
     }
