@@ -28,4 +28,5 @@ interface ServerActorInterface
     public function getActor(): ActorInterface;
 
     public function getActorProperty(string $property): mixed;
+
 }

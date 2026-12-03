@@ -14,7 +14,9 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
-use ActivityPhp\Type\Validator\Traits\CollectionActorsTrait;
+use ActivityPhp\Type\Core\Interfaces\ActorInterface;
+use ActivityPhp\Type\Util;
+
 use ActivityPhp\Type\Validator\Traits\ListOrObjectTrait;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -25,7 +27,6 @@ use ActivityPhp\Type\ValidatorInterface;
 final class AttributedToValidator implements ValidatorInterface
 {
     use ListOrObjectTrait;
-    use CollectionActorsTrait;
 
     /**
      * Validate an attributedTo value
@@ -35,10 +36,48 @@ final class AttributedToValidator implements ValidatorInterface
      */
     public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
+        // todo attributedTo: "The attributed entities might not be Actors. For instance, an object might be attributed to the completion of another activity."
+        //{
+        //  "@context": "https://www.w3.org/ns/activitystreams",
+        //  "type": "Image",
+        //  "name": "My cat taking a nap",
+        //  "url": "http://example.org/cat.jpeg",
+        //  "attributedTo": [
+        //    {
+        //      "type": "Person",
+        //      "name": "Sally"
+        //    }
+        //  ]
+        //}
+        $closure = static function ($item): bool {
+            if (is_string($item)) {
+                return Util::validateUrl($item);
+            }
+
+            if (is_array($item)) {
+                $item = Util::arrayToType($item);
+            }
+
+            if (!is_object($item)) {
+                return false;
+            }
+            // @false id must be filled
+            // todo id must not be filled because this class validates only ag
+            if ($item instanceof ActorInterface) {
+                return true;
+            }
+
+            if (Util::validateObject($item)) {
+                return true;
+            }
+
+            return Util::validateLink($item);
+        };
+
         return $this->validateListOrObject(
             $value,
             $container,
-            $this->getCollectionActorsValidator(),
+            $closure,
         );
     }
 }

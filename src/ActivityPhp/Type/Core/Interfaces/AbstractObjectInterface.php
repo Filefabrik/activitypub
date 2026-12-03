@@ -22,6 +22,8 @@ interface AbstractObjectInterface
 
     public function getAsInAsOuts(): array;
 
+    public function toArray(): array;
+
     /**
      * @return array<int,string> the property keys of the Type-Class
      */

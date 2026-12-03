@@ -14,20 +14,27 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectTypeInterface;
+use ActivityPhp\Type\Core\Interfaces\LinkInterface;
 use ActivityPhp\Type\Util;
+use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
  * \ActivityPhp\Type\Validator\IdValidator is a dedicated
  * validator for id attribute.
  */
-final class IdValidator implements ValidatorInterface
+final class IdValidator extends AbstractValidator implements ValidatorInterface
 {
     /**
      * Validate an ID attribute value
+     *
+     * @throws \ActivityPhp\Exceptions\ArchitectureException
      */
     public function validate(mixed $value, AbstractObjectInterface $container): bool
     {
-        return Util::validateUrl($value) || Util::validateOstatusTag($value);
+        Util::subclassOfStrict($container, [AbstractObjectTypeInterface::class, LinkInterface::class]);
+
+        return Util::validateUrl($value) || Util::validateOStatusTag($value);
     }
 }

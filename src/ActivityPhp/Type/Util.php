@@ -94,11 +94,11 @@ abstract class Util
      * Validate an OStatus tag string
      *
      */
-    public static function validateOstatusTag(mixed $value): bool
+    public static function validateOStatusTag(mixed $value): bool
     {
         return is_string($value)
             && strlen($value) < 262144
-            && preg_match(
+            && 1 === preg_match(
                 '#^tag:([\w\-\.]+),([\d]{4}-[\d]{2}-[\d]{2}):([\w])+Id=([\d]+):objectType=([\w]+)#iu',
                 $value,
             );

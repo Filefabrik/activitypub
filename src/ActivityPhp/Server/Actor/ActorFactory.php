@@ -41,12 +41,13 @@ abstract class ActorFactory
         if (self::isLocalRequest($url)) {
             return self::createLocalActor($url);
         }
-        $content = JsonDecode::toArray(
-            Server\Helper::getPreparedRequest()
-                         ->get($url),
-        );
 
-        if (!count($content) || !isset($content['type'])) {
+        $jsonData = Server\Helper::getPreparedRequest()
+                                 ->get($url)
+        ;
+        $content  = JsonDecode::toArray($jsonData);
+
+        if (0 === count($content) || !isset($content['type'])) {
             throw new RuntimeException('Actor fetching failed');
         }
 
@@ -55,6 +56,7 @@ abstract class ActorFactory
         // An actor must have a set of properties to be a valid
         // ActivityPhp profile
         foreach (['id', 'preferredUsername'] as $property) {
+            // todo, validate id and preferredUsername;
             if ($actor->hasNotNull($property)) {
                 continue;
             }
@@ -81,20 +83,24 @@ abstract class ActorFactory
     /**
      * Create an actor type from a profile id
      *
-     * @param string $url
+     * @param string      $url
+     * @param string|null $actorsType
      *
      * @throws \ActivityPhp\Exceptions\ActorExceptionActivityPub
      * @throws \ActivityPhp\Exceptions\ConfigurationException
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return \ActivityPhp\Type\Core\Interfaces\ActorInterface
      */
-    public static function createLocalActor(string $url): ActorInterface
+    public static function createLocalActor(string $url, ?string $actorsType = null): ActorInterface
     {
-        return Type::createFromArray([
+        $createArray = [
             'id'                => $url,
-            'type'              => 'Person',
+            'type'              => $actorsType ?? 'Person',
             'preferredUsername' => self::extractHandle($url),
-        ]);
+        ];
+
+        // todo, can be also other Actors Type, load the Actors-Type from a Table or something
+        return Type::createActor($createArray['type'], $createArray);
     }
 
     /**

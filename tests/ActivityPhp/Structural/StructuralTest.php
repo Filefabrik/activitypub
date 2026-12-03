@@ -102,11 +102,39 @@ final class StructuralTest extends TestCase
         ];
     }
 
+    public static function propertiesProvider(): array
+    {
+        return [
+            [63, Type\Extended\Activity\Offer::class],
+            [64, Type\Extended\Activity\Offer::class],
+            [65, Type\Extended\Activity\Offer::class],
+            [66, Type\Extended\Object\Note::class],
+            [67, Type\Extended\Object\Image::class],
+        ];
+    }
+
     /**
      * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      */
     #[DataProvider('demoDataProvider')]
     public function testProgrammatically($example, $instance): void
+    {
+        $json = ExampleLoader::load($example);
+
+        $type = Type::fromJson($json);
+
+        self::assertInstanceOf($instance, $type);
+
+        $pureData = json_decode($json, true);
+        $values   = $type->toArray();
+        self::assertEquals($pureData, $values);
+    }
+
+    /**
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
+     */
+    #[DataProvider('propertiesProvider')]
+    public function testProperties($example, $instance): void
     {
         $json = ExampleLoader::load($example);
 
