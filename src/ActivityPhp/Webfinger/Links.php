@@ -42,6 +42,9 @@ final readonly class Links
         return $this->links;
     }
 
+    /**
+     * @return array<int,array<string>>
+     */
     public function toArray(): array
     {
         $datas = [];

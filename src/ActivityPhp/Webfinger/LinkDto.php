@@ -15,9 +15,23 @@ final readonly class LinkDto
     ) {
     }
 
-    public static function fromArray(array $data): LinkDto
+    /**
+     * @param array{}|array{rel: non-falsy-string, type?: non-falsy-string, href?: non-falsy-string, titles?:array, properties?:array} $data
+     *
+     * @return self
+     */
+    public static function fromArray(array $data): self
     {
         if (isset($data['rel'])) {
+            if (array_key_exists('properties', $data)) {
+                // todo properties setter, for now we do not need this
+                $data['properties'] = new Properties();
+            }
+            if (array_key_exists('titles', $data)) {
+                // todo properties setter, for now we do not need this
+                $data['titles'] = new Titles();
+            }
+
             return new self(...$data);
         }
 
@@ -26,6 +40,9 @@ final readonly class LinkDto
         );
     }
 
+    /**
+     * @return array{rel: non-falsy-string, type?: non-falsy-string, href?: non-falsy-string, titles?:\ActivityPhp\Webfinger\Titles, properties?:\ActivityPhp\Webfinger\Properties}
+     */
     public function toArray(): array
     {
         return array_filter(get_object_vars($this), function ($value) {

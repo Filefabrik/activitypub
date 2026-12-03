@@ -90,7 +90,6 @@ final class WebFinger
     /**
      * Get links
      *
-     * @noinspection PhpUnused
      */
     public function getLinks(): array
     {
@@ -119,7 +118,7 @@ final class WebFinger
         return [
             'subject' => $this->subject,
             'aliases' => $this->aliases,
-            'links'   => $this->links->toArray(),
+            'links'   => $this->getLinks(),
         ];
     }
 
