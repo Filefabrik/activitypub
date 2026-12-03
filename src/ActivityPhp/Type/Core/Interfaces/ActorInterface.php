@@ -6,4 +6,5 @@ namespace ActivityPhp\Type\Core\Interfaces;
 
 interface ActorInterface extends AbstractObjectInterface
 {
+
 }

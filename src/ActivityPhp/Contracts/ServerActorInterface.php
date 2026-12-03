@@ -7,5 +7,6 @@ namespace ActivityPhp\Contracts;
  */
 interface ServerActorInterface
 {
-
+    // bridged from Type Actor
+    public function getPublicKeyPem(): null|false|string;
 }

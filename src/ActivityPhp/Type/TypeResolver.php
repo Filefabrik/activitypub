@@ -150,7 +150,7 @@ abstract class TypeResolver
     /**
      * Get namespaced class for a given short type
      *
-     * @throws ValueExceptionActivityPub                                     if a namespace was not found.
+     * @throws ValueExceptionActivityPub                                             if a namespace was not found.
      * @return class-string<AbstractObjectInterface>|AbstractObjectInterface Related namespace
      */
     public static function getClass(string $type): AbstractObjectInterface|string
@@ -234,22 +234,18 @@ abstract class TypeResolver
     /**
      * Validate an object pool type with type attribute
      *
-     * @param string $poolname An expected pool name
+     * @param string $types An expected pool name
      *
      */
-    public static function isScope($item, string $poolname = 'all'): bool
+    public static function isScope(mixed $item, string $types = 'all'): bool
     {
-        if (
-            !is_object($item)
-            || !isset($item->type)
-            || !is_string($item->type)
-        ) {
+        if (!is_object($item) || !isset($item->type) || !is_string($item->type)) {
             return false;
         }
 
-        return match (strtolower($poolname)) {
+        return match (strtolower($types)) {
             'all'   => self::exists($item->type),
-            'actor' => in_array($item->type, self::$actorTypes),
+            'actor' => in_array($item->type, self::$actorTypes, true),
             default => false,
         };
     }

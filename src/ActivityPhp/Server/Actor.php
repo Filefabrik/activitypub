@@ -96,7 +96,7 @@ final class Actor implements ServerActorInterface
      * Get Actor's public key PEM
      *
      */
-    public function getPublicKeyPem(): false|string
+    public function getPublicKeyPem(): false|string|null
     {
         if (!isset($this->actor->publicKey['publicKeyPem']) || !is_array($this->actor->publicKey)) {
             $this->server->logger()
