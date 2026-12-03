@@ -39,7 +39,7 @@ final class Inbox extends AbstractBox
     public function post(RequestInterface $request): Response
     {
         $this->server->logger()
-                     ?->info($this->actor->get('preferredUsername').':'.__METHOD__)
+                     ?->info($this->actor->getActorProperty('preferredUsername').':'.__METHOD__)
         ;
 
         /*
@@ -60,7 +60,7 @@ final class Inbox extends AbstractBox
             $this->getServer()
                  ->logger()
                  ?->error(
-                     $this->actor->get()->preferredUsername.':'.__METHOD__,
+                     $this->actor->getActorProperty('preferredUsername').':'.__METHOD__,
                      [
                          $exception->getMessage(),
                      ],

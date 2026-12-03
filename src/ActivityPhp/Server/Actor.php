@@ -73,6 +73,7 @@ final class Actor implements ServerActorInterface
      *
      * @throws Exception
      * @return ActorInterface|mixed
+     * @deprecated use getActor or getActorProperty
      */
     public function get(null|string $property = null): mixed
     {

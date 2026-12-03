@@ -12,11 +12,15 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server\Http;
 
+use ActivityPhp\Webfinger\Links;
 use Exception;
 use RuntimeException;
 
 /**
  * A simple WebFinger container of data.
+ *
+ * @see https://www.rfc-editor.org/info/rfc7033
+ * @see rfc7033
  */
 final class WebFinger
 {
@@ -30,20 +34,42 @@ final class WebFinger
      */
     protected array $aliases = [];
 
-    protected array $links = [];
+    protected ?Links $links = null;
 
     /**
      * Construct WebFinger instance
      *
      * @param array $data A WebFinger response
+     *
+     * @throws \Exception
      */
     public function __construct(array $data)
     {
+    }
+
+    /**
+     * @throws \Exception
+     */
+    public static function fromArray(array $data): self
+    {
+        return new self($data)->setDatas($data);
+    }
+
+    /**
+     * @throws \Exception
+     */
+    private function setDatas(array $datas): WebFinger
+    {
         foreach (['subject', 'aliases', 'links'] as $key) {
-            $value  = $data[$key] ?? $this->$key;
-            $method = 'set'.ucfirst($key);
-            $this->$method($value);
+            $value = $datas[$key] ?? $this->$key;
+            match ($key) {
+                'subject' => $this->setSubject($value),
+                'aliases' => $this->setAliases($value),
+                'links'   => $this->setLinks($value),
+            };
         }
+
+        return $this;
     }
 
     /**
@@ -52,13 +78,37 @@ final class WebFinger
      */
     public function getProfileId(): ?string
     {
-        foreach ($this->links as $link) {
-            if (isset($link['rel'], $link['type'], $link['href']) && 'self' === $link['rel'] && 'application/activity+json' === $link['type']) {
-                return $link['href'];
+        foreach ($this->links?->getLinks() ?? [] as $link) {
+            if (null !== $link->href && 'self' === $link->rel && 'application/activity+json' === $link->type) {
+                return $link->href;
             }
         }
 
         return null;
+    }
+
+    /**
+     * Get links
+     *
+     * @noinspection PhpUnused
+     */
+    public function getLinks(): array
+    {
+        return $this->links->toArray();
+    }
+
+    /**
+     * Set links property
+     *
+     *
+     * @throws Exception
+     * @throws Exception
+     */
+    protected function setLinks(mixed $links): void
+    {
+        if (is_array($links)) {
+            $this->links = Links::fromArray($links);
+        }
     }
 
     /**
@@ -69,7 +119,7 @@ final class WebFinger
         return [
             'subject' => $this->subject,
             'aliases' => $this->aliases,
-            'links'   => $this->links,
+            'links'   => $this->links->toArray(),
         ];
     }
 
@@ -98,50 +148,6 @@ final class WebFinger
             }
 
             $this->aliases[] = $alias;
-        }
-    }
-
-    /**
-     * Get links
-     *
-     */
-    public function getLinks(): array
-    {
-        return $this->links;
-    }
-
-    /**
-     * Set links property
-     *
-     *
-     * @throws Exception
-     * @throws Exception
-     */
-    protected function setLinks(array $links): void
-    {
-        foreach ($links as $link) {
-            if (!is_array($link)) {
-                throw new RuntimeException(
-                    'WebFinger links must be an array of objects',
-                );
-            }
-
-            if (!isset($link['rel'])) {
-                throw new RuntimeException(
-                    "WebFinger links object must contain 'rel' property",
-                );
-            }
-
-            $tmp        = [];
-            $tmp['rel'] = $link['rel'];
-
-            foreach (['type', 'href', 'template'] as $key) {
-                if (isset($link[$key]) && is_string($link[$key])) {
-                    $tmp[$key] = $link[$key];
-                }
-            }
-
-            $this->links[] = $tmp;
         }
     }
 

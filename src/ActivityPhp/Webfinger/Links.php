@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Webfinger;
 
+use RuntimeException;
+
 final readonly class Links
 {
     /**
@@ -18,12 +20,15 @@ final readonly class Links
         $datas = [];
         foreach ($links as $link) {
             if (is_array($link)) {
-                $link = new LinkDto(...$link);
+                $link = LinkDto::fromArray($link);
             }
             if ($link instanceof LinkDto) {
                 $datas[] = $link;
+            } else {
+                throw new RuntimeException(
+                    'WebFinger links must be an array of objects',
+                );
             }
-            // todo error
         }
 
         return new self($datas);

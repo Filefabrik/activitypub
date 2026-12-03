@@ -158,8 +158,6 @@ final class WebFingerTest extends InternalTestCase
         ];
     }
 
-
-
     /**
      * Check that all response are valid
      *
@@ -233,12 +231,14 @@ final class WebFingerTest extends InternalTestCase
     {
         $this->expectException(Exception::class);
 
-        $webfinger = new WebFinger($data);
+        $webfinger = WebFinger::fromArray($data);
     }
 
     /**
      * Get profile id can return null if webfinger is used for an
      * implementation that does not support ActivityPhp
+     *
+     * @throws \Exception
      */
     public function testEmptyProfileId(): void
     {
@@ -256,7 +256,7 @@ final class WebFingerTest extends InternalTestCase
             ],
         ];
 
-        $webfinger = new WebFinger($data);
+        $webfinger = WebFinger::fromArray($data);
 
         // Assert
         self::assertEquals(

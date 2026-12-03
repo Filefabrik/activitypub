@@ -83,7 +83,7 @@ final class Outbox extends AbstractBox
             $this->getServer()
                  ->logger()
                  ?->error(
-                     $this->actor->get('preferredUsername').':'.__METHOD__,
+                     $this->actor->getActorProperty('preferredUsername').':'.__METHOD__,
                      [
                          $exception->getMessage(),
                      ],
@@ -97,7 +97,7 @@ final class Outbox extends AbstractBox
         $this->getServer()
              ->logger()
              ?->debug(
-                 $this->actor->get('preferredUsername').':'.__METHOD__.'(starting)',
+                 $this->actor->getActorProperty('preferredUsername').':'.__METHOD__.'(starting)',
                  $abstractObjectType->toArray(),
              )
         ;
@@ -138,7 +138,7 @@ final class Outbox extends AbstractBox
         // Log
         $this->serverLogger()
              ?->debug(
-                 $this->actor->get('preferredUsername').':'.__METHOD__.'(posted)',
+                 $this->actor->getActorProperty('preferredUsername').':'.__METHOD__.'(posted)',
                  $abstractObjectType->toArray(),
              )
         ;

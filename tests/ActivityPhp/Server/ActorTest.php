@@ -8,6 +8,7 @@ use ActivityPhp\Exceptions\ActorExceptionActivityPub;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Actor;
 use ActivityPhp\Server\Actor\ActorFactory;
+use ActivityPhp\Server\Http\WebFinger;
 use ActivityPhp\Type;
 use ActivityPhpTest\Helpers\InternalTestCase;
 use Exception;
@@ -105,7 +106,7 @@ final class ActorTest extends InternalTestCase
                 ],
             ],
         ];
-        Server\Http\WebFingerFactory::addWebfinger('bob@localhost:8000', new Server\Http\WebFinger($webfingerArray));
+        Server\Http\WebFingerFactory::addWebfinger('bob@localhost:8000', WebFinger::fromArray($webfingerArray));
 
         $id = $server->actor('bob@localhost:8000', false)
                      ->get()->id;

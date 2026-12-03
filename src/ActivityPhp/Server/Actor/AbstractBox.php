@@ -46,7 +46,7 @@ abstract class AbstractBox
     {
         $server->logger()
                ?->info(
-                   $actor->get('preferredUsername').':'.__METHOD__,
+                   sprintf('%s:%s', $actor->getActorProperty('preferredUsername'), __METHOD__),
                )
         ;
     }

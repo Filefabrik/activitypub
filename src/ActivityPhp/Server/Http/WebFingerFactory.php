@@ -76,7 +76,7 @@ final class WebFingerFactory
             throw new RuntimeException('WebFinger fetching has failed');
         }
 
-        self::$webfingers[$handle] = new WebFinger($content);
+        self::$webfingers[$handle] = WebFinger::fromArray($content);
 
         return self::$webfingers[$handle];
     }
