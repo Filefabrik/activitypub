@@ -55,14 +55,14 @@ final class Actor implements ServerActorInterface
             // testing take webfinger data from cache
             $webfinger = WebFinger::get($handle, $scheme, $this->forceFresh);
             $url       = $webfinger->getProfileId();
-            if (null === $url) {
-                throw new ActorExceptionActivityPub(
-                    'Missing ProfilId from Webfinger for handle: '.print_r($handle, true),
-                );
-            }
             // Is an id?
         } elseif (Util::validateUrl($handle)) {
             $url = $handle;
+        }
+        if (null === $url) {
+            throw new ActorExceptionActivityPub(
+                'Missing Url handle: '.print_r($handle, true),
+            );
         }
 
         $this->createActor($url);
