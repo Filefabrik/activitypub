@@ -12,6 +12,8 @@ final readonly class LinkDto
         private(set) ?string $href = null,
         private(set) ?Titles $titles = null,
         private(set) ?Properties $properties = null,
+        // https://www.rfc-editor.org/info/rfc7033/#section-10.3
+        private(set) null|string $template = null,
     ) {
     }
 
