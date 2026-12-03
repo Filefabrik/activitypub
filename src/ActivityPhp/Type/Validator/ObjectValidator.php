@@ -39,7 +39,7 @@ final class ObjectValidator implements ValidatorInterface
         // Container is an ObjectType or a Link
         Util::subclassOfStrict(
             $container,
-            [ActivityExtendInterface::class, Relationship::class],
+            [ActivityExtendInterface::class, AbstractObjectInterface::class, Relationship::class],
 
         );
 

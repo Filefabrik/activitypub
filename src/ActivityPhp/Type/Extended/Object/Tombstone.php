@@ -39,7 +39,7 @@ final class Tombstone extends AbstractObjectType
      *
      * @var string|null
      */
-    protected ?string $formerType = null;
+    protected $formerType;
 
     /**
      * A timestamp for when the object was deleted.

@@ -169,9 +169,7 @@ abstract class Util
      */
     public static function validateObject(object $item): bool
     {
-        return self::hasProperties($item, ['type'])
-            && is_string($item->type)
-            && 'Object' === $item->type;
+        return self::hasProperties($item, ['type']) && 'Object' === $item->type;
     }
 
     /**

@@ -33,4 +33,8 @@ final class Mention extends AbstractObject implements LinkInterface
      * @var string
      */
     protected string $type = 'Mention';
+
+    // summary is not part of the link, is mention special
+    protected $summary;
+
 }

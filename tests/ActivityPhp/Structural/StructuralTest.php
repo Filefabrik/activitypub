@@ -77,6 +77,23 @@ final class StructuralTest extends TestCase
             [45, Type\Extended\Actor\Person::class],
             [46, Type\Extended\Actor\Service::class],
 
+            // 3.3 Object and Link Types
+            [47, Type\Extended\Object\Relationship::class],
+            [48, Type\Extended\Object\Article::class],
+            [49, Type\Extended\Object\Document::class],
+            [50, Type\Extended\Object\Audio::class],
+            [51, Type\Extended\Object\Image::class],
+            [52, Type\Extended\Object\Video::class],
+            [53, Type\Extended\Object\Note::class],
+            [54, Type\Extended\Object\Page::class],
+            [55, Type\Extended\Object\Event::class],
+            [56, Type\Extended\Object\Place::class],
+            [57, Type\Extended\Object\Place::class],
+            [58, Type\Extended\Object\Mention::class],
+            [59, Type\Extended\Object\Profile::class],
+            // todo check Tombstone it contains a Tombstone inside the orderedCollection
+            [60, OrderedCollection::class],
+
             // todo subtypes
             //'49'  => [Loader::load(49), Origin],
             [149, Type\Extended\Object\Place::class],

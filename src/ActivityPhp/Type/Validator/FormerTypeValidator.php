@@ -15,6 +15,7 @@ namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Extended\Object\Tombstone;
+use ActivityPhp\Type\TypeResolver;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
@@ -40,6 +41,12 @@ final class FormerTypeValidator implements ValidatorInterface
     {
         // Validate that container has a Tombstone type
         AbstractValidator::isSubclass(self::class, $container);
+
+        if (is_string($value)) {
+            // todo check that is an string allowed in formerType
+
+            return TypeResolver::exists($value);
+        }
 
         if (is_array($value)) {
             $value = Util::arrayToType($value);

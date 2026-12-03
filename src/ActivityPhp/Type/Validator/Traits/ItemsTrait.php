@@ -4,6 +4,7 @@ namespace ActivityPhp\Type\Validator\Traits;
 
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Core\Interfaces\CollectionInterface;
+use ActivityPhp\Type\Core\Interfaces\LinkInterface;
 use ActivityPhp\Type\Core\Interfaces\OrderedCollectionInterface;
 use ActivityPhp\Type\Core\Link;
 use ActivityPhp\Type\Util;
@@ -42,7 +43,7 @@ trait ItemsTrait
 
         // Link type
         if (is_object($value)) {
-            return Util::subclassOfStrict($value, Link::class);
+            return Util::subclassOfStrict($value, LinkInterface::class);
         }
 
         // A Collection

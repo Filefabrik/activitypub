@@ -13,9 +13,10 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
-use ActivityPhp\Type\Core\Link;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectTypeInterface;
+use ActivityPhp\Type\Core\Interfaces\LinkInterface;
+use ActivityPhp\Type\Extended\Object\Mention;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
@@ -29,7 +30,7 @@ final class HrefValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [Link::class, AbstractObjectType::class];
+    public static array $expectedClasses = [LinkInterface::class, AbstractObjectTypeInterface::class, Mention::class];
 
     /**
      * Validate href value

@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Type\Validator;
 
-use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
 use ActivityPhp\Type\Extended\Object\Profile;
 use ActivityPhp\Type\Util;
@@ -21,12 +20,10 @@ use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
 /**
- * \ActivityPhp\Type\Validator\DescribesValidator is a dedicated
- * validator for describes attribute.
+ * \ActivityPhp\Type\Validator\DescribesValidator is a dedicated validator for describes attribute.
  */
 final class DescribesValidator implements ValidatorInterface
 {
-
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
@@ -35,10 +32,11 @@ final class DescribesValidator implements ValidatorInterface
     /**
      * Validate an DESCRIBES attribute value
      *
-     * @param mixed                                $value
-     * @param \ActivityPhp\AbstractObjectInterface $container A Profile type
+     * @param mixed                                                     $value
+     * @param \ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface $container A Profile type
      *
      * @throws \ActivityPhp\Exceptions\ArchitectureException
+     * @throws \ActivityPhp\Exceptions\ValueExceptionActivityPub
      * @return bool
      */
     public function validate(mixed $value, AbstractObjectInterface $container): bool
@@ -46,9 +44,12 @@ final class DescribesValidator implements ValidatorInterface
         // Validate that container is a Tombstone type
         AbstractValidator::isSubclass(self::class, $container);
 
+        if (is_array($value)) {
+            $value = Util::arrayToType($value);
+        }
+        // Link type
         if (is_object($value)) {
-            // MUST be an Object
-            return Util::subclassOfStrict($value, AbstractObjectType::class);
+            return Util::subclassOfStrict($value, AbstractObjectInterface::class);
         }
 
         return false;

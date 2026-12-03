@@ -15,6 +15,8 @@ namespace ActivityPhp\Type\Validator;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
 use ActivityPhp\Type\Core\Interfaces\AbstractObjectInterface;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectTypeInterface;
+use ActivityPhp\Type\Extended\Object\Mention;
 use ActivityPhp\Type\Validator\Support\AbstractValidator;
 use ActivityPhp\Type\ValidatorInterface;
 
@@ -27,7 +29,7 @@ final class SummaryValidator implements ValidatorInterface
     /**
      * @var array<int,class-string<AbstractObjectInterface>>
      */
-    public static array $expectedClasses = [AbstractObjectType::class];
+    public static array $expectedClasses = [AbstractObjectTypeInterface::class, Mention::class];
 
     /**
      * Validate a summary attribute value

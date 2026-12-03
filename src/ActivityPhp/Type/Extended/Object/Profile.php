@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ActivityPhp\Type\Extended\Object;
 
 use ActivityPhp\Type\Core\AbstractObjectType;
+use ActivityPhp\Type\Core\Interfaces\AbstractObjectTypeInterface;
 
 /**
  * \ActivityPhp\Type\Extended\Object\Profile is an implementation of
@@ -35,8 +36,10 @@ final class Profile extends AbstractObjectType
 
     /**
      * Identify the object described by the Profile.
+     * On a Profile object, the describes property identifies the object described by the Profile.
      *
-     * @var null|AbstractObjectType
+     * @see https://www.w3.org/ns/activitystreams#describes
+     * @var ?AbstractObjectTypeInterface is type of Properties
      */
-    protected ?AbstractObjectType $describes = null;
+    protected $describes;
 }
