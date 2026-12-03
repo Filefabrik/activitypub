@@ -18,7 +18,7 @@ final readonly class LinkDto
     }
 
     /**
-     * @param array{}|array{rel: non-falsy-string, type?: non-falsy-string, href?: non-falsy-string, titles?:array, properties?:array} $data
+     * @param array{rel?: non-falsy-string, type?: non-falsy-string, href?: non-falsy-string, titles?:array, properties?:array}|string[] $data
      *
      * @return self
      */
