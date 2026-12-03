@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ActivityPhpTest\Strurctural;
+namespace ActivityPhpTest\Structural;
 
 use ActivityPhp\Type;
 use ActivityPhp\Type\Core\Collection;
@@ -32,6 +32,8 @@ final class StructuralTest extends TestCase
             [6, OrderedCollection::class],
             [7, Type\Core\CollectionPage::class],
             [8, Type\Core\OrderedCollectionPage::class],
+            // 3.1 Activity Types
+
             [9, Accept::class],
             [10, Accept::class],
             [11, TentativeAccept::class],
@@ -60,6 +62,17 @@ final class StructuralTest extends TestCase
             [32, Type\Extended\Activity\Listen::class],
             [33, Type\Extended\Activity\Read::class],
             [34, Type\Extended\Activity\Move::class],
+            [35, Type\Extended\Activity\Travel::class],
+            [36, Type\Extended\Activity\Announce::class],
+            [37, Type\Extended\Activity\Block::class],
+            [38, Type\Extended\Activity\Flag::class],
+            [39, Type\Extended\Activity\Dislike::class],
+            [40, Type\Extended\Activity\Question::class],
+            [41, Type\Extended\Activity\Question::class],
+
+            // 3.2 Actor Types
+            [42, Type\Extended\Actor\Application::class],
+
             // todo subtypes
             //'49'  => [Loader::load(49), Origin],
             [149, Type\Extended\Object\Place::class],
