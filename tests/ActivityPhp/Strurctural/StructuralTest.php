@@ -10,7 +10,6 @@ use ActivityPhp\Type\Core\OrderedCollection;
 use ActivityPhp\Type\Extended\Activity\Accept;
 use ActivityPhp\Type\Extended\Activity\TentativeAccept;
 use ActivityPhp\Type\Extended\Activity\Travel;
-
 use ActivityPhpTest\Helpers\ExampleLoader;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -57,7 +56,7 @@ final class StructuralTest extends TestCase
             [29, Type\Extended\Activity\Undo::class],
             [30, Type\Extended\Activity\Update::class],
             [31, Type\Extended\Activity\View::class],
-           
+
             [32, Type\Extended\Activity\Listen::class],
             [33, Type\Extended\Activity\Read::class],
             [34, Type\Extended\Activity\Move::class],
