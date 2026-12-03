@@ -4,5 +4,7 @@ namespace ActivityPhp\Webfinger;
 
 final class Subject
 {
-
+    public function __construct(private(set) string $subject)
+    {
+    }
 }

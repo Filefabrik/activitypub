@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Webfinger;
 
-use RuntimeException;
+use ActivityPhp\Exceptions\WebfingerException;
 
 final readonly class LinkDto
 {
@@ -18,8 +18,9 @@ final readonly class LinkDto
     }
 
     /**
-     * @param array{rel?: non-falsy-string, type?: non-falsy-string, href?: non-falsy-string, titles?:array, properties?:array}|string[] $data
+     * @param array{rel?: non-falsy-string, type?: non-falsy-string, href?: non-falsy-string, properties?:array, properties?:array}|string[] $data
      *
+     * @throws \ActivityPhp\Exceptions\WebfingerException
      * @return self
      */
     public static function fromArray(array $data): self
@@ -27,23 +28,23 @@ final readonly class LinkDto
         if (isset($data['rel'])) {
             if (array_key_exists('properties', $data)) {
                 // todo properties setter, for now we do not need this
-                $data['properties'] = new Properties();
+                $data['properties'] = Properties::fromArray($data['properties']);
             }
             if (array_key_exists('titles', $data)) {
                 // todo properties setter, for now we do not need this
-                $data['titles'] = new Titles();
+                $data['titles'] = Titles::fromArray($data['titles']);
             }
 
             return new self(...$data);
         }
 
-        throw new RuntimeException(
+        throw new WebfingerException(
             "WebFinger links object must contain 'rel' property",
         );
     }
 
     /**
-     * @return array{rel: non-falsy-string, type?: non-falsy-string, href?: non-falsy-string, titles?:\ActivityPhp\Webfinger\Titles, properties?:\ActivityPhp\Webfinger\Properties}
+     * @return array{rel: non-falsy-string, type?: non-falsy-string, href?: non-falsy-string, properties?:\ActivityPhp\Webfinger\Titles, properties?:\ActivityPhp\Webfinger\Properties}
      */
     public function toArray(): array
     {

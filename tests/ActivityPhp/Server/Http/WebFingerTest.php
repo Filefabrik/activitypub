@@ -2,6 +2,7 @@
 
 namespace ActivityPhpTest\Server\Http;
 
+use ActivityPhp\Exceptions\WebfingerException;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Http\WebFinger;
 use ActivityPhpTest\Helpers\InternalTestCase;
@@ -225,11 +226,13 @@ final class WebFingerTest extends InternalTestCase
 
     /**
      * Check that all tests are failing
+     *
+     * @throws \Exception
      */
     #[DataProvider('getFailingInstanceScenarios')]
     public function testFailingInstanceScenarios($data): void
     {
-        $this->expectException(Exception::class);
+        $this->expectException(WebfingerException::class);
 
         $webfinger = WebFinger::fromArray($data);
     }

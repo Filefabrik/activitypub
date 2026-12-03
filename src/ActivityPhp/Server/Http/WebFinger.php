@@ -12,9 +12,11 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Server\Http;
 
+use ActivityPhp\Exceptions\WebfingerException;
+use ActivityPhp\Webfinger\Aliases;
 use ActivityPhp\Webfinger\Links;
+use ActivityPhp\Webfinger\Subject;
 use Exception;
-use RuntimeException;
 
 /**
  * A simple WebFinger container of data.
@@ -24,15 +26,10 @@ use RuntimeException;
  */
 final class WebFinger
 {
-    /**
-     * @var null|string
-     */
-    protected ?string $subject = null;
 
-    /**
-     * @var string[]
-     */
-    protected array $aliases = [];
+    protected ?Subject $subject = null;
+
+    protected ?Aliases $aliases = null;
 
     protected ?Links $links = null;
 
@@ -40,25 +37,21 @@ final class WebFinger
      * Construct WebFinger instance
      *
      * @param array $data A WebFinger response
-     *
-     * @throws \Exception
      */
     public function __construct(array $data)
     {
     }
 
-    /**
-     * @throws \Exception
-     */
     public static function fromArray(array $data): self
     {
         return new self($data)->setDatas($data);
     }
 
     /**
+     * @throws \ActivityPhp\Exceptions\WebfingerException
      * @throws \Exception
      */
-    private function setDatas(array $datas): WebFinger
+    private function setDatas(array $datas): self
     {
         foreach (['subject', 'aliases', 'links'] as $key) {
             $value = $datas[$key] ?? $this->$key;
@@ -99,9 +92,6 @@ final class WebFinger
     /**
      * Set links property
      *
-     *
-     * @throws Exception
-     * @throws Exception
      */
     protected function setLinks(mixed $links): void
     {
@@ -116,9 +106,9 @@ final class WebFinger
     public function toArray(): array
     {
         return [
-            'subject' => $this->subject,
-            'aliases' => $this->aliases,
-            'links'   => $this->getLinks(),
+            'subject' => $this->subject->subject,
+            'aliases' => $this->aliases->toArray(),
+            'links'   => $this->links->toArray(),
         ];
     }
 
@@ -128,7 +118,7 @@ final class WebFinger
      */
     public function getAliases(): array
     {
-        return $this->aliases;
+        return $this->aliases->toArray();
     }
 
     /**
@@ -137,16 +127,10 @@ final class WebFinger
      *
      * @throws Exception
      */
-    protected function setAliases(array $aliases): void
+    protected function setAliases(mixed $aliases): void
     {
-        foreach ($aliases as $alias) {
-            if (!is_string($alias)) {
-                throw new RuntimeException(
-                    'WebFinger aliases must be an array of strings',
-                );
-            }
-
-            $this->aliases[] = $alias;
+        if (is_array($aliases)) {
+            $this->aliases = Aliases::fromArray($aliases);
         }
     }
 
@@ -157,26 +141,22 @@ final class WebFinger
      */
     public function getSubject(): ?string
     {
-        return $this->subject;
+        return $this->subject->subject;
     }
 
     /**
      * Set subject property
      *
-     * @param string $subject
-     *
-     * @throws Exception
+     * @throws \ActivityPhp\Exceptions\WebfingerException
      */
     protected function setSubject(mixed $subject): void
     {
-        if (is_string($subject)) {
-            $this->subject = $subject;
+        if (is_string($subject) && str_starts_with($subject, 'acct:')) {
+            $this->subject = new Subject($subject);
 
             return;
         }
-        throw new RuntimeException(
-            'WebFinger subject must be a string',
-        );
+        throw new WebfingerException('WebFinger subject must be a string');
     }
 
     /**
@@ -184,6 +164,7 @@ final class WebFinger
      */
     public function getHandle(): string
     {
-        return substr($this->subject, 5);
+        // todo, check act was
+        return substr($this->subject->subject, 5);
     }
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ActivityPhp\Webfinger;
 
-use RuntimeException;
+use ActivityPhp\Exceptions\WebfingerException;
 
 final readonly class Links
 {
@@ -15,6 +15,9 @@ final readonly class Links
     {
     }
 
+    /**
+     * @throws \ActivityPhp\Exceptions\WebfingerException
+     */
     public static function fromArray(array $links): self
     {
         $datas = [];
@@ -25,7 +28,7 @@ final readonly class Links
             if ($link instanceof LinkDto) {
                 $datas[] = $link;
             } else {
-                throw new RuntimeException(
+                throw new WebfingerException(
                     'WebFinger links must be an array of objects',
                 );
             }

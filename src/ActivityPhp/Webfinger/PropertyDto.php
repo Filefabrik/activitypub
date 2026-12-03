@@ -2,7 +2,7 @@
 
 namespace ActivityPhp\Webfinger;
 
-final class PropertyDto
+final readonly class PropertyDto
 {
-
+    use NameValueTrait;
 }

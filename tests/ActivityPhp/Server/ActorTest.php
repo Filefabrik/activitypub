@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ActivityPhpTest\Server;
 
 use ActivityPhp\Exceptions\ActorExceptionActivityPub;
+use ActivityPhp\Exceptions\WebfingerException;
 use ActivityPhp\Server;
 use ActivityPhp\Server\Actor;
 use ActivityPhp\Server\Actor\ActorFactory;
@@ -81,7 +82,7 @@ final class ActorTest extends InternalTestCase
      */
     public function testConstructWithNullUrl(): void
     {
-        $this->expectException(ActorExceptionActivityPub::class);
+        $this->expectException(WebfingerException::class);
         $server         = new Server([
             'instance' => [
                 'host'      => 'localhost',
