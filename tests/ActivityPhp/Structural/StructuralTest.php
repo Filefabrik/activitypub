@@ -72,6 +72,10 @@ final class StructuralTest extends TestCase
 
             // 3.2 Actor Types
             [42, Type\Extended\Actor\Application::class],
+            [43, Type\Extended\Actor\Group::class],
+            [44, Type\Extended\Actor\Organization::class],
+            [45, Type\Extended\Actor\Person::class],
+            [46, Type\Extended\Actor\Service::class],
 
             // todo subtypes
             //'49'  => [Loader::load(49), Origin],
