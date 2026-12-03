@@ -234,7 +234,7 @@ final class WebFingerTest extends InternalTestCase
     {
         $this->expectException(WebfingerException::class);
 
-        $webfinger = WebFinger::fromArray($data);
+        WebFinger::fromArray($data);
     }
 
     /**
