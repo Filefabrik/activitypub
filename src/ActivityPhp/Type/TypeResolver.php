@@ -150,7 +150,7 @@ abstract class TypeResolver
     /**
      * Get namespaced class for a given short type
      *
-     * @throws ValueExceptionActivityPub                                             if a namespace was not found.
+     * @throws ValueExceptionActivityPub                                     if a namespace was not found.
      * @return class-string<AbstractObjectInterface>|AbstractObjectInterface Related namespace
      */
     public static function getClass(string $type): AbstractObjectInterface|string
